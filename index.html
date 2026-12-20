@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.4</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.13</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,7 +508,7 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.4</span>
+    <span class="ver-pill">v1.0.13</span>
   </div>
   <p class="lead">覇気で出た護石を出た順に<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先に出るか検索できます。スキル名2つだけでOK・データは端末内のみで処理されます。</p>
 
@@ -628,7 +628,7 @@
   </div>
 
   <section id="secStep1">
-    <h2><span class="sec-badge">STEP 1</span> 護石を読み込む <span class="head-note">（手入力の場合はSTEP 2へ）</span></h2>
+    <h2><span class="sec-badge">STEP 1</span> 護石を読み込む <span class="head-note">（手入力の場合はSTEP 2へ）<br>推奨ブラウザ：Chrome（Firefoxでは動画読み取りができない場合があります）</span></h2>
     <details class="usage-video" id="usageVideoDetails">
       <summary>▶ 初めての人はまず使い方動画を見る（撮り方）</summary>
       <video controls preload="none" playsinline style="width:100%;max-width:640px;display:block;margin:8px 0"
@@ -816,7 +816,7 @@
       <li><span class="js-auto">95</span>個入力すると自動で計算を開始します。入力が増えるたびに使う個数を増やして再試行します。</li>
       <li>まず表示のまま計算します。表示が合っていれば、⚠️・△を確認しなくても予測できます。合わなかったときだけ、候補も含めて計算し直します。</li>
       <li>予測できないときは、入力ミス・順番違い・覇気の抜けが主な原因です。怪しい行を1個ずつ「不明」にして試す機能も表示されます。</li>
-      <li>予測後、入力した護石と実物のLv・スロットを照合して一致確認ができます。</li>
+      <li>予測後、次に出る護石と実物を1回まわして一致確認ができます。</li>
       <li>欲しい護石は、検索結果や「この先の一覧」の☆を押すと「お気に入りの護石」に残せます。あと何個で出るかが分かり、位置を合わせ直すと残り個数も更新されます（この端末のブラウザ内に保存されます）。</li>
       <li>何個か引いて現在位置が分からなくなったら、検索欄の「いまの位置を探す」に最近引いた護石を3〜5個入れると、位置を合わせ直せます。</li>
       <li>一度計算できた予測はこの端末のブラウザ内に自動保存され、次回開いたときも再計算なしで検索できます。入力を変えると古い予測として表示され、もう一度計算すると新しい予測に置き換わります。全部消したいときは一番下の「保存データのリセット」を使ってください。</li>
@@ -1284,7 +1284,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.4</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.13</footer>
 </main>
 
 <script id="vigor-data" type="application/json">{"rows": [{"s": 1, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 2, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 3, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 4, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 5, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 6, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 7, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 8, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 9, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 7, 5, 0, 0], "s2": [50, 38, 7, 5, 0, 0, 0]}, {"s": 10, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 11, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 12, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 13, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 14, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 15, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 16, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 17, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 18, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 19, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 20, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 21, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 22, "g": 3, "gp": [5, 5], "s1": [0, 90, 7, 3, 0, 0, 0], "s2": [90, 7, 3, 0, 0, 0, 0]}, {"s": 23, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 24, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 25, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 26, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 27, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 28, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 30, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 31, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 32, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 33, "g": 0, "gp": [7, 7], "s1": [0, 0, 85, 10, 5, 0, 0], "s2": [0, 85, 10, 5, 0, 0, 0]}, {"s": 34, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 35, "g": 2, "gp": [5, 5], "s1": [0, 0, 88, 7, 5, 0, 0], "s2": [0, 88, 7, 5, 0, 0, 0]}, {"s": 36, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 37, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 38, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 39, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 40, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 41, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 42, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 43, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 44, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 45, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 46, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 47, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 48, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 49, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 50, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 51, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 52, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 53, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 54, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 55, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 56, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 45, 30, 15, 10], "s2": [0, 0, 45, 30, 15, 10, 0]}, {"s": 57, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 58, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 59, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 60, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 61, "g": 1, "gp": [5, 5], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 62, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 63, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 64, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 65, "g": 1, "gp": [6, 6], "s1": [0, 0, 60, 25, 15, 0, 0], "s2": [0, 60, 25, 15, 0, 0, 0]}, {"s": 66, "g": 1, "gp": [6, 6], "s1": [34, 33, 33, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 67, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 68, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 69, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 70, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 71, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 72, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 73, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 74, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 75, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 76, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 77, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 78, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 79, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 80, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 81, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 84, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 85, "g": 1, "gp": [5, 5], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 100, 0, 0, 0, 0, 0]}, {"s": 86, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 87, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 88, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 89, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 90, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 91, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 92, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 93, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 94, "g": 3, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 95, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 96, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 97, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 98, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 99, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 104, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 105, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 106, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 107, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 108, "g": 2, "gp": [6, 6], "s1": [0, 88, 7, 5, 0, 0, 0], "s2": [88, 7, 5, 0, 0, 0, 0]}, {"s": 116, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 122, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 123, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 124, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 125, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 126, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 127, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 128, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 129, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 131, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 100, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 101, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 102, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 103, "g": 1, "gp": [4, 4], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 112, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 117, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 113, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 114, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 115, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 119, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 120, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 130, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 134, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 118, "g": 0, "gp": [5, 5], "s1": [0, 45, 30, 15, 10, 0, 0], "s2": [45, 30, 15, 10, 0, 0, 0]}, {"s": 132, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 121, "g": 0, "gp": [5, 5], "s1": [50, 35, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 135, "g": 0, "gp": [5, 5], "s1": [85, 15, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 136, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 137, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 145, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 138, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 139, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 140, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 141, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 143, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}], "p1": [15, 38, 32, 15], "p2": [15, 38, 32, 15], "second": {"0": 100, "1": 100, "2": 100, "3": 100}, "mystery": [[2, [4, 1, 1]], [2, [3, 3, 1]], [2, [2, 2, 2]], [5, [4, 1, 0]], [5, [3, 2, 1]], [5, [3, 3, 0]], [6, [4, 0, 0]], [6, [3, 1, 1]], [6, [3, 2, 0]], [6, [2, 2, 1]], [11, [3, 1, 0]], [11, [2, 2, 0]], [11, [3, 0, 0]], [11, [2, 1, 0]], [11, [1, 1, 1]]], "names": {"1": {"ja": "攻撃", "en": "Attack Boost", "zh": "攻击"}, "2": {"ja": "挑戦者", "en": "Agitator", "zh": "挑战者"}, "3": {"ja": "フルチャージ", "en": "Peak Performance", "zh": "无伤"}, "4": {"ja": "逆恨み", "en": "Resentment", "zh": "怨恨"}, "5": {"ja": "死中に活", "en": "Resuscitate", "zh": "死里逃生"}, "6": {"ja": "見切り", "en": "Critical Eye", "zh": "看破"}, "7": {"ja": "超会心", "en": "Critical Boost", "zh": "超会心"}, "8": {"ja": "弱点特効", "en": "Weakness Exploit", "zh": "弱点特效"}, "9": {"ja": "力の解放", "en": "Latent Power", "zh": "力量解放"}, "10": {"ja": "渾身", "en": "Maximum Might", "zh": "精神抖擞"}, "11": {"ja": "会心撃【属性】", "en": "Critical Element", "zh": "会心击【属性】"}, "12": {"ja": "達人芸", "en": "Master's Touch", "zh": "达人艺"}, "13": {"ja": "火属性攻撃強化", "en": "Fire Attack", "zh": "火属性攻击强化"}, "14": {"ja": "水属性攻撃強化", "en": "Water Attack", "zh": "水属性攻击强化"}, "15": {"ja": "氷属性攻撃強化", "en": "Ice Attack", "zh": "冰属性攻击强化"}, "16": {"ja": "雷属性攻撃強化", "en": "Thunder Attack", "zh": "雷属性攻击强化"}, "17": {"ja": "龍属性攻撃強化", "en": "Dragon Attack", "zh": "龙属性攻击强化"}, "18": {"ja": "毒属性強化", "en": "Poison Attack", "zh": "毒属性强化"}, "19": {"ja": "麻痺属性強化", "en": "Paralysis Attack", "zh": "麻痹属性强化"}, "20": {"ja": "睡眠属性強化", "en": "Sleep Attack", "zh": "睡眠属性强化"}, "21": {"ja": "爆破属性強化", "en": "Blast Attack", "zh": "爆破属性强化"}, "22": {"ja": "匠", "en": "Handicraft", "zh": "匠"}, "23": {"ja": "業物", "en": "Razor Sharp", "zh": "利刃"}, "24": {"ja": "弾丸節約", "en": "Spare Shot", "zh": "弹丸节约"}, "25": {"ja": "剛刃研磨", "en": "Protective Polish", "zh": "刚刃打磨"}, "26": {"ja": "心眼", "en": "Mind's Eye", "zh": "心眼"}, "27": {"ja": "弾導強化", "en": "Ballistics", "zh": "弹道强化"}, "28": {"ja": "鈍器使い", "en": "Bludgeoner", "zh": "钝器能手"}, "30": {"ja": "集中", "en": "Focus", "zh": "集中"}, "31": {"ja": "強化持続", "en": "Power Prolonger", "zh": "强化持续"}, "32": {"ja": "ランナー", "en": "Marathon Runner", "zh": "跑者"}, "33": {"ja": "体術", "en": "Constitution", "zh": "体术"}, "34": {"ja": "スタミナ急速回復", "en": "Stamina Surge", "zh": "耐力急速回复"}, "35": {"ja": "ガード性能", "en": "Guard", "zh": "防御性能"}, "36": {"ja": "ガード強化", "en": "Guard Up", "zh": "防御强化"}, "37": {"ja": "攻めの守勢", "en": "Offensive Guard", "zh": "攻击守势"}, "38": {"ja": "抜刀術【技】", "en": "Critical Draw", "zh": "拔刀术【技】"}, "39": {"ja": "抜刀術【力】", "en": "Punishing Draw", "zh": "拔刀术【力】"}, "40": {"ja": "納刀術", "en": "Quick Sheathe", "zh": "纳刀术"}, "41": {"ja": "ＫＯ術", "en": "Slugger", "zh": "击晕术"}, "42": {"ja": "スタミナ奪取", "en": "Stamina Thief", "zh": "夺取耐力"}, "43": {"ja": "滑走強化", "en": "Affinity Sliding", "zh": "滑走强化"}, "44": {"ja": "笛吹き名人", "en": "Horn Maestro", "zh": "吹笛名人"}, "45": {"ja": "砲術", "en": "Artillery", "zh": "炮术"}, "46": {"ja": "砲弾装填", "en": "Load Shells", "zh": "炮弹装填"}, "47": {"ja": "特殊射撃強化", "en": "Special Ammo Boost", "zh": "特殊射击强化"}, "48": {"ja": "通常弾・連射矢強化", "en": "Normal/Rapid Up", "zh": "通常弹・连射箭强化"}, "49": {"ja": "貫通弾・貫通矢強化", "en": "Pierce Up", "zh": "贯穿弹・贯穿箭强化"}, "50": {"ja": "散弾・拡散矢強化", "en": "Spread Up", "zh": "散弹・扩散箭强化"}, "51": {"ja": "装填拡張", "en": "Ammo Up", "zh": "装填扩充"}, "52": {"ja": "装填速度", "en": "Reload Speed", "zh": "装填速度"}, "53": {"ja": "反動軽減", "en": "Recoil Down", "zh": "减轻后坐力"}, "54": {"ja": "ブレ抑制", "en": "Steadiness", "zh": "抑制偏移"}, "55": {"ja": "速射強化", "en": "Rapid Fire Up", "zh": "速射强化"}, "56": {"ja": "防御", "en": "Defense Boost", "zh": "防御"}, "57": {"ja": "精霊の加護", "en": "Divine Blessing", "zh": "精灵加护"}, "58": {"ja": "体力回復量ＵＰ", "en": "Recovery Up", "zh": "体力回复量提升"}, "59": {"ja": "回復速度", "en": "Recovery Speed", "zh": "回复速度"}, "60": {"ja": "早食い", "en": "Speed Eating", "zh": "快吃"}, "61": {"ja": "耳栓", "en": "Earplugs", "zh": "耳塞"}, "62": {"ja": "風圧耐性", "en": "Windproof", "zh": "风压耐性"}, "63": {"ja": "耐震", "en": "Tremor Resistance", "zh": "耐震"}, "64": {"ja": "泡沫の舞", "en": "Bubbly Dance", "zh": "泡沫之舞"}, "65": {"ja": "回避性能", "en": "Evade Window", "zh": "回避性能"}, "66": {"ja": "回避距離ＵＰ", "en": "Evade Extender", "zh": "回避距离提升"}, "67": {"ja": "火耐性", "en": "Fire Resistance", "zh": "火耐性"}, "68": {"ja": "水耐性", "en": "Water Resistance", "zh": "水耐性"}, "69": {"ja": "氷耐性", "en": "Ice Resistance", "zh": "冰耐性"}, "70": {"ja": "雷耐性", "en": "Thunder Resistance", "zh": "雷耐性"}, "71": {"ja": "龍耐性", "en": "Dragon Resistance", "zh": "龙耐性"}, "72": {"ja": "属性やられ耐性", "en": "Blight Resistance", "zh": "属性异常状态的耐性"}, "73": {"ja": "毒耐性", "en": "Poison Resistance", "zh": "毒耐性"}, "74": {"ja": "麻痺耐性", "en": "Paralysis Resistance", "zh": "麻痹耐性"}, "75": {"ja": "睡眠耐性", "en": "Sleep Resistance", "zh": "睡眠耐性"}, "76": {"ja": "気絶耐性", "en": "Stun Resistance", "zh": "昏厥耐性"}, "77": {"ja": "泥雪耐性", "en": "Muck Resistance", "zh": "泥雪耐性"}, "78": {"ja": "爆破やられ耐性", "en": "Blast Resistance", "zh": "爆破异常状态的耐性"}, "79": {"ja": "植生学", "en": "Botanist", "zh": "植生学"}, "80": {"ja": "地質学", "en": "Geologist", "zh": "地质学"}, "81": {"ja": "破壊王", "en": "Partbreaker", "zh": "破坏王"}, "84": {"ja": "幸運", "en": "Good Luck", "zh": "幸运"}, "85": {"ja": "砥石使用高速化", "en": "Speed Sharpening", "zh": "砥石使用高速化"}, "86": {"ja": "ボマー", "en": "Bombardier", "zh": "炸弹客"}, "87": {"ja": "キノコ大好き", "en": "Mushroomancer", "zh": "最爱蘑菇"}, "88": {"ja": "アイテム使用強化", "en": "Item Prolonger", "zh": "道具使用强化"}, "89": {"ja": "広域化", "en": "Wide-Range", "zh": "广域化"}, "90": {"ja": "満足感", "en": "Free Meal", "zh": "满足感"}, "91": {"ja": "火事場力", "en": "Heroics", "zh": "火场怪力"}, "92": {"ja": "不屈", "en": "Fortify", "zh": "不屈"}, "93": {"ja": "ひるみ軽減", "en": "Flinch Free", "zh": "减轻胆怯"}, "94": {"ja": "ジャンプ鉄人", "en": "Jump Master", "zh": "跳跃铁人"}, "95": {"ja": "剥ぎ取り鉄人", "en": "Carving Pro", "zh": "剥取铁人"}, "96": {"ja": "腹減り耐性", "en": "Hunger Resistance", "zh": "饥饿耐性"}, "97": {"ja": "飛び込み", "en": "Leap of Faith", "zh": "飞身跃入"}, "98": {"ja": "陽動", "en": "Diversion", "zh": "佯动"}, "99": {"ja": "乗り名人", "en": "Master Mounter", "zh": "骑乘名人"}, "104": {"ja": "翔蟲使い", "en": "Wirebug Whisperer", "zh": "翔虫使"}, "105": {"ja": "壁面移動", "en": "Wall Runner", "zh": "墙面移动"}, "106": {"ja": "逆襲", "en": "Counterstrike", "zh": "逆袭"}, "107": {"ja": "高速変形", "en": "Rapid Morph", "zh": "高速变形"}, "108": {"ja": "鬼火纏", "en": "Hellfire Cloak", "zh": "鬼火缠"}, "116": {"ja": "災禍転福", "en": "Coalescence", "zh": "因祸得福"}, "122": {"ja": "合気", "en": "Redirection", "zh": "合气"}, "123": {"ja": "供応", "en": "Spiribird's Call", "zh": "提供"}, "124": {"ja": "チャージマスター", "en": "Charge Master", "zh": "蓄力大师"}, "125": {"ja": "攻勢", "en": "Foray", "zh": "攻势"}, "126": {"ja": "チューンアップ", "en": "Tune-Up", "zh": "零件改造"}, "127": {"ja": "研磨術【鋭】", "en": "Grinder (S)", "zh": "打磨术【锐】"}, "128": {"ja": "刃鱗磨き", "en": "Bladescale Hone", "zh": "刃鳞打磨"}, "129": {"ja": "壁面移動【翔】", "en": "Wall Runner (Boost)", "zh": "走壁移动【翔】"}, "131": {"ja": "連撃", "en": "Burst", "zh": "连击"}, "100": {"ja": "霞皮の恩恵", "en": "Chameleos Blessing", "zh": "霞皮的恩惠"}, "101": {"ja": "鋼殻の恩恵", "en": "Kushala Blessing", "zh": "钢壳的恩惠"}, "102": {"ja": "炎鱗の恩恵", "en": "Teostra Blessing", "zh": "炎鳞的恩惠"}, "103": {"ja": "龍気活性", "en": "Dragonheart", "zh": "龙气活性"}, "112": {"ja": "血氣", "en": "Blood Rite", "zh": "气血"}, "117": {"ja": "狂竜症【蝕】", "en": "Bloodlust", "zh": "狂龙症【蚀】"}, "113": {"ja": "伏魔響命", "en": "Dereliction", "zh": "伏魔耗命"}, "114": {"ja": "激昂", "en": "Furious", "zh": "激昂"}, "115": {"ja": "業鎧【修羅】", "en": "Mail of Hellfire", "zh": "业铠【修罗】"}, "119": {"ja": "闇討ち", "en": "Sneak Attack", "zh": "偷袭"}, "120": {"ja": "巧撃", "en": "Adrenaline Rush", "zh": "巧击"}, "130": {"ja": "弱点特効【属性】", "en": "Element Exploit", "zh": "弱点特效【属性】"}, "134": {"ja": "状態異常確定蓄積", "en": "Status Trigger", "zh": "状态异常必定累积"}, "118": {"ja": "顕如盤石", "en": "Defiance", "zh": "坚如磐石"}, "132": {"ja": "根性", "en": "Guts", "zh": "毅力"}, "121": {"ja": "煽衛", "en": "Embolden", "zh": "嘲讽防御"}, "135": {"ja": "剛心", "en": "Intrepid Heart", "zh": "刚心"}, "136": {"ja": "蓄積時攻撃強化", "en": "Buildup Boost", "zh": "累积时攻击强化"}, "137": {"ja": "狂化", "en": "Berserk", "zh": "狂化"}, "145": {"ja": "奮闘", "en": "Strife", "zh": "奋斗"}, "138": {"ja": "風纏", "en": "Wind Mantle", "zh": "风绕"}, "139": {"ja": "粉塵纏", "en": "Powder Mantle", "zh": "粉尘绕"}, "140": {"ja": "冰気錬成", "en": "Frostcraft", "zh": "寒气炼成"}, "141": {"ja": "龍気変換", "en": "Dragon Conversion", "zh": "龙气转换"}, "143": {"ja": "狂竜症【翔】", "en": "Frenzied Bloodlust", "zh": "狂龙症【翔】"}}}</script>
@@ -1809,7 +1809,8 @@ function lowBitClauses(cnf, bitvars, mod, lo, hi, guard) {
   const r = v2Exp(mod);
   if (r === 0) return;
   const allowed = new Set();
-  for (let x = lo; x <= hi; x++) allowed.add(x & ((1 << r) - 1));
+  const hiEff = Math.min(hi, mod - 1);
+  for (let x = lo; x <= hiEff; x++) allowed.add(x & ((1 << r) - 1));
   if (allowed.size >= (1 << r)) return;
   for (let p = 0; p < (1 << r); p++) {
     if (allowed.has(p)) continue;
@@ -2774,7 +2775,30 @@ const SKILL_SUGGEST_NAMES = [...eligible]
 {
   const box = $('skillSuggest');
   let target = null;
-  const hide = () => { box.style.display = 'none'; target = null; };
+  let picking = false;
+  let pickResetTimer = null;
+  const hide = () => { box.style.display = 'none'; target = null; picking = false; };
+  const position = (input) => {
+    const r = input.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const vvLeft = vv ? vv.offsetLeft : 0;
+    const vvTop = vv ? vv.offsetTop : 0;
+    const vvW = vv ? vv.width : innerWidth;
+    const vvBottom = vvTop + (vv ? vv.height : innerHeight);
+    if (r.bottom < vvTop || r.top > vvBottom) { hide(); return; }
+    // Set width/left BEFORE measuring offsetHeight so line wraps are
+    // reflected in boxH (v1.0.12).
+    const boxW = Math.min(vvW - 8, Math.max(160, r.width));
+    box.style.width = boxW + 'px';
+    box.style.left = Math.max(vvLeft + 4, Math.min(r.left, vvLeft + vvW - boxW - 4)) + 'px';
+    box.style.visibility = 'hidden';
+    box.style.display = 'block';
+    const boxH = box.offsetHeight;
+    box.style.top = (r.bottom + boxH + 4 > vvBottom && r.top - boxH - 2 > vvTop)
+      ? (r.top - boxH - 2) + 'px'
+      : (r.bottom + 2) + 'px';
+    box.style.visibility = '';
+  };
   const show = (input) => {
     const q = normalizeSkillKey(input.value.trim());
     if (!q) { hide(); return; }
@@ -2787,30 +2811,53 @@ const SKILL_SUGGEST_NAMES = [...eligible]
     target = input;
     box.innerHTML = hits.map(n =>
       '<button type="button">' + escapeHtml(n) + '</button>').join('');
-    const r = input.getBoundingClientRect();
-    box.style.left = Math.max(4, Math.min(r.left, innerWidth - 180)) + 'px';
-    // Place above the input when the keyboard leaves little room
-    // below, so candidates stay visible (v1.0.4).
-    const vvH = (window.visualViewport && visualViewport.height) || innerHeight;
-    const boxH = Math.min(240, hits.length * 42 + 2);
-    box.style.top = (r.bottom + boxH + 4 > vvH && r.top - boxH - 2 > 0)
-      ? (r.top - boxH - 2) + 'px'
-      : (r.bottom + 2) + 'px';
-    box.style.width = Math.max(160, r.width) + 'px';
-    box.style.display = 'block';
+    position(input);
   };
+  const isSkillInput = t => t && t.tagName === 'INPUT' && t.type === 'text' &&
+    (t.id === 'cond1' || t.id === 'cond2' || /^posS[12]_/.test(t.id) ||
+     t.classList.contains('s1') || t.classList.contains('s2'));
   document.addEventListener('input', e => {
-    const t = e.target;
-    if (t && t.tagName === 'INPUT' && t.type === 'text') show(t);
+    if (isSkillInput(e.target)) show(e.target);
   });
   document.addEventListener('focusin', e => {
     const t = e.target;
-    if (t && t.tagName === 'INPUT' && t.type === 'text' && t.value.trim()) show(t);
+    if (isSkillInput(t)) {
+      if (t.value.trim()) show(t); else hide();
+    } else if (!box.contains(t)) {
+      hide();
+    }
   });
+  document.addEventListener('focusout', e => {
+    if (!target || e.target !== target || picking) return;
+    if (e.relatedTarget && box.contains(e.relatedTarget)) return;
+    hide();
+  });
+  // Prevent touch focusout from hiding the popup before click fires (v1.0.13).
   box.addEventListener('pointerdown', e => {
+    if (!e.target.closest('button')) return;
+    picking = true;
+    clearTimeout(pickResetTimer);
+  });
+  const endPick = () => {
+    if (!picking) return;
+    clearTimeout(pickResetTimer);
+    pickResetTimer = setTimeout(() => {
+      if (!picking) return;
+      picking = false;
+      if (target && document.activeElement !== target) hide();
+    }, 300);
+  };
+  document.addEventListener('pointerup', endPick);
+  document.addEventListener('pointercancel', endPick);
+  // Keep focus on input during desktop click without triggering on touch-scroll.
+  box.addEventListener('mousedown', e => {
+    if (e.target.closest('button')) e.preventDefault();
+  });
+  box.addEventListener('click', e => {
+    picking = false;
+    clearTimeout(pickResetTimer);
     const b = e.target.closest('button');
     if (!b || !target) return;
-    e.preventDefault();
     const t = target;
     t.value = b.textContent;
     t.dispatchEvent(new Event('input', { bubbles: true }));
@@ -2821,8 +2868,17 @@ const SKILL_SUGGEST_NAMES = [...eligible]
     if (!box.contains(e.target) && e.target !== target) hide();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-  addEventListener('scroll', hide, true);
-  addEventListener('resize', hide);
+  addEventListener('scroll', e => {
+    if (e.target === box || !target) return;
+    if (document.activeElement === target) position(target);
+    else hide();
+  }, true);
+  const reposition = () => { if (target) position(target); };
+  addEventListener('resize', reposition);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', reposition);
+    window.visualViewport.addEventListener('scroll', reposition);
+  }
 }
 
 // ---- rows ----
@@ -3341,6 +3397,7 @@ function restore() {
       updateSearchLvOptions();
     }
     saved.raw.slice(0, MAXROWS).forEach((v, i) => {
+      if (!Array.isArray(v) || v.length < 7) return;
       const r = rowEls[i];
       [r.s1.value, r.lv1.value, r.s2.value, r.lv2.value,
        r.sl[0].value, r.sl[1].value, r.sl[2].value] = v;
@@ -3650,10 +3707,10 @@ $('rows').addEventListener('change', (e) => {
   if (root) root.classList.remove('bad');
   onInputChanged(true);
 });
-$('count').addEventListener('change', () => { applyCount(); autosave(); scheduleStaged(); });
+$('count').addEventListener('change', () => { onInputChanged(true); });
 $('modeSel').addEventListener('change', () => {
   document.body.classList.toggle('fullmode', mode() === 'full');
-  applyCount(); autosave(); scheduleStaged();
+  onInputChanged(true);
 });
 $('stagedChk').addEventListener('change', scheduleStaged);
 
@@ -4105,7 +4162,13 @@ function restoreRecoveredSeed() {
 // resolves immediately (configs are prefixes of one sequence, or the
 // same CNF with different eratio, so UNSAT is conclusive for all).
 // Resolves {status:'sat'|'unsat'|'timeout'|'error'|'cancel', ...}.
+function releaseOcrWorker() {
+  if (typeof ocrWorker !== 'undefined' && ocrWorker) {
+    ocrWorker.terminate(); ocrWorker = null; ocrReady = null;
+  }
+}
 async function runConfigs(configs, timeoutSec, statusPrefix) {
+  releaseOcrWorker();
   // Keep the screen awake while solving on phones (best effort).
   // The lock is auto-released when the tab is hidden, so re-acquire
   // on visibilitychange while the run is still going (Claude v3.8.2
@@ -5628,6 +5691,7 @@ async function ensureOcrWorker() {
 async function ocrRecognize(canvas) {
   await ensureOcrWorker();
   const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+  if (!blob) throw new Error('画像の変換に失敗しました。もう一度試してください。');
   const buf = await blob.arrayBuffer();
   const id = ++ocrSeq;
   return new Promise((resolve, reject) => {
@@ -5860,7 +5924,7 @@ function seekVideo(video, sec) {
     const to = setTimeout(() => {
       cleanup();
       reject(new Error(VIDEO_OPEN_HELP));
-    }, 15000);
+    }, 4000);
     video.addEventListener('seeked', onSeeked);
     video.addEventListener('error', onError);
     video.currentTime = Math.min(sec, Math.max(0, video.duration - 0.05));
@@ -5883,15 +5947,90 @@ async function seekAndPresent(video, sec) {
   await seekVideo(video, sec);
   await waitPresented();
 }
-async function extractFromVideo(file, playMode) {
+let glFrameCanvas = null;
+let glTmpCanvas = null;
+function hasNonBlackPixel(data) {
+  for (let i = 0; i < data.length; i += 4096) {
+    if (data[i] + data[i + 1] + data[i + 2] > 0) return true;
+  }
+  return false;
+}
+async function drawVideoFrame(ctx, video, w, h, stats, returnImageData = true) {
+  if (window.createImageBitmap) {
+    try {
+      const bmp = await createImageBitmap(video);
+      ctx.drawImage(bmp, 0, 0, w, h);
+      bmp.close();
+    } catch (e) { ctx.drawImage(video, 0, 0, w, h); }
+  } else {
+    ctx.drawImage(video, 0, 0, w, h);
+  }
+  const img = ctx.getImageData(0, 0, w, h);
+  if (hasNonBlackPixel(img.data)) {
+    if (stats) stats.d2++;
+    return returnImageData ? img : null;
+  }
+  // Firefox Android: 2D canvas transfer from hardware-decoded
+  // video can be all black. Fall back to WebGL texture upload +
+  // readPixels at native video size without Y-flip, then scale
+  // to w*h via 2D canvas (v1.0.12).
+  let glGotFrame = false;
+  try {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (vw > 0 && vh > 0) {
+      if (!glFrameCanvas) glFrameCanvas = document.createElement('canvas');
+      const gl = glFrameCanvas.getContext('webgl') ||
+        glFrameCanvas.getContext('experimental-webgl');
+      if (gl) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+        const fb = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        // WebGL 1 readPixels(UNSIGNED_BYTE) requires Uint8Array, not Uint8ClampedArray (v1.0.13).
+        const buf = new Uint8Array(vw * vh * 4);
+        gl.readPixels(0, 0, vw, vh, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.deleteFramebuffer(fb);
+        gl.deleteTexture(tex);
+        if (hasNonBlackPixel(buf)) {
+          glGotFrame = true;
+          const imgData = new ImageData(new Uint8ClampedArray(buf.buffer), vw, vh);
+          if (vw === w && vh === h) {
+            ctx.putImageData(imgData, 0, 0);
+            if (stats) stats.gl++;
+            return returnImageData ? imgData : null;
+          } else {
+            if (!glTmpCanvas) glTmpCanvas = document.createElement('canvas');
+            if (glTmpCanvas.width !== vw || glTmpCanvas.height !== vh) {
+              glTmpCanvas.width = vw; glTmpCanvas.height = vh;
+            }
+            glTmpCanvas.getContext('2d').putImageData(imgData, 0, 0);
+            ctx.drawImage(glTmpCanvas, 0, 0, w, h);
+            if (stats) stats.gl++;
+            return returnImageData ? ctx.getImageData(0, 0, w, h) : null;
+          }
+        }
+      }
+    }
+  } catch (e) { /* keep the 2D result */ }
+  if (stats && !glGotFrame) stats.black++;
+  return returnImageData ? img : null;
+}
+async function extractFromVideo(file) {
   const url = URL.createObjectURL(file);
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
   video.preload = 'auto';
   // Firefox Android may not present seeked frames for a detached
-  // video element; keep it in the DOM offscreen (v1.0.2).
-  video.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:180px;pointer-events:none';
+  // video element; keep a small preview in the DOM (v1.0.10).
+  video.style.cssText = 'position:fixed;right:8px;bottom:8px;width:160px;height:90px;z-index:9998;pointer-events:none;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.4)';
   document.body.appendChild(video);
   video.src = url;
   try {
@@ -5927,8 +6066,6 @@ async function extractFromVideo(file, playMode) {
     const canvas = document.createElement('canvas');
     canvas.width = SW; canvas.height = SH;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const cellsPc = [], cellsSw = [];
-    const occPc = [], occSw = [];
     // Sample at f/FPS + 0.05 (mid-interval, avoids exact move
     // boundaries and the possibly-unpresented first frame), plus an
     // explicit final sample near the end so a sweep finishing at the
@@ -5943,57 +6080,6 @@ async function extractFromVideo(file, playMode) {
     }
     const frames = sampleTimes.length;
     const want = $('platformSel').value;
-    if (playMode) {
-      // Firefox Android fallback (v1.0.4): seeked frames may never
-      // present, so play the video and sample frames as they show.
-      setOcrStatus(file.name + ': 再生しながら読み取っています', 0.05);
-      video.playbackRate = 2;
-      await video.play().catch(() => {});
-      let lastBucket = -1;
-      while (!video.ended && video.currentTime < duration - 0.02) {
-        checkOcrCancel();
-        const bucket = Math.floor(video.currentTime * FPS);
-        if (bucket !== lastBucket) {
-          lastBucket = bucket;
-          while (cellsPc.length < bucket && want !== 'switch') { cellsPc.push(null); occPc.push(null); }
-          while (cellsSw.length < bucket && want !== 'pc') { cellsSw.push(null); occSw.push(null); }
-          ctx.drawImage(video, 0, 0, SW, SH);
-          const img = ctx.getImageData(0, 0, SW, SH);
-          if (want !== 'switch') {
-            cellsPc[bucket] = ocrDetectCell(img.data, SW, SH, 'pc');
-            occPc[bucket] = ocrGridOccupancy(img.data, SW, SH, 'pc');
-          }
-          if (want !== 'pc') {
-            cellsSw[bucket] = ocrDetectCell(img.data, SW, SH, 'switch');
-            occSw[bucket] = ocrGridOccupancy(img.data, SW, SH, 'switch');
-          }
-          if (bucket % 20 === 0) {
-            setOcrStatus(file.name + ': カーソルの動きを見ています ' + bucket + '/' + frames,
-              bucket / frames * 0.4);
-          }
-        }
-        await new Promise(r => setTimeout(r, 16));
-      }
-      video.pause();
-    }
-    for (let f = 0; !playMode && f < frames; f++) {
-      checkOcrCancel();
-      await seekAndPresent(video, sampleTimes[f]);
-      ctx.drawImage(video, 0, 0, SW, SH);
-      const img = ctx.getImageData(0, 0, SW, SH);
-      if (want !== 'switch') {
-        cellsPc.push(ocrDetectCell(img.data, SW, SH, 'pc'));
-        occPc.push(ocrGridOccupancy(img.data, SW, SH, 'pc'));
-      }
-      if (want !== 'pc') {
-        cellsSw.push(ocrDetectCell(img.data, SW, SH, 'switch'));
-        occSw.push(ocrGridOccupancy(img.data, SW, SH, 'switch'));
-      }
-      if (f % 20 === 0) {
-        setOcrStatus(file.name + ': カーソルの動きを見ています ' + f + '/' + frames + '',
-          f / frames * 0.4);
-      }
-    }
     // Visits are built on the sample index grid; repSec needs the
     // +0.05 offset back. (The final extra sample may sit closer than
     // 0.1s to its neighbour; that only stretches its visit slightly.)
@@ -6012,29 +6098,119 @@ async function extractFromVideo(file, playMode) {
       // Require the same count on at least 3 sampled frames.
       return bestC >= 3 ? bestN : null;
     };
-    const options = [];
-    if (want !== 'switch') {
-      const visits = buildVisits(cellsPc);
-      options.push({ name: 'pc', visits,
-        sweep: ocrPickSweep(visits, 10), occupancy: modeOccupancy(occPc) });
-    }
-    if (want !== 'pc') {
-      const visits = buildVisits(cellsSw);
-      options.push({ name: 'switch', visits,
-        sweep: ocrPickSweep(visits, 10), occupancy: modeOccupancy(occSw) });
-    }
-    options.sort((a, b) =>
-      (b.sweep.visits.length - a.sweep.visits.length) ||
-      ((b.sweep.dwell || 0) - (a.sweep.dwell || 0)));
-    const best = options[0];
-    if ((!best || best.sweep.visits.length < 5) && !playMode) {
-      // Seek sampling found nothing (Firefox Android): retry by
-      // playing the video and sampling presented frames.
-      return await extractFromVideo(file, true);
+    // Reuse the same <video> element across seek pass and playback fallback
+    // so we never decode or mount two videos at once (v1.0.12).
+    let usedPlayMode = false;
+    let best = null;
+    let cellsPc = [], cellsSw = [];
+    const frameStats = { d2: 0, gl: 0, black: 0 };
+    let prevFrameStats = { d2: 0, gl: 0, black: 0 };
+    for (const playMode of [false, true]) {
+      usedPlayMode = playMode;
+      cellsPc = []; cellsSw = [];
+      const occPc = [], occSw = [];
+      if (playMode) prevFrameStats = { ...frameStats };
+      frameStats.d2 = 0; frameStats.gl = 0; frameStats.black = 0;
+      if (playMode) {
+        // Firefox Android fallback (v1.0.10): seeked frames may never
+        // present, so play the video and sample frames as they show.
+        setOcrStatus(file.name + ': 再生しながら読み取っています', 0.05);
+        await seekVideo(video, 0).catch(() => {});
+        video.playbackRate = 1;
+        await video.play().catch(() => {});
+        let lastBucket = -1;
+        let lastTime = -1, lastMove = Date.now();
+        while (!video.ended && !video.paused && video.currentTime < duration - 0.02) {
+          if (video.currentTime !== lastTime) { lastTime = video.currentTime; lastMove = Date.now(); }
+          else if (Date.now() - lastMove > 3000) break;
+          checkOcrCancel();
+          const bucket = Math.floor(video.currentTime * FPS);
+          if (bucket !== lastBucket) {
+            lastBucket = bucket;
+            while (cellsPc.length < bucket && want !== 'switch') { cellsPc.push(null); occPc.push(null); }
+            while (cellsSw.length < bucket && want !== 'pc') { cellsSw.push(null); occSw.push(null); }
+            const img = await drawVideoFrame(ctx, video, SW, SH, frameStats, true);
+            if (want !== 'switch') {
+              cellsPc[bucket] = ocrDetectCell(img.data, SW, SH, 'pc');
+              occPc[bucket] = ocrGridOccupancy(img.data, SW, SH, 'pc');
+            }
+            if (want !== 'pc') {
+              cellsSw[bucket] = ocrDetectCell(img.data, SW, SH, 'switch');
+              occSw[bucket] = ocrGridOccupancy(img.data, SW, SH, 'switch');
+            }
+            if (bucket % 20 === 0) {
+              setOcrStatus(file.name + ': カーソルの動きを見ています ' + bucket + '/' + frames,
+                Math.min(1, bucket / frames) * 0.4);
+            }
+          }
+          await new Promise(r => setTimeout(r, 16));
+        }
+        video.pause();
+      } else {
+        let consecFail = 0;
+        for (let f = 0; f < frames; f++) {
+          checkOcrCancel();
+          try {
+            await seekAndPresent(video, sampleTimes[f]);
+            consecFail = 0;
+          } catch (e) {
+            if (++consecFail >= 3) break;
+            // A single stuck seek (Firefox near the tail) must not kill
+            // the whole read; skip this sample (v1.0.10).
+            if (want !== 'switch') { cellsPc.push(null); occPc.push(null); }
+            if (want !== 'pc') { cellsSw.push(null); occSw.push(null); }
+            continue;
+          }
+          const img = await drawVideoFrame(ctx, video, SW, SH, frameStats, true);
+          if (want !== 'switch') {
+            cellsPc.push(ocrDetectCell(img.data, SW, SH, 'pc'));
+            occPc.push(ocrGridOccupancy(img.data, SW, SH, 'pc'));
+          }
+          if (want !== 'pc') {
+            cellsSw.push(ocrDetectCell(img.data, SW, SH, 'switch'));
+            occSw.push(ocrGridOccupancy(img.data, SW, SH, 'switch'));
+          }
+          if (f % 20 === 0) {
+            setOcrStatus(file.name + ': カーソルの動きを見ています ' + f + '/' + frames + '',
+              f / frames * 0.4);
+          }
+        }
+      }
+      const options = [];
+      if (want !== 'switch') {
+        const visits = buildVisits(cellsPc);
+        options.push({ name: 'pc', visits,
+          sweep: ocrPickSweep(visits, 10), occupancy: modeOccupancy(occPc) });
+      }
+      if (want !== 'pc') {
+        const visits = buildVisits(cellsSw);
+        options.push({ name: 'switch', visits,
+          sweep: ocrPickSweep(visits, 10), occupancy: modeOccupancy(occSw) });
+      }
+      options.sort((a, b) =>
+        (b.sweep.visits.length - a.sweep.visits.length) ||
+        ((b.sweep.dwell || 0) - (a.sweep.dwell || 0)));
+      best = options[0];
+      if (best && best.sweep.visits.length >= 5) break;
     }
     if (!best || best.sweep.visits.length < 5) {
+      const detPc = cellsPc.filter(c => c !== null).length;
+      const detSw = cellsSw.filter(c => c !== null).length;
+      const detCount = want === 'switch' ? detSw : (want === 'pc' ? detPc : Math.max(detPc, detSw));
+      const st = (frameStats.d2 + frameStats.gl + frameStats.black) > 0
+        ? frameStats : prevFrameStats;
+      const frameMode = (st.d2 + st.gl + st.black) === 0
+        ? 'フレーム未取得'
+        : st.d2 > 0
+          ? (st.gl > 0 ? '2D取得+GL取得' : '2D取得')
+          : (st.gl > 0 ? 'GL取得' : '黒のまま');
       throw new Error(file.name + ': カーソルの動きが見つかりませんでした。' +
-        '受け取り画面で、順番にカーソルを動かした動画か確認してください。');
+        '(検出フレーム ' + detCount + '/' + frames +
+        ', 最長連続 ' + (best ? best.sweep.visits.length : 0) + '個, ' + frameMode + ')' +
+        '受け取り画面で、順番にカーソルを動かした動画か確認してください。' +
+        (/Firefox/.test(navigator.userAgent)
+          ? 'Firefoxでは動画フレームを取得できない場合があります。Chromeで開くか、画像読み取り・手入力を使ってください。'
+          : ''));
     }
     // Reconstruct the whole screen (0..occupancy-1) when occupancy is
     // known: cells whose visit was missed become explicit missing
@@ -6053,7 +6229,7 @@ async function extractFromVideo(file, playMode) {
     const charms = [];
     const full = document.createElement('canvas');
     full.width = W; full.height = H;
-    const fctx = full.getContext('2d');
+    const fctx = full.getContext('2d', { willReadFrequently: true });
     // Cell-verified representative frame: after seeking, detect the
     // cursor cell in the drawn frame and check it matches the visit.
     // Browser seek+drawImage can present a stale frame (measured
@@ -6062,22 +6238,23 @@ async function extractFromVideo(file, playMode) {
     // cheaper and more reliable than requestVideoFrameCallback,
     // which may not fire while paused (105s sampling in headless).
     const grabFrame = async (sec) => {
-      if (playMode) {
+      if (usedPlayMode) {
         // Seek a little before, then play up to the target so the
         // frame actually presents before drawing (Firefox).
         await seekVideo(video, Math.max(0, sec - 0.25)).catch(() => {});
         video.playbackRate = 1;
         await video.play().catch(() => {});
         const t0 = Date.now();
-        while (video.currentTime < sec && !video.ended && Date.now() - t0 < 2000) {
+        while (video.currentTime < sec && !video.ended && !video.paused && Date.now() - t0 < 2000) {
+          checkOcrCancel();
           await new Promise(r => setTimeout(r, 16));
         }
         video.pause();
       } else {
         await seekAndPresent(video, sec);
       }
-      fctx.drawImage(video, 0, 0, W, H);
-      ctx.drawImage(video, 0, 0, SW, SH);
+      await drawVideoFrame(fctx, video, W, H, null, false);
+      ctx.drawImage(full, 0, 0, SW, SH);
       const img = ctx.getImageData(0, 0, SW, SH);
       return ocrDetectCell(img.data, SW, SH, best.name);
     };
@@ -6088,7 +6265,11 @@ async function extractFromVideo(file, playMode) {
         charms.push({ missing: true, cell: v.cell });
         continue;
       }
-      let detected = await grabFrame(v.repSec);
+      const ignoreNonCancel = e => {
+        if (e && e.message === '__ocr_cancelled__') throw e;
+        return null;
+      };
+      let detected = await grabFrame(v.repSec).catch(ignoreNonCancel);
       if (detected !== v.cell) {
         // Retry inside the visit window first (the cursor was on
         // this cell for the whole window, so a verifying frame
@@ -6104,7 +6285,7 @@ async function extractFromVideo(file, playMode) {
         }
         for (const sec of tries) {
           checkOcrCancel();
-          detected = await grabFrame(sec);
+          detected = await grabFrame(sec).catch(ignoreNonCancel);
           if (detected === v.cell) break;
         }
       }
@@ -6133,6 +6314,7 @@ async function extractFromVideo(file, playMode) {
     URL.revokeObjectURL(url);
     video.removeAttribute('src');
     video.load(); // release the decoder/buffer promptly (Gemini)
+    if (glTmpCanvas) { glTmpCanvas.width = 0; glTmpCanvas.height = 0; }
   }
 }
 async function extractFromScreenshot(file, platformName) {
