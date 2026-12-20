@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.1</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.2</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -487,6 +487,9 @@
     #doneToastTitle { font-size:21px; }
     #doneToastNext { font-size:15px; }
   }
+.skill-suggest{position:fixed;z-index:9999;background:#fff;border:1px solid #999;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25);max-height:240px;overflow:auto;min-width:160px}
+.skill-suggest button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;font-size:16px;cursor:pointer}
+.skill-suggest button:active,.skill-suggest button:hover{background:#eef4ff}
 </style>
 </head>
 <body>
@@ -505,7 +508,7 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.1</span>
+    <span class="ver-pill">v1.0.2</span>
   </div>
   <p class="lead">覇気で出た護石を出た順に<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先に出るか検索できます。スキル名2つだけでOK・データは端末内のみで処理されます。</p>
 
@@ -516,7 +519,7 @@
       <div class="search-left">
         <div class="field">
           <label for="cond1">スキル1（どちらでも可）</label>
-          <input type="text" id="cond1" list="skillList" placeholder="例：攻撃、弱点特効（正式名）">
+          <input type="text" id="cond1" placeholder="例：攻撃、弱点特効（正式名）">
         </div>
         <div class="field">
           <label for="condLv1">Lv以上</label>
@@ -526,7 +529,7 @@
         </div>
         <div class="field">
           <label for="cond2">スキル2（空欄可）</label>
-          <input type="text" id="cond2" list="skillList" placeholder="例：見切り、超会心（空欄可）">
+          <input type="text" id="cond2" placeholder="例：見切り、超会心（空欄可）">
         </div>
         <div class="field">
           <label for="condLv2">Lv以上</label>
@@ -578,11 +581,11 @@
         予測の中から同じ並びを探して、いまの位置を合わせます。探す範囲は、計算した並びの最初から、
         いまの位置の50,000個先までです。先に計算するか、引き継ぎコードを貼ってください。</p>
       <div class="pos-rows">
-          <div class="pos-row"><span class="pos-no">1個目</span><input type="text" id="posS1_1" list="skillList" placeholder="スキル1" aria-label="1個目のスキル1"><input type="text" id="posS2_1" list="skillList" placeholder="スキル2" aria-label="1個目のスキル2"></div>
-          <div class="pos-row"><span class="pos-no">2個目</span><input type="text" id="posS1_2" list="skillList" placeholder="スキル1" aria-label="2個目のスキル1"><input type="text" id="posS2_2" list="skillList" placeholder="スキル2" aria-label="2個目のスキル2"></div>
-          <div class="pos-row"><span class="pos-no">3個目</span><input type="text" id="posS1_3" list="skillList" placeholder="スキル1" aria-label="3個目のスキル1"><input type="text" id="posS2_3" list="skillList" placeholder="スキル2" aria-label="3個目のスキル2"></div>
-          <div class="pos-row"><span class="pos-no">4個目</span><input type="text" id="posS1_4" list="skillList" placeholder="スキル1" aria-label="4個目のスキル1"><input type="text" id="posS2_4" list="skillList" placeholder="スキル2" aria-label="4個目のスキル2"></div>
-          <div class="pos-row"><span class="pos-no">5個目</span><input type="text" id="posS1_5" list="skillList" placeholder="スキル1" aria-label="5個目のスキル1"><input type="text" id="posS2_5" list="skillList" placeholder="スキル2" aria-label="5個目のスキル2"></div>
+          <div class="pos-row"><span class="pos-no">1個目</span><input type="text" id="posS1_1" placeholder="スキル1" aria-label="1個目のスキル1"><input type="text" id="posS2_1" placeholder="スキル2" aria-label="1個目のスキル2"></div>
+          <div class="pos-row"><span class="pos-no">2個目</span><input type="text" id="posS1_2" placeholder="スキル1" aria-label="2個目のスキル1"><input type="text" id="posS2_2" placeholder="スキル2" aria-label="2個目のスキル2"></div>
+          <div class="pos-row"><span class="pos-no">3個目</span><input type="text" id="posS1_3" placeholder="スキル1" aria-label="3個目のスキル1"><input type="text" id="posS2_3" placeholder="スキル2" aria-label="3個目のスキル2"></div>
+          <div class="pos-row"><span class="pos-no">4個目</span><input type="text" id="posS1_4" placeholder="スキル1" aria-label="4個目のスキル1"><input type="text" id="posS2_4" placeholder="スキル2" aria-label="4個目のスキル2"></div>
+          <div class="pos-row"><span class="pos-no">5個目</span><input type="text" id="posS1_5" placeholder="スキル1" aria-label="5個目のスキル1"><input type="text" id="posS2_5" placeholder="スキル2" aria-label="5個目のスキル2"></div>
       </div>
       <div class="btn-row">
         <button id="posFindBtn" type="button">この並びで位置を探す</button>
@@ -688,7 +691,7 @@
       <span class="typhead">種類</span><span>行操作</span></div>
     <div class="scrollY" id="rows"></div>
     <div class="filter-empty" id="filterEmpty" style="display:none;margin:6px 0">⚠️・？の行はありません。「すべて表示に戻す」で全行に戻せます。</div>
-    <datalist id="skillList"></datalist>
+    <div id="skillSuggest" class="skill-suggest" style="display:none"></div>
     <div class="warnbox" id="candPanel" style="display:none"></div>
     <div class="meta" id="fillMeta"></div>
     <div class="bulk-bar">
@@ -1281,7 +1284,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.1</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.2</footer>
 </main>
 
 <script id="vigor-data" type="application/json">{"rows": [{"s": 1, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 2, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 3, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 4, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 5, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 6, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 7, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 8, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 9, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 7, 5, 0, 0], "s2": [50, 38, 7, 5, 0, 0, 0]}, {"s": 10, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 11, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 12, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 13, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 14, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 15, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 16, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 17, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 18, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 19, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 20, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 21, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 22, "g": 3, "gp": [5, 5], "s1": [0, 90, 7, 3, 0, 0, 0], "s2": [90, 7, 3, 0, 0, 0, 0]}, {"s": 23, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 24, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 25, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 26, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 27, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 28, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 30, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 31, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 32, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 33, "g": 0, "gp": [7, 7], "s1": [0, 0, 85, 10, 5, 0, 0], "s2": [0, 85, 10, 5, 0, 0, 0]}, {"s": 34, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 35, "g": 2, "gp": [5, 5], "s1": [0, 0, 88, 7, 5, 0, 0], "s2": [0, 88, 7, 5, 0, 0, 0]}, {"s": 36, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 37, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 38, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 39, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 40, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 41, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 42, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 43, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 44, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 45, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 46, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 47, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 48, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 49, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 50, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 51, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 52, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 53, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 54, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 55, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 56, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 45, 30, 15, 10], "s2": [0, 0, 45, 30, 15, 10, 0]}, {"s": 57, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 58, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 59, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 60, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 61, "g": 1, "gp": [5, 5], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 62, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 63, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 64, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 65, "g": 1, "gp": [6, 6], "s1": [0, 0, 60, 25, 15, 0, 0], "s2": [0, 60, 25, 15, 0, 0, 0]}, {"s": 66, "g": 1, "gp": [6, 6], "s1": [34, 33, 33, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 67, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 68, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 69, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 70, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 71, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 72, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 73, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 74, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 75, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 76, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 77, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 78, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 79, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 80, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 81, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 84, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 85, "g": 1, "gp": [5, 5], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 100, 0, 0, 0, 0, 0]}, {"s": 86, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 87, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 88, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 89, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 90, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 91, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 92, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 93, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 94, "g": 3, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 95, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 96, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 97, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 98, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 99, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 104, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 105, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 106, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 107, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 108, "g": 2, "gp": [6, 6], "s1": [0, 88, 7, 5, 0, 0, 0], "s2": [88, 7, 5, 0, 0, 0, 0]}, {"s": 116, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 122, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 123, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 124, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 125, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 126, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 127, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 128, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 129, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 131, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 100, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 101, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 102, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 103, "g": 1, "gp": [4, 4], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 112, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 117, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 113, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 114, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 115, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 119, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 120, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 130, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 134, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 118, "g": 0, "gp": [5, 5], "s1": [0, 45, 30, 15, 10, 0, 0], "s2": [45, 30, 15, 10, 0, 0, 0]}, {"s": 132, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 121, "g": 0, "gp": [5, 5], "s1": [50, 35, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 135, "g": 0, "gp": [5, 5], "s1": [85, 15, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 136, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 137, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 145, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 138, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 139, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 140, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 141, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 143, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}], "p1": [15, 38, 32, 15], "p2": [15, 38, 32, 15], "second": {"0": 100, "1": 100, "2": 100, "3": 100}, "mystery": [[2, [4, 1, 1]], [2, [3, 3, 1]], [2, [2, 2, 2]], [5, [4, 1, 0]], [5, [3, 2, 1]], [5, [3, 3, 0]], [6, [4, 0, 0]], [6, [3, 1, 1]], [6, [3, 2, 0]], [6, [2, 2, 1]], [11, [3, 1, 0]], [11, [2, 2, 0]], [11, [3, 0, 0]], [11, [2, 1, 0]], [11, [1, 1, 1]]], "names": {"1": {"ja": "攻撃", "en": "Attack Boost", "zh": "攻击"}, "2": {"ja": "挑戦者", "en": "Agitator", "zh": "挑战者"}, "3": {"ja": "フルチャージ", "en": "Peak Performance", "zh": "无伤"}, "4": {"ja": "逆恨み", "en": "Resentment", "zh": "怨恨"}, "5": {"ja": "死中に活", "en": "Resuscitate", "zh": "死里逃生"}, "6": {"ja": "見切り", "en": "Critical Eye", "zh": "看破"}, "7": {"ja": "超会心", "en": "Critical Boost", "zh": "超会心"}, "8": {"ja": "弱点特効", "en": "Weakness Exploit", "zh": "弱点特效"}, "9": {"ja": "力の解放", "en": "Latent Power", "zh": "力量解放"}, "10": {"ja": "渾身", "en": "Maximum Might", "zh": "精神抖擞"}, "11": {"ja": "会心撃【属性】", "en": "Critical Element", "zh": "会心击【属性】"}, "12": {"ja": "達人芸", "en": "Master's Touch", "zh": "达人艺"}, "13": {"ja": "火属性攻撃強化", "en": "Fire Attack", "zh": "火属性攻击强化"}, "14": {"ja": "水属性攻撃強化", "en": "Water Attack", "zh": "水属性攻击强化"}, "15": {"ja": "氷属性攻撃強化", "en": "Ice Attack", "zh": "冰属性攻击强化"}, "16": {"ja": "雷属性攻撃強化", "en": "Thunder Attack", "zh": "雷属性攻击强化"}, "17": {"ja": "龍属性攻撃強化", "en": "Dragon Attack", "zh": "龙属性攻击强化"}, "18": {"ja": "毒属性強化", "en": "Poison Attack", "zh": "毒属性强化"}, "19": {"ja": "麻痺属性強化", "en": "Paralysis Attack", "zh": "麻痹属性强化"}, "20": {"ja": "睡眠属性強化", "en": "Sleep Attack", "zh": "睡眠属性强化"}, "21": {"ja": "爆破属性強化", "en": "Blast Attack", "zh": "爆破属性强化"}, "22": {"ja": "匠", "en": "Handicraft", "zh": "匠"}, "23": {"ja": "業物", "en": "Razor Sharp", "zh": "利刃"}, "24": {"ja": "弾丸節約", "en": "Spare Shot", "zh": "弹丸节约"}, "25": {"ja": "剛刃研磨", "en": "Protective Polish", "zh": "刚刃打磨"}, "26": {"ja": "心眼", "en": "Mind's Eye", "zh": "心眼"}, "27": {"ja": "弾導強化", "en": "Ballistics", "zh": "弹道强化"}, "28": {"ja": "鈍器使い", "en": "Bludgeoner", "zh": "钝器能手"}, "30": {"ja": "集中", "en": "Focus", "zh": "集中"}, "31": {"ja": "強化持続", "en": "Power Prolonger", "zh": "强化持续"}, "32": {"ja": "ランナー", "en": "Marathon Runner", "zh": "跑者"}, "33": {"ja": "体術", "en": "Constitution", "zh": "体术"}, "34": {"ja": "スタミナ急速回復", "en": "Stamina Surge", "zh": "耐力急速回复"}, "35": {"ja": "ガード性能", "en": "Guard", "zh": "防御性能"}, "36": {"ja": "ガード強化", "en": "Guard Up", "zh": "防御强化"}, "37": {"ja": "攻めの守勢", "en": "Offensive Guard", "zh": "攻击守势"}, "38": {"ja": "抜刀術【技】", "en": "Critical Draw", "zh": "拔刀术【技】"}, "39": {"ja": "抜刀術【力】", "en": "Punishing Draw", "zh": "拔刀术【力】"}, "40": {"ja": "納刀術", "en": "Quick Sheathe", "zh": "纳刀术"}, "41": {"ja": "ＫＯ術", "en": "Slugger", "zh": "击晕术"}, "42": {"ja": "スタミナ奪取", "en": "Stamina Thief", "zh": "夺取耐力"}, "43": {"ja": "滑走強化", "en": "Affinity Sliding", "zh": "滑走强化"}, "44": {"ja": "笛吹き名人", "en": "Horn Maestro", "zh": "吹笛名人"}, "45": {"ja": "砲術", "en": "Artillery", "zh": "炮术"}, "46": {"ja": "砲弾装填", "en": "Load Shells", "zh": "炮弹装填"}, "47": {"ja": "特殊射撃強化", "en": "Special Ammo Boost", "zh": "特殊射击强化"}, "48": {"ja": "通常弾・連射矢強化", "en": "Normal/Rapid Up", "zh": "通常弹・连射箭强化"}, "49": {"ja": "貫通弾・貫通矢強化", "en": "Pierce Up", "zh": "贯穿弹・贯穿箭强化"}, "50": {"ja": "散弾・拡散矢強化", "en": "Spread Up", "zh": "散弹・扩散箭强化"}, "51": {"ja": "装填拡張", "en": "Ammo Up", "zh": "装填扩充"}, "52": {"ja": "装填速度", "en": "Reload Speed", "zh": "装填速度"}, "53": {"ja": "反動軽減", "en": "Recoil Down", "zh": "减轻后坐力"}, "54": {"ja": "ブレ抑制", "en": "Steadiness", "zh": "抑制偏移"}, "55": {"ja": "速射強化", "en": "Rapid Fire Up", "zh": "速射强化"}, "56": {"ja": "防御", "en": "Defense Boost", "zh": "防御"}, "57": {"ja": "精霊の加護", "en": "Divine Blessing", "zh": "精灵加护"}, "58": {"ja": "体力回復量ＵＰ", "en": "Recovery Up", "zh": "体力回复量提升"}, "59": {"ja": "回復速度", "en": "Recovery Speed", "zh": "回复速度"}, "60": {"ja": "早食い", "en": "Speed Eating", "zh": "快吃"}, "61": {"ja": "耳栓", "en": "Earplugs", "zh": "耳塞"}, "62": {"ja": "風圧耐性", "en": "Windproof", "zh": "风压耐性"}, "63": {"ja": "耐震", "en": "Tremor Resistance", "zh": "耐震"}, "64": {"ja": "泡沫の舞", "en": "Bubbly Dance", "zh": "泡沫之舞"}, "65": {"ja": "回避性能", "en": "Evade Window", "zh": "回避性能"}, "66": {"ja": "回避距離ＵＰ", "en": "Evade Extender", "zh": "回避距离提升"}, "67": {"ja": "火耐性", "en": "Fire Resistance", "zh": "火耐性"}, "68": {"ja": "水耐性", "en": "Water Resistance", "zh": "水耐性"}, "69": {"ja": "氷耐性", "en": "Ice Resistance", "zh": "冰耐性"}, "70": {"ja": "雷耐性", "en": "Thunder Resistance", "zh": "雷耐性"}, "71": {"ja": "龍耐性", "en": "Dragon Resistance", "zh": "龙耐性"}, "72": {"ja": "属性やられ耐性", "en": "Blight Resistance", "zh": "属性异常状态的耐性"}, "73": {"ja": "毒耐性", "en": "Poison Resistance", "zh": "毒耐性"}, "74": {"ja": "麻痺耐性", "en": "Paralysis Resistance", "zh": "麻痹耐性"}, "75": {"ja": "睡眠耐性", "en": "Sleep Resistance", "zh": "睡眠耐性"}, "76": {"ja": "気絶耐性", "en": "Stun Resistance", "zh": "昏厥耐性"}, "77": {"ja": "泥雪耐性", "en": "Muck Resistance", "zh": "泥雪耐性"}, "78": {"ja": "爆破やられ耐性", "en": "Blast Resistance", "zh": "爆破异常状态的耐性"}, "79": {"ja": "植生学", "en": "Botanist", "zh": "植生学"}, "80": {"ja": "地質学", "en": "Geologist", "zh": "地质学"}, "81": {"ja": "破壊王", "en": "Partbreaker", "zh": "破坏王"}, "84": {"ja": "幸運", "en": "Good Luck", "zh": "幸运"}, "85": {"ja": "砥石使用高速化", "en": "Speed Sharpening", "zh": "砥石使用高速化"}, "86": {"ja": "ボマー", "en": "Bombardier", "zh": "炸弹客"}, "87": {"ja": "キノコ大好き", "en": "Mushroomancer", "zh": "最爱蘑菇"}, "88": {"ja": "アイテム使用強化", "en": "Item Prolonger", "zh": "道具使用强化"}, "89": {"ja": "広域化", "en": "Wide-Range", "zh": "广域化"}, "90": {"ja": "満足感", "en": "Free Meal", "zh": "满足感"}, "91": {"ja": "火事場力", "en": "Heroics", "zh": "火场怪力"}, "92": {"ja": "不屈", "en": "Fortify", "zh": "不屈"}, "93": {"ja": "ひるみ軽減", "en": "Flinch Free", "zh": "减轻胆怯"}, "94": {"ja": "ジャンプ鉄人", "en": "Jump Master", "zh": "跳跃铁人"}, "95": {"ja": "剥ぎ取り鉄人", "en": "Carving Pro", "zh": "剥取铁人"}, "96": {"ja": "腹減り耐性", "en": "Hunger Resistance", "zh": "饥饿耐性"}, "97": {"ja": "飛び込み", "en": "Leap of Faith", "zh": "飞身跃入"}, "98": {"ja": "陽動", "en": "Diversion", "zh": "佯动"}, "99": {"ja": "乗り名人", "en": "Master Mounter", "zh": "骑乘名人"}, "104": {"ja": "翔蟲使い", "en": "Wirebug Whisperer", "zh": "翔虫使"}, "105": {"ja": "壁面移動", "en": "Wall Runner", "zh": "墙面移动"}, "106": {"ja": "逆襲", "en": "Counterstrike", "zh": "逆袭"}, "107": {"ja": "高速変形", "en": "Rapid Morph", "zh": "高速变形"}, "108": {"ja": "鬼火纏", "en": "Hellfire Cloak", "zh": "鬼火缠"}, "116": {"ja": "災禍転福", "en": "Coalescence", "zh": "因祸得福"}, "122": {"ja": "合気", "en": "Redirection", "zh": "合气"}, "123": {"ja": "供応", "en": "Spiribird's Call", "zh": "提供"}, "124": {"ja": "チャージマスター", "en": "Charge Master", "zh": "蓄力大师"}, "125": {"ja": "攻勢", "en": "Foray", "zh": "攻势"}, "126": {"ja": "チューンアップ", "en": "Tune-Up", "zh": "零件改造"}, "127": {"ja": "研磨術【鋭】", "en": "Grinder (S)", "zh": "打磨术【锐】"}, "128": {"ja": "刃鱗磨き", "en": "Bladescale Hone", "zh": "刃鳞打磨"}, "129": {"ja": "壁面移動【翔】", "en": "Wall Runner (Boost)", "zh": "走壁移动【翔】"}, "131": {"ja": "連撃", "en": "Burst", "zh": "连击"}, "100": {"ja": "霞皮の恩恵", "en": "Chameleos Blessing", "zh": "霞皮的恩惠"}, "101": {"ja": "鋼殻の恩恵", "en": "Kushala Blessing", "zh": "钢壳的恩惠"}, "102": {"ja": "炎鱗の恩恵", "en": "Teostra Blessing", "zh": "炎鳞的恩惠"}, "103": {"ja": "龍気活性", "en": "Dragonheart", "zh": "龙气活性"}, "112": {"ja": "血氣", "en": "Blood Rite", "zh": "气血"}, "117": {"ja": "狂竜症【蝕】", "en": "Bloodlust", "zh": "狂龙症【蚀】"}, "113": {"ja": "伏魔響命", "en": "Dereliction", "zh": "伏魔耗命"}, "114": {"ja": "激昂", "en": "Furious", "zh": "激昂"}, "115": {"ja": "業鎧【修羅】", "en": "Mail of Hellfire", "zh": "业铠【修罗】"}, "119": {"ja": "闇討ち", "en": "Sneak Attack", "zh": "偷袭"}, "120": {"ja": "巧撃", "en": "Adrenaline Rush", "zh": "巧击"}, "130": {"ja": "弱点特効【属性】", "en": "Element Exploit", "zh": "弱点特效【属性】"}, "134": {"ja": "状態異常確定蓄積", "en": "Status Trigger", "zh": "状态异常必定累积"}, "118": {"ja": "顕如盤石", "en": "Defiance", "zh": "坚如磐石"}, "132": {"ja": "根性", "en": "Guts", "zh": "毅力"}, "121": {"ja": "煽衛", "en": "Embolden", "zh": "嘲讽防御"}, "135": {"ja": "剛心", "en": "Intrepid Heart", "zh": "刚心"}, "136": {"ja": "蓄積時攻撃強化", "en": "Buildup Boost", "zh": "累积时攻击强化"}, "137": {"ja": "狂化", "en": "Berserk", "zh": "狂化"}, "145": {"ja": "奮闘", "en": "Strife", "zh": "奋斗"}, "138": {"ja": "風纏", "en": "Wind Mantle", "zh": "风绕"}, "139": {"ja": "粉塵纏", "en": "Powder Mantle", "zh": "粉尘绕"}, "140": {"ja": "冰気錬成", "en": "Frostcraft", "zh": "寒气炼成"}, "141": {"ja": "龍気変換", "en": "Dragon Conversion", "zh": "龙气转换"}, "143": {"ja": "狂竜症【翔】", "en": "Frenzied Bloodlust", "zh": "狂龙症【翔】"}}}</script>
@@ -2762,13 +2765,58 @@ function updateSearchLvOptions() {
     setLvOptions($(lvEl), sid == null ? 7 : maxSkillLv(sid));
   }
 }
+const SKILL_SUGGEST_NAMES = [...eligible]
+  .map(r => skillName(r.s))
+  .sort((a, b) => a.localeCompare(b, 'ja'));
+// Custom suggestion popup instead of <datalist>: Firefox Android
+// shows no candidates and the X in-app browser covers the screen
+// with the native list (v1.0.2).
 {
-  const sorted = [...eligible].sort((a, b) =>
-    skillName(a.s).localeCompare(skillName(b.s), 'ja'));
-  // Skill-name only: the internal ID must not appear in the
-  // suggestion list (v3.9.10).
-  $('skillList').innerHTML = sorted.map(r =>
-    '<option value="' + skillName(r.s) + '"></option>').join('');
+  const box = $('skillSuggest');
+  let target = null;
+  const hide = () => { box.style.display = 'none'; target = null; };
+  const show = (input) => {
+    const q = normalizeSkillKey(input.value.trim());
+    if (!q) { hide(); return; }
+    const hits = SKILL_SUGGEST_NAMES
+      .filter(n => normalizeSkillKey(n).includes(q))
+      .sort((a, b) => (normalizeSkillKey(a).startsWith(q) ? 0 : 1) -
+                      (normalizeSkillKey(b).startsWith(q) ? 0 : 1))
+      .slice(0, 8);
+    if (!hits.length || hits.length === 1 && hits[0] === input.value.trim()) { hide(); return; }
+    target = input;
+    box.innerHTML = hits.map(n =>
+      '<button type="button">' + escapeHtml(n) + '</button>').join('');
+    const r = input.getBoundingClientRect();
+    box.style.left = Math.max(4, Math.min(r.left, innerWidth - 180)) + 'px';
+    box.style.top = Math.min(r.bottom + 2, innerHeight - 250) + 'px';
+    box.style.width = Math.max(160, r.width) + 'px';
+    box.style.display = 'block';
+  };
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t && t.tagName === 'INPUT' && t.type === 'text') show(t);
+  });
+  document.addEventListener('focusin', e => {
+    const t = e.target;
+    if (t && t.tagName === 'INPUT' && t.type === 'text' && t.value.trim()) show(t);
+  });
+  box.addEventListener('pointerdown', e => {
+    const b = e.target.closest('button');
+    if (!b || !target) return;
+    e.preventDefault();
+    const t = target;
+    t.value = b.textContent;
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+    t.dispatchEvent(new Event('change', { bubbles: true }));
+    hide(); t.focus();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!box.contains(e.target) && e.target !== target) hide();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', hide, true);
+  addEventListener('resize', hide);
 }
 
 // ---- rows ----
@@ -2784,10 +2832,10 @@ const ocrMeta = Array.from({ length: MAXROWS }, () => ({ s1: null, s2: null }));
   for (let i = 0; i < MAXROWS; i++) {
     html += '<div class="charm" data-i="' + i + '">' +
       '<span class="no">' + (i + 1) + '</span>' +
-      '<input type="text" class="s1" list="skillList" placeholder="スキル1" aria-label="スキル1">' +
+      '<input type="text" class="s1" placeholder="スキル1" aria-label="スキル1">' +
       '<button type="button" class="badge b1" title="候補を確認する">⚠️</button>' +
       '<select class="lv1 fullonly" aria-label="スキル1のLv">' + lvOpts + '</select>' +
-      '<input type="text" class="s2" list="skillList" placeholder="スキル2" aria-label="スキル2">' +
+      '<input type="text" class="s2" placeholder="スキル2" aria-label="スキル2">' +
       '<button type="button" class="badge b2" title="候補を確認する">⚠️</button>' +
       '<select class="lv2 fullonly" aria-label="スキル2のLv">' + lvOpts + '</select>' +
       '<select class="sl0 fullonly" aria-label="スロット1">' + slOpts + '</select>' +
@@ -5822,7 +5870,7 @@ function seekVideo(video, sec) {
 function waitPresented() {
   return Promise.race([
     new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))),
-    new Promise(r => setTimeout(r, 150)),
+    new Promise(r => setTimeout(r, 500)),
   ]);
 }
 async function seekAndPresent(video, sec) {
@@ -5834,6 +5882,11 @@ async function extractFromVideo(file) {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
+  video.preload = 'auto';
+  // Firefox Android may not present seeked frames for a detached
+  // video element; keep it in the DOM offscreen (v1.0.2).
+  video.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:180px;pointer-events:none';
+  document.body.appendChild(video);
   video.src = url;
   try {
     await new Promise((resolve, reject) => {
@@ -6019,6 +6072,7 @@ async function extractFromVideo(file) {
     return { charms, platform: best.name, sweepKind: best.sweep.kind,
              occupancy: best.occupancy, missingCells };
   } finally {
+    video.remove();
     URL.revokeObjectURL(url);
     video.removeAttribute('src');
     video.load(); // release the decoder/buffer promptly (Gemini)
