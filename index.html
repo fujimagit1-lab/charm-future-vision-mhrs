@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.25</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.26</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,7 +508,7 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.25</span>
+    <span class="ver-pill">v1.0.26</span>
   </div>
   <p class="lead">護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
   <button type="button" id="firstTimeBtn" style="display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;font-weight:700;color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer">初めての人はこちら（使い方動画）</button>
@@ -520,21 +520,21 @@
       <div class="search-left">
         <div class="field">
           <label for="cond1">スキル1（どちらでも可）</label>
-          <input type="text" id="cond1" placeholder="例：攻撃、弱点特効（正式名）">
+          <input type="text" id="cond1" autocomplete="off" placeholder="例：攻撃、弱点特効（正式名）">
         </div>
         <div class="field">
           <label for="condLv1">Lv以上</label>
-          <select id="condLv1">
+          <select id="condLv1" autocomplete="off">
             <option>1</option><option>2</option><option>3</option><option>4</option>
             <option>5</option><option>6</option><option>7</option></select>
         </div>
         <div class="field">
           <label for="cond2">スキル2（空欄可）</label>
-          <input type="text" id="cond2" placeholder="例：見切り、超会心（空欄可）">
+          <input type="text" id="cond2" autocomplete="off" placeholder="例：見切り、超会心（空欄可）">
         </div>
         <div class="field">
           <label for="condLv2">Lv以上</label>
-          <select id="condLv2">
+          <select id="condLv2" autocomplete="off">
             <option>1</option><option>2</option><option>3</option><option>4</option>
             <option>5</option><option>6</option><option>7</option></select>
         </div>
@@ -543,9 +543,9 @@
         <div class="search-slots">
           <span class="slot-label">スロット（各これ以上）</span>
           <div class="slot-selects">
-            <select id="condSlot1" class="slot1" aria-label="スロット1"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-            <select id="condSlot2" class="slot2" aria-label="スロット2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-            <select id="condSlot3" class="slot3" aria-label="スロット3"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            <select id="condSlot1" class="slot1" autocomplete="off" aria-label="スロット1"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            <select id="condSlot2" class="slot2" autocomplete="off" aria-label="スロット2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            <select id="condSlot3" class="slot3" autocomplete="off" aria-label="スロット3"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
           </div>
         </div>
         <div class="search-exec">
@@ -1285,7 +1285,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.25</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.26</footer>
 </main>
 <div id="skillSuggest" class="skill-suggest" style="display:none"></div>
 
@@ -1401,7 +1401,7 @@ class VigorMelder {
   }
   _update(rng) {
     const T = this._t;
-    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.25)
+    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.26)
     let grade = lotTable(T.p1, rng.next());
     if (grade >= 0) {
       const tbl = T.g0[grade];
@@ -1416,7 +1416,7 @@ class VigorMelder {
         this.t0 = tbl.rows[lo];
       }
     }
-    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.25)
+    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.26)
     grade = lotTable(T.p2, rng.next());
     if (grade >= 0) {
       const tbl = T.g1[grade];
@@ -3366,10 +3366,7 @@ function autosave() {
       const raw = rowEls.map(r => [r.s1.value, r.lv1.value, r.s2.value, r.lv2.value,
         r.sl[0].value, r.sl[1].value, r.sl[2].value, r.typ.value]);
       const search = {
-        cond1: $('cond1').value, condLv1: $('condLv1').value,
-        cond2: $('cond2').value, condLv2: $('condLv2').value,
-        condSlot1: $('condSlot1').value, condSlot2: $('condSlot2').value,
-        condSlot3: $('condSlot3').value, searchMax: $('searchMax').value,
+        searchMax: $('searchMax').value,
       };
       localStorage.setItem(LSKEY, JSON.stringify({
         count: getCount(), mode: mode(), raw, ocrMeta, search,
@@ -3384,7 +3381,18 @@ function autosave() {
     }
   }, 300);
 }
+function resetSearchCondInputs() {
+  $('cond1').value = '';
+  $('cond2').value = '';
+  $('condLv1').value = '1';
+  $('condLv2').value = '1';
+  $('condSlot1').value = '0';
+  $('condSlot2').value = '0';
+  $('condSlot3').value = '0';
+  updateSearchLvOptions();
+}
 function restore() {
+  resetSearchCondInputs();
   try {
     let saved = JSON.parse(localStorage.getItem(LSKEY) || 'null');
     if (!saved) {
@@ -3404,19 +3412,8 @@ function restore() {
     }
     if (saved.search && typeof saved.search === 'object') {
       const s = saved.search;
-      if (typeof s.cond1 === 'string') $('cond1').value = s.cond1;
-      if (typeof s.cond2 === 'string') $('cond2').value = s.cond2;
-      if (['1','2','3','4','5','6','7'].includes(String(s.condLv1))) $('condLv1').value = String(s.condLv1);
-      if (['1','2','3','4','5','6','7'].includes(String(s.condLv2))) $('condLv2').value = String(s.condLv2);
-      for (const k of ['condSlot1', 'condSlot2', 'condSlot3']) {
-        if (['0','1','2','3','4'].includes(String(s[k]))) $(k).value = String(s[k]);
-      }
       const sm = Number(s.searchMax);
       if (Number.isFinite(sm) && sm >= 1 && sm <= 10000000) $('searchMax').value = String(Math.floor(sm));
-      // Clamp a restored Lv to the skill's real max (v3.9.14):
-      // conditions saved before the limit (e.g. 攻撃 Lv7) must
-      // restore to a selectable value, not a missing option.
-      updateSearchLvOptions();
     }
     saved.raw.slice(0, MAXROWS).forEach((v, i) => {
       if (!Array.isArray(v) || v.length < 7) return;
@@ -4315,7 +4312,7 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
           workerDone[wi] = true;
           if (m.state && m.seen === 128) {
             // Verify against the full target input (e.g. all 100 charms even when
-            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.25).
+            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.26).
             const fullInc = cfg.verifyIncluded || cfg.included;
             if (verifyStateAgainstIncluded(m.state, fullInc)) {
               const outCfg = (fullInc && fullInc.length > cfg.count)
@@ -5226,15 +5223,11 @@ function cancelActiveSearch() {
 $('searchCancelBtn').addEventListener('click', () => { searchCancel = true; });
 $('searchBtn').addEventListener('click', () => { runSearch(); });
 for (const id of ['cond1', 'cond2']) {
-  // Update Lv options before autosave so a clamped Lv is what
-  // gets saved (v3.9.14).
-  $(id).addEventListener('input', () => { updateSearchLvOptions(); autosave(); });
-  $(id).addEventListener('change', () => { updateSearchLvOptions(); autosave(); });
+  $(id).addEventListener('input', updateSearchLvOptions);
+  $(id).addEventListener('change', updateSearchLvOptions);
 }
-for (const id of ['condLv1', 'condLv2', 'condSlot1', 'condSlot2', 'condSlot3', 'searchMax']) {
-  $(id).addEventListener('input', autosave);
-  $(id).addEventListener('change', autosave);
-}
+$('searchMax').addEventListener('input', autosave);
+$('searchMax').addEventListener('change', autosave);
 function slotComboPossible(slotMin) {
   const s0 = slotMin[0], s1 = slotMin[1], s2 = slotMin[2];
   if (s0 === 0 && s1 === 0 && s2 === 0) return true;
@@ -5649,7 +5642,7 @@ $('posFindBtn').addEventListener('click', async () => {
     meta.textContent = '3個以上入れてください（3〜5個あると確実に特定できます）。';
     return;
   }
-  // Streaming ring-buffer search with periodic yields (v1.0.25): avoids
+  // Streaming ring-buffer search with periodic yields (v1.0.26): avoids
   // allocating up to ~80MB Int32Array and keeps the UI responsive.
   posFinding = true;
   const btn = $('posFindBtn');
