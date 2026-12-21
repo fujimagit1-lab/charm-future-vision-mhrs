@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.26</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.29</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,7 +508,7 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.26</span>
+    <span class="ver-pill">v1.0.29</span>
   </div>
   <p class="lead">護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
   <button type="button" id="firstTimeBtn" style="display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;font-weight:700;color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer">初めての人はこちら（使い方動画）</button>
@@ -772,7 +772,7 @@
       <label for="statePaste">前回表示された「引き継ぎコード」を貼り付けると、入力なしで予測できます</label>
       <div class="row">
         <div><input type="text" id="statePaste" style="width:100%"
-          placeholder="例: c5eb7ed4 6b400f6f d089c08a 0b665164" spellcheck="false"></div>
+          placeholder="例: c5eb7ed4 6b400f6f d089c08a 0b665164 +100" spellcheck="false"></div>
         <div style="flex:0 1 200px">
           <button id="statePasteBtn" type="button" class="small">このコードで予測する</button>
         </div>
@@ -1285,7 +1285,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.26</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.29</footer>
 </main>
 <div id="skillSuggest" class="skill-suggest" style="display:none"></div>
 
@@ -1401,7 +1401,7 @@ class VigorMelder {
   }
   _update(rng) {
     const T = this._t;
-    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.26)
+    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.29)
     let grade = lotTable(T.p1, rng.next());
     if (grade >= 0) {
       const tbl = T.g0[grade];
@@ -1416,7 +1416,7 @@ class VigorMelder {
         this.t0 = tbl.rows[lo];
       }
     }
-    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.26)
+    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.29)
     grade = lotTable(T.p2, rng.next());
     if (grade >= 0) {
       const tbl = T.g1[grade];
@@ -3674,6 +3674,7 @@ function markStale() {
   if (typeof hideDoneToast === 'function') hideDoneToast();
   if (recoveredState) {
     if (typeof cancelActiveSearch === 'function') cancelActiveSearch();
+    if (typeof cancelActivePosFind === 'function') cancelActivePosFind();
     resultStale = true;
     staleUnlocked = false;
     setStaleUI();
@@ -3907,6 +3908,7 @@ function showErr(id, text) {
 // finishes without asking the user to confirm anything.
 function collectSkills(limit, opts) {
   const top1Only = !!(opts && opts.top1Only);
+  const noDom = !!(opts && opts.noDom);
   const { indices, gaps } = includedRows();
   const errors = [];
   if (gaps.length) {
@@ -3917,7 +3919,7 @@ function collectSkills(limit, opts) {
   const entries = [], included = [];
   for (const i of use) {
     const r = rowEls[i];
-    r.root.classList.remove('bad');
+    if (!noDom) r.root.classList.remove('bad');
     if (r.typ.value === 'unknown') {
       entries.push(null);
       included.push({ row: i, pair: null, meta: ocrMeta[i], candIds: null });
@@ -3959,7 +3961,7 @@ function collectSkills(limit, opts) {
         }
       }
     }
-    if (bad) { r.root.classList.add('bad'); continue; }
+    if (bad) { if (!noDom) r.root.classList.add('bad'); continue; }
     if (!ids.s1 && !ids.s2) {
       entries.push(null);
       included.push({ row: i, pair: null, meta: ocrMeta[i], candIds: null });
@@ -3978,7 +3980,7 @@ function collectSkills(limit, opts) {
         }));
         if (!anyValid) {
           errors.push(e.message);
-          r.root.classList.add('bad');
+          if (!noDom) r.root.classList.add('bad');
           continue;
         }
       }
@@ -3993,14 +3995,15 @@ function collectSkills(limit, opts) {
     ? ((e.s1 && e.s1.length > 1) + (e.s2 && e.s2.length > 1)) : 0), 0);
   return { entries, included, errors, ambiguousSides };
 }
-function collectFull(limit) {
+function collectFull(limit, opts) {
+  const noDom = !!(opts && opts.noDom);
   const { indices, gaps } = includedRows();
   const errors = [];
   if (gaps.length) errors.push('空欄の行があります。入力するか「不明」にしてください。');
   const obs = [], included = [];
   for (const i of indices.slice(0, limit)) {
     const r = rowEls[i];
-    r.root.classList.remove('bad');
+    if (!noDom) r.root.classList.remove('bad');
     if (r.typ.value === 'unknown') {
       // Unknown charm in full mode (v3.3): 9 draws advance with no
       // constraints (buildVigorCNF null entry), same as skills mode.
@@ -4011,7 +4014,7 @@ function collectFull(limit) {
     const s1 = resolveSkill(r.s1.value), s2 = resolveSkill(r.s2.value);
     if (s1 == null || s2 == null) {
       errors.push((i + 1) + '行目: スキルが未入力か、名前が正しくありません');
-      r.root.classList.add('bad');
+      if (!noDom) r.root.classList.add('bad');
       continue;
     }
     const entry = [[[s1, Number(r.lv1.value)], [s2, Number(r.lv2.value)]],
@@ -4020,7 +4023,7 @@ function collectFull(limit) {
     try { talismanSpecs(DATA, entry[0], entry[1], i); }
     catch (e) {
       errors.push(e.message);
-      r.root.classList.add('bad');
+      if (!noDom) r.root.classList.add('bad');
       continue;
     }
     obs.push(entry);
@@ -4083,12 +4086,23 @@ function setSolvingUI(active) {
   $('cancelBtn').style.display = active ? '' : 'none';
 }
 let recoveredState = null, recoveredSkip = 0, recoveredIncluded = null;
-// Position where the seed was identified (input count at SAT time, 0
-// for a pasted handover code). recoveredSkip is the *current*
+// Position where the seed was identified (input count at SAT time;
+// for a pasted handover code, the position carried in the code, or 0
+// for a legacy code without one). recoveredSkip is the *current*
 // position and moves when the position finder re-locates the user
 // after drawing more charms (v3.9.6).
 let identifiedSkip = 0;
 let recoveredMode = 'skills';
+// Handover code (v1.0.29): the recovered state is the RNG state
+// *before* the input charms, so the code must also carry the current
+// position (recoveredSkip) as a "+N" suffix. Without it, pasting the
+// code on another device restarted prediction from the first input
+// charm. Legacy codes without the suffix still parse (position 0).
+function handoverCode() {
+  if (!recoveredState) return '';
+  return recoveredState.map(v => v.toString(16).padStart(8, '0'))
+    .join(' ') + ' +' + recoveredSkip;
+}
 
 // ---- recovered-seed persistence (v3.9.10) ----
 // Save on SAT / handover-code paste / position move / stale mark.
@@ -4109,6 +4123,8 @@ function saveRecoveredSeed() {
         : null,
     }));
   } catch (e) { /* quota etc.: handover code is still shown */ }
+  const hexEl = $('stateHexVal');
+  if (hexEl) hexEl.textContent = handoverCode();
   updateFirstTimeBtn();
 }
 function setStep2Collapsed(collapsed) {
@@ -4153,8 +4169,7 @@ function restoreRecoveredSeed() {
     recoveredIncluded = validSavedIncluded(s.included);
     resultStale = !!s.stale;
     staleUnlocked = false;
-    const hex = recoveredState
-      .map(v => v.toString(16).padStart(8, '0')).join(' ');
+    const hex = handoverCode();
     const box = $('resultBox');
     box.innerHTML = '<b>前回の予測を復元しました。</b>' +
       '再計算なしで、一番上の検索やお気に入りの残り確認ができます。' +
@@ -4169,7 +4184,7 @@ function restoreRecoveredSeed() {
     const cbtn = $('copyHexBtn');
     if (cbtn) cbtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(hex);
+        await navigator.clipboard.writeText(handoverCode());
         cbtn.textContent = 'コピーしました';
         setTimeout(() => { cbtn.textContent = 'コピー'; }, 1800);
       } catch { cbtn.textContent = '手動でコピーしてください'; }
@@ -4312,7 +4327,7 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
           workerDone[wi] = true;
           if (m.state && m.seen === 128) {
             // Verify against the full target input (e.g. all 100 charms even when
-            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.26).
+            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.29).
             const fullInc = cfg.verifyIncluded || cfg.included;
             if (verifyStateAgainstIncluded(m.state, fullInc)) {
               const outCfg = (fullInc && fullInc.length > cfg.count)
@@ -4442,6 +4457,17 @@ function makeConfigs(count, opts) {
           return { dimacs: r.dimacs, stats: r.stats, included };
         },
       });
+    }
+  }
+  if (!opts.entriesOverride) {
+    const totalFilled = includedRows().indices.length;
+    if (totalFilled > count) {
+      const extra = mode() === 'full'
+        ? collectFull(totalFilled, { noDom: true })
+        : collectSkills(totalFilled, { top1Only: false, noDom: true });
+      if (!extra.errors.length && extra.included.length === totalFilled) {
+        fullIncluded = extra.included;
+      }
     }
   }
   if (fullIncluded) {
@@ -4686,20 +4712,20 @@ function handleSat(result, statusPrefix) {
   saveRecoveredSeed();
   setStep2Collapsed(true);
   hideFailBox();
-  const hex = result.state.map(v => v.toString(16).padStart(8, '0')).join(' ');
+  const hex = handoverCode();
   const box = $('resultBox');
   box.innerHTML = '<b>予測が完了しました。</b>下の「この先に出る護石」をご確認ください。' +
     (result.phase === 'top1'
       ? '<br>⚠️・△を確認しなくても、表示のまま計算できました。' : '') +
     '<br>引き継ぎコード：<span class="statehex" id="stateHexVal">' + hex + '</span> ' +
     '<button type="button" class="small" id="copyHexBtn">コピー</button>' +
-    '<br><span class="note">予測はこの端末に自動保存されるので、次回開いたときも再計算なしで検索できます。コードは別の端末で使うとき用です（使用：' +
+    '<br><span class="note">予測はこの端末に自動保存されるので、次回開いたときも再計算なしで検索できます。コードは別の端末で使うとき用で、いまの位置も含みます（使用：' +
     cfg.label + '／計算時間：' + result.sec.toFixed(1) + '秒）</span>';
   box.style.display = '';
   const cbtn = $('copyHexBtn');
   if (cbtn) cbtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(hex);
+      await navigator.clipboard.writeText(handoverCode());
       cbtn.textContent = 'コピーしました';
       setTimeout(() => { cbtn.textContent = 'コピー'; }, 1800);
     } catch { cbtn.textContent = '手動でコピーしてください'; }
@@ -4774,7 +4800,7 @@ function showDiagnostic(cfg) {
 // 9 draws advance, no constraints) and re-solve, lowest confidence
 // first. A SAT identifies the culprit position.
 async function runDiagnostic(cfg, susp) {
-  if (solving || diagRunning || ocrBusy || mode() !== 'skills') return;
+  if (solving || diagRunning || ocrBusy || posFinding || mode() !== 'skills') return;
   const positions = [...new Set(susp.map(s => s.pos))].slice(0, 5);
   // Top-1-fixed base (v3.8.9): blanking the one misread charm
   // leaves correct displayed skills, which solves far faster
@@ -4835,7 +4861,7 @@ $('cancelBtn').addEventListener('click', () => {
   if (currentRun) currentRun.cancel();
 });
 $('solveBtn').addEventListener('click', async () => {
-  if (solving || diagRunning) return;
+  if (solving || diagRunning || posFinding) return;
   if (ocrBusy) {
     setStatus('動画・画像の読み取りが終わってから計算してください。');
     return;
@@ -4926,7 +4952,7 @@ function scheduleStaged() {
   stagedTimer = setTimeout(maybeStaged, 1500);
 }
 async function maybeStaged() {
-  if ($('stagedChk').value !== 'on' || solving || diagRunning || ocrBusy) return;
+  if ($('stagedChk').value !== 'on' || solving || diagRunning || ocrBusy || posFinding) return;
   if (recoveredState && !resultStale) return;
   const { indices, gaps } = includedRows();
   const filled = indices.length;
@@ -5003,25 +5029,29 @@ async function maybeStaged() {
 }
 
 $('statePasteBtn').addEventListener('click', () => {
-  if (solving || diagRunning || ocrBusy) {
+  if (solving || diagRunning || ocrBusy || posFinding) {
     showErr('solveErr', '計算・読み取り中は引き継ぎコードを適用できません。完了または中止してから試してください。');
     return;
   }
-  const parts = $('statePaste').value.trim().split(/[\s,]+/).filter(Boolean);
-  const hexes = parts.map(p => p.replace(/^0x/i, ''));
-  if (hexes.length !== 4 || hexes.some(h => !/^[0-9a-fA-F]{1,8}$/.test(h))) {
+  const rawCode = $('statePaste').value.trim();
+  const codeMatch = rawCode.match(
+    /^(?:0x)?([0-9a-fA-F]{1,8})[\s,]+(?:0x)?([0-9a-fA-F]{1,8})[\s,]+(?:0x)?([0-9a-fA-F]{1,8})[\s,]+(?:0x)?([0-9a-fA-F]{1,8})(?:[\s,]*\+(\d{1,8}))?$/);
+  if (!codeMatch) {
     showErr('solveErr', '引き継ぎコードが正しくありません。表示されたコードをそのまま貼ってください。');
     return;
   }
-  const parsedState = hexes.map(h => parseInt(h, 16) >>> 0);
-  if (parsedState.every(v => v === 0)) {
+  const parsedState = codeMatch.slice(1, 5)
+    .map(h => parseInt(h, 16) >>> 0);
+  const legacyCode = codeMatch[5] === undefined;
+  const parsedSkip = legacyCode ? 0 : Number(codeMatch[5]);
+  if (parsedState.every(v => v === 0) || parsedSkip > 20000000) {
     showErr('solveErr', '引き継ぎコードが正しくありません。表示されたコードをそのまま貼ってください。');
     return;
   }
   showErr('solveErr', '');
   recoveredState = parsedState;
-  recoveredSkip = 0;
-  identifiedSkip = 0;
+  recoveredSkip = parsedSkip;
+  identifiedSkip = parsedSkip;
   recoveredIncluded = null;
   recoveredMode = mode();
   clearStale();
@@ -5031,14 +5061,20 @@ $('statePasteBtn').addEventListener('click', () => {
   hideDoneToast();
   $('diagBox').style.display = 'none';
   const box = $('resultBox');
-  const hex = recoveredState.map(v => v.toString(16).padStart(8, '0')).join(' ');
-  box.innerHTML = '貼ったコードで予測します（この端末に保存されるので、次回もそのまま検索できます）。引き継ぎコード: <span class="statehex">' +
-    hex + '</span> <button type="button" class="small" id="copyHexBtn2">コピー</button>';
+  const hex = handoverCode();
+  box.innerHTML = '貼ったコードで予測します（この端末に保存されるので、次回もそのまま検索できます）。引き継ぎコード: <span class="statehex" id="stateHexVal">' +
+    hex + '</span> <button type="button" class="small" id="copyHexBtn2">コピー</button>' +
+    (legacyCode
+      ? '<br><span class="note">⚠️ 位置が入っていない古い形式のコードのため、最初の護石から表示しています。' +
+        'すでに引いた分がある場合は、末尾に「 +引いた個数」（例: +100）を付けて貼り直すか、' +
+        '上の「いまの位置を探す」で合わせてください。</span>'
+      : '<br><span class="note">' + parsedSkip +
+        '個目まで引いた位置から予測しています。</span>');
   box.style.display = '';
   const cbtn2 = $('copyHexBtn2');
   if (cbtn2) cbtn2.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(hex);
+      await navigator.clipboard.writeText(handoverCode());
       cbtn2.textContent = 'コピーしました';
       setTimeout(() => { cbtn2.textContent = 'コピー'; }, 1800);
     } catch { cbtn2.textContent = '手動でコピーしてください'; }
@@ -5245,6 +5281,10 @@ function hideSearchResults() {
 }
 async function runSearch() {
   if (searching) return;
+  if (posFinding) {
+    $('searchMeta').textContent = '位置を探しています。終わってから検索してください。';
+    return;
+  }
   if (!recoveredState) {
     hideSearchResults();
     const meta = $('searchMeta');
@@ -5600,6 +5640,11 @@ function applyPosition(endPos, enteredCount) {
       : '欲しい護石を検索すると、この位置から「あと何個」か分かります。お気に入りの残りも更新しています。');
 }
 let posFinding = false;
+let posCancel = false;
+function cancelActivePosFind() {
+  if (!posFinding) return;
+  posCancel = true;
+}
 $('posFindBtn').addEventListener('click', async () => {
   const meta = $('posMeta');
   $('posCands').innerHTML = '';
@@ -5642,9 +5687,10 @@ $('posFindBtn').addEventListener('click', async () => {
     meta.textContent = '3個以上入れてください（3〜5個あると確実に特定できます）。';
     return;
   }
-  // Streaming ring-buffer search with periodic yields (v1.0.26): avoids
+  // Streaming ring-buffer search with periodic yields (v1.0.29): avoids
   // allocating up to ~80MB Int32Array and keeps the UI responsive.
   posFinding = true;
+  posCancel = false;
   const btn = $('posFindBtn');
   if (btn) btn.disabled = true;
   const stateSnap = recoveredState;
@@ -5662,7 +5708,10 @@ $('posFindBtn').addEventListener('click', async () => {
         meta.textContent = '位置を探しています… ' + i.toLocaleString() +
           ' / ' + endAbs.toLocaleString();
         await new Promise(r => setTimeout(r, 0));
-        if (recoveredState !== stateSnap) return;
+        if (posCancel || recoveredState !== stateSnap || (resultStale && !staleUnlocked)) {
+          if (posCancel) meta.textContent = '位置探しを中止しました。';
+          return;
+        }
       }
       melder.step(rng);
       const a = melder.s1Id, b = melder.s2Id;
@@ -5675,6 +5724,10 @@ $('posFindBtn').addEventListener('click', async () => {
         }
         if (ok) matches.push(i + 1); // end position (1-based)
       }
+    }
+    if (posCancel || recoveredState !== stateSnap || (resultStale && !staleUnlocked)) {
+      if (posCancel) meta.textContent = '位置探しを中止しました。';
+      return;
     }
     if (matches.length === 1) {
       applyPosition(matches[0], L);
@@ -5998,7 +6051,7 @@ const VIDEO_OPEN_HELP =
   'Switchの動画（H.264）は大半のブラウザで開けますが、' +
   'HEVCやAV1で録画したPCの動画は、ブラウザによって開けないことがあります' +
   '（EdgeはMicrosoft Storeの「HEVCビデオ拡張機能」で開けることがあります）。' +
-  'Safariでは未確認です。';
+  'Safariでは未確認です。直撮り動画は対応していません。Switch本体のキャプチャー動画を使ってください。';
 function seekVideo(video, sec) {
   if (Math.abs(video.currentTime - sec) < 0.01 && video.readyState >= 2) {
     return Promise.resolve();
@@ -6585,7 +6638,7 @@ function appendCharms(charms, sourceLabel) {
   return added;
 }
 async function handleVideoFiles(rawFiles) {
-  if (solving || diagRunning) {
+  if (solving || diagRunning || posFinding) {
     setOcrStatus('計算中は動画・画像を読み取れません。計算が終わるか中止してから入れてください。', null);
     return;
   }
@@ -6625,7 +6678,7 @@ async function handleVideoFiles(rawFiles) {
   }
 }
 async function handleShotFiles(rawFiles) {
-  if (solving || diagRunning) {
+  if (solving || diagRunning || posFinding) {
     setOcrStatus('計算中は動画・画像を読み取れません。計算が終わるか中止してから入れてください。', null);
     return;
   }
@@ -6960,7 +7013,7 @@ $('typeToggleBtn').addEventListener('click', () => {
 // conditions, charm favorites and the saved seed, in memory and in
 // localStorage. Not undoable (history stacks are cleared too).
 $('resetAllBtn').addEventListener('click', () => {
-  if (solving || diagRunning || ocrBusy) {
+  if (solving || diagRunning || ocrBusy || posFinding) {
     $('resetMeta').textContent =
       '計算・読み取り中はリセットできません。完了または中止してから試してください。';
     return;
