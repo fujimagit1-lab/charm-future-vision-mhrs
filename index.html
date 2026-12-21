@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.29</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.30</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,9 +508,9 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.29</span>
+    <span class="ver-pill">v1.0.30</span>
   </div>
-  <p class="lead">護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
+  <p class="lead">「傀異錬金・覇気」で出た護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
   <button type="button" id="firstTimeBtn" style="display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;font-weight:700;color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer">初めての人はこちら（使い方動画）</button>
 
   <section id="secSearch">
@@ -1285,7 +1285,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.29</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.30</footer>
 </main>
 <div id="skillSuggest" class="skill-suggest" style="display:none"></div>
 
@@ -1401,7 +1401,7 @@ class VigorMelder {
   }
   _update(rng) {
     const T = this._t;
-    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.29)
+    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.30)
     let grade = lotTable(T.p1, rng.next());
     if (grade >= 0) {
       const tbl = T.g0[grade];
@@ -1416,7 +1416,7 @@ class VigorMelder {
         this.t0 = tbl.rows[lo];
       }
     }
-    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.29)
+    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.30)
     grade = lotTable(T.p2, rng.next());
     if (grade >= 0) {
       const tbl = T.g1[grade];
@@ -2762,6 +2762,12 @@ function maxSkillLv(sid) {
 }
 function setLvOptions(sel, max) {
   const cur = Math.min(max, Math.max(1, Number(sel.value) || 1));
+  // No-op when unchanged: this runs from the cond input's 'change'
+  // event, which fires on blur -- exactly when the user taps the Lv
+  // select. Touching the select then (value assignment or option
+  // rebuild) closes the native dropdown on Android, so the first
+  // tap only opens and closes it (v1.0.30).
+  if (sel.options.length === max && sel.value === String(cur)) return;
   if (sel.options.length !== max) {
     let html = '';
     for (let v = 1; v <= max; v++) html += '<option>' + v + '</option>';
@@ -2790,6 +2796,7 @@ const SKILL_SUGGEST_NAMES = [...eligible]
   const box = $('skillSuggest');
   let target = null;
   let picking = false;
+  let suppressFocusShow = null;
   let pickResetTimer = null;
   const hide = () => { box.style.display = 'none'; target = null; picking = false; };
   const position = (input) => {
@@ -2842,7 +2849,8 @@ const SKILL_SUGGEST_NAMES = [...eligible]
   document.addEventListener('focusin', e => {
     const t = e.target;
     if (isSkillInput(t)) {
-      if (t.value.trim()) show(t); else hide();
+      if (t === suppressFocusShow) hide();
+      else if (t.value.trim()) show(t); else hide();
     } else if (!box.contains(t)) {
       hide();
     }
@@ -2882,7 +2890,14 @@ const SKILL_SUGGEST_NAMES = [...eligible]
     t.value = b.textContent;
     t.dispatchEvent(new Event('input', { bubbles: true }));
     t.dispatchEvent(new Event('change', { bubbles: true }));
-    hide(); t.focus();
+    hide();
+    // Refocus without reopening the popup (v1.0.30): focusin fires
+    // synchronously inside focus(), so clear the flag right after.
+    suppressFocusShow = t;
+    t.focus();
+    setTimeout(() => {
+      if (suppressFocusShow === t) suppressFocusShow = null;
+    }, 0);
   });
   document.addEventListener('pointerdown', e => {
     if (!box.contains(e.target) && e.target !== target) hide();
@@ -4093,7 +4108,7 @@ let recoveredState = null, recoveredSkip = 0, recoveredIncluded = null;
 // after drawing more charms (v3.9.6).
 let identifiedSkip = 0;
 let recoveredMode = 'skills';
-// Handover code (v1.0.29): the recovered state is the RNG state
+// Handover code (v1.0.30): the recovered state is the RNG state
 // *before* the input charms, so the code must also carry the current
 // position (recoveredSkip) as a "+N" suffix. Without it, pasting the
 // code on another device restarted prediction from the first input
@@ -4327,7 +4342,7 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
           workerDone[wi] = true;
           if (m.state && m.seen === 128) {
             // Verify against the full target input (e.g. all 100 charms even when
-            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.29).
+            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.30).
             const fullInc = cfg.verifyIncluded || cfg.included;
             if (verifyStateAgainstIncluded(m.state, fullInc)) {
               const outCfg = (fullInc && fullInc.length > cfg.count)
@@ -5687,7 +5702,7 @@ $('posFindBtn').addEventListener('click', async () => {
     meta.textContent = '3個以上入れてください（3〜5個あると確実に特定できます）。';
     return;
   }
-  // Streaming ring-buffer search with periodic yields (v1.0.29): avoids
+  // Streaming ring-buffer search with periodic yields (v1.0.30): avoids
   // allocating up to ~80MB Int32Array and keeps the UI responsive.
   posFinding = true;
   posCancel = false;
