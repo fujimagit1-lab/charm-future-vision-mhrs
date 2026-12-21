@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.19</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.22</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,7 +508,7 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.19</span>
+    <span class="ver-pill">v1.0.22</span>
   </div>
   <p class="lead">護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
   <button type="button" id="firstTimeBtn" style="display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;font-weight:700;color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer">初めての人はこちら（使い方動画）</button>
@@ -668,6 +668,7 @@
 
   </section>
 
+  <button type="button" id="step2Reopen" style="display:none;width:100%;padding:10px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;cursor:pointer">STEP 2（読み取り結果）を開く</button>
   <section id="secStep2">
     <h2><span class="sec-badge">STEP 2</span> 読み取り結果を確認・修正する</h2>
     <p class="note" id="step2Note"><b>手入力の順番：受け取り画面の左上から右へ、2行目以降も左から右の順で入力してください（動画撮影時の蛇行順ではありません）。</b></p>
@@ -1285,7 +1286,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.19</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.22</footer>
 </main>
 
 <script id="vigor-data" type="application/json">{"rows": [{"s": 1, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 2, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 3, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 4, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 5, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 6, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 7, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 8, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 9, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 7, 5, 0, 0], "s2": [50, 38, 7, 5, 0, 0, 0]}, {"s": 10, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 11, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 12, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 13, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 14, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 15, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 16, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 17, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 18, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 19, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 20, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 21, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 22, "g": 3, "gp": [5, 5], "s1": [0, 90, 7, 3, 0, 0, 0], "s2": [90, 7, 3, 0, 0, 0, 0]}, {"s": 23, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 24, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 25, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 26, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 27, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 28, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 30, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 31, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 32, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 33, "g": 0, "gp": [7, 7], "s1": [0, 0, 85, 10, 5, 0, 0], "s2": [0, 85, 10, 5, 0, 0, 0]}, {"s": 34, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 35, "g": 2, "gp": [5, 5], "s1": [0, 0, 88, 7, 5, 0, 0], "s2": [0, 88, 7, 5, 0, 0, 0]}, {"s": 36, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 37, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 38, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 39, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 40, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 41, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 42, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 43, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 44, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 45, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 46, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 47, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 48, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 49, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 50, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 51, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 52, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 53, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 54, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 55, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 56, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 45, 30, 15, 10], "s2": [0, 0, 45, 30, 15, 10, 0]}, {"s": 57, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 58, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 59, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 60, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 61, "g": 1, "gp": [5, 5], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 62, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 63, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 64, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 65, "g": 1, "gp": [6, 6], "s1": [0, 0, 60, 25, 15, 0, 0], "s2": [0, 60, 25, 15, 0, 0, 0]}, {"s": 66, "g": 1, "gp": [6, 6], "s1": [34, 33, 33, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 67, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 68, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 69, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 70, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 71, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 72, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 73, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 74, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 75, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 76, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 77, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 78, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 79, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 80, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 81, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 84, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 85, "g": 1, "gp": [5, 5], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 100, 0, 0, 0, 0, 0]}, {"s": 86, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 87, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 88, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 89, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 90, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 91, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 92, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 93, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 94, "g": 3, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 95, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 96, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 97, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 98, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 99, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 104, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 105, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 106, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 107, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 108, "g": 2, "gp": [6, 6], "s1": [0, 88, 7, 5, 0, 0, 0], "s2": [88, 7, 5, 0, 0, 0, 0]}, {"s": 116, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 122, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 123, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 124, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 125, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 126, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 127, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 128, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 129, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 131, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 100, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 101, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 102, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 103, "g": 1, "gp": [4, 4], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 112, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 117, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 113, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 114, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 115, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 119, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 120, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 130, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 134, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 118, "g": 0, "gp": [5, 5], "s1": [0, 45, 30, 15, 10, 0, 0], "s2": [45, 30, 15, 10, 0, 0, 0]}, {"s": 132, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 121, "g": 0, "gp": [5, 5], "s1": [50, 35, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 135, "g": 0, "gp": [5, 5], "s1": [85, 15, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 136, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 137, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 145, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 138, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 139, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 140, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 141, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 143, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}], "p1": [15, 38, 32, 15], "p2": [15, 38, 32, 15], "second": {"0": 100, "1": 100, "2": 100, "3": 100}, "mystery": [[2, [4, 1, 1]], [2, [3, 3, 1]], [2, [2, 2, 2]], [5, [4, 1, 0]], [5, [3, 2, 1]], [5, [3, 3, 0]], [6, [4, 0, 0]], [6, [3, 1, 1]], [6, [3, 2, 0]], [6, [2, 2, 1]], [11, [3, 1, 0]], [11, [2, 2, 0]], [11, [3, 0, 0]], [11, [2, 1, 0]], [11, [1, 1, 1]]], "names": {"1": {"ja": "攻撃", "en": "Attack Boost", "zh": "攻击"}, "2": {"ja": "挑戦者", "en": "Agitator", "zh": "挑战者"}, "3": {"ja": "フルチャージ", "en": "Peak Performance", "zh": "无伤"}, "4": {"ja": "逆恨み", "en": "Resentment", "zh": "怨恨"}, "5": {"ja": "死中に活", "en": "Resuscitate", "zh": "死里逃生"}, "6": {"ja": "見切り", "en": "Critical Eye", "zh": "看破"}, "7": {"ja": "超会心", "en": "Critical Boost", "zh": "超会心"}, "8": {"ja": "弱点特効", "en": "Weakness Exploit", "zh": "弱点特效"}, "9": {"ja": "力の解放", "en": "Latent Power", "zh": "力量解放"}, "10": {"ja": "渾身", "en": "Maximum Might", "zh": "精神抖擞"}, "11": {"ja": "会心撃【属性】", "en": "Critical Element", "zh": "会心击【属性】"}, "12": {"ja": "達人芸", "en": "Master's Touch", "zh": "达人艺"}, "13": {"ja": "火属性攻撃強化", "en": "Fire Attack", "zh": "火属性攻击强化"}, "14": {"ja": "水属性攻撃強化", "en": "Water Attack", "zh": "水属性攻击强化"}, "15": {"ja": "氷属性攻撃強化", "en": "Ice Attack", "zh": "冰属性攻击强化"}, "16": {"ja": "雷属性攻撃強化", "en": "Thunder Attack", "zh": "雷属性攻击强化"}, "17": {"ja": "龍属性攻撃強化", "en": "Dragon Attack", "zh": "龙属性攻击强化"}, "18": {"ja": "毒属性強化", "en": "Poison Attack", "zh": "毒属性强化"}, "19": {"ja": "麻痺属性強化", "en": "Paralysis Attack", "zh": "麻痹属性强化"}, "20": {"ja": "睡眠属性強化", "en": "Sleep Attack", "zh": "睡眠属性强化"}, "21": {"ja": "爆破属性強化", "en": "Blast Attack", "zh": "爆破属性强化"}, "22": {"ja": "匠", "en": "Handicraft", "zh": "匠"}, "23": {"ja": "業物", "en": "Razor Sharp", "zh": "利刃"}, "24": {"ja": "弾丸節約", "en": "Spare Shot", "zh": "弹丸节约"}, "25": {"ja": "剛刃研磨", "en": "Protective Polish", "zh": "刚刃打磨"}, "26": {"ja": "心眼", "en": "Mind's Eye", "zh": "心眼"}, "27": {"ja": "弾導強化", "en": "Ballistics", "zh": "弹道强化"}, "28": {"ja": "鈍器使い", "en": "Bludgeoner", "zh": "钝器能手"}, "30": {"ja": "集中", "en": "Focus", "zh": "集中"}, "31": {"ja": "強化持続", "en": "Power Prolonger", "zh": "强化持续"}, "32": {"ja": "ランナー", "en": "Marathon Runner", "zh": "跑者"}, "33": {"ja": "体術", "en": "Constitution", "zh": "体术"}, "34": {"ja": "スタミナ急速回復", "en": "Stamina Surge", "zh": "耐力急速回复"}, "35": {"ja": "ガード性能", "en": "Guard", "zh": "防御性能"}, "36": {"ja": "ガード強化", "en": "Guard Up", "zh": "防御强化"}, "37": {"ja": "攻めの守勢", "en": "Offensive Guard", "zh": "攻击守势"}, "38": {"ja": "抜刀術【技】", "en": "Critical Draw", "zh": "拔刀术【技】"}, "39": {"ja": "抜刀術【力】", "en": "Punishing Draw", "zh": "拔刀术【力】"}, "40": {"ja": "納刀術", "en": "Quick Sheathe", "zh": "纳刀术"}, "41": {"ja": "ＫＯ術", "en": "Slugger", "zh": "击晕术"}, "42": {"ja": "スタミナ奪取", "en": "Stamina Thief", "zh": "夺取耐力"}, "43": {"ja": "滑走強化", "en": "Affinity Sliding", "zh": "滑走强化"}, "44": {"ja": "笛吹き名人", "en": "Horn Maestro", "zh": "吹笛名人"}, "45": {"ja": "砲術", "en": "Artillery", "zh": "炮术"}, "46": {"ja": "砲弾装填", "en": "Load Shells", "zh": "炮弹装填"}, "47": {"ja": "特殊射撃強化", "en": "Special Ammo Boost", "zh": "特殊射击强化"}, "48": {"ja": "通常弾・連射矢強化", "en": "Normal/Rapid Up", "zh": "通常弹・连射箭强化"}, "49": {"ja": "貫通弾・貫通矢強化", "en": "Pierce Up", "zh": "贯穿弹・贯穿箭强化"}, "50": {"ja": "散弾・拡散矢強化", "en": "Spread Up", "zh": "散弹・扩散箭强化"}, "51": {"ja": "装填拡張", "en": "Ammo Up", "zh": "装填扩充"}, "52": {"ja": "装填速度", "en": "Reload Speed", "zh": "装填速度"}, "53": {"ja": "反動軽減", "en": "Recoil Down", "zh": "减轻后坐力"}, "54": {"ja": "ブレ抑制", "en": "Steadiness", "zh": "抑制偏移"}, "55": {"ja": "速射強化", "en": "Rapid Fire Up", "zh": "速射强化"}, "56": {"ja": "防御", "en": "Defense Boost", "zh": "防御"}, "57": {"ja": "精霊の加護", "en": "Divine Blessing", "zh": "精灵加护"}, "58": {"ja": "体力回復量ＵＰ", "en": "Recovery Up", "zh": "体力回复量提升"}, "59": {"ja": "回復速度", "en": "Recovery Speed", "zh": "回复速度"}, "60": {"ja": "早食い", "en": "Speed Eating", "zh": "快吃"}, "61": {"ja": "耳栓", "en": "Earplugs", "zh": "耳塞"}, "62": {"ja": "風圧耐性", "en": "Windproof", "zh": "风压耐性"}, "63": {"ja": "耐震", "en": "Tremor Resistance", "zh": "耐震"}, "64": {"ja": "泡沫の舞", "en": "Bubbly Dance", "zh": "泡沫之舞"}, "65": {"ja": "回避性能", "en": "Evade Window", "zh": "回避性能"}, "66": {"ja": "回避距離ＵＰ", "en": "Evade Extender", "zh": "回避距离提升"}, "67": {"ja": "火耐性", "en": "Fire Resistance", "zh": "火耐性"}, "68": {"ja": "水耐性", "en": "Water Resistance", "zh": "水耐性"}, "69": {"ja": "氷耐性", "en": "Ice Resistance", "zh": "冰耐性"}, "70": {"ja": "雷耐性", "en": "Thunder Resistance", "zh": "雷耐性"}, "71": {"ja": "龍耐性", "en": "Dragon Resistance", "zh": "龙耐性"}, "72": {"ja": "属性やられ耐性", "en": "Blight Resistance", "zh": "属性异常状态的耐性"}, "73": {"ja": "毒耐性", "en": "Poison Resistance", "zh": "毒耐性"}, "74": {"ja": "麻痺耐性", "en": "Paralysis Resistance", "zh": "麻痹耐性"}, "75": {"ja": "睡眠耐性", "en": "Sleep Resistance", "zh": "睡眠耐性"}, "76": {"ja": "気絶耐性", "en": "Stun Resistance", "zh": "昏厥耐性"}, "77": {"ja": "泥雪耐性", "en": "Muck Resistance", "zh": "泥雪耐性"}, "78": {"ja": "爆破やられ耐性", "en": "Blast Resistance", "zh": "爆破异常状态的耐性"}, "79": {"ja": "植生学", "en": "Botanist", "zh": "植生学"}, "80": {"ja": "地質学", "en": "Geologist", "zh": "地质学"}, "81": {"ja": "破壊王", "en": "Partbreaker", "zh": "破坏王"}, "84": {"ja": "幸運", "en": "Good Luck", "zh": "幸运"}, "85": {"ja": "砥石使用高速化", "en": "Speed Sharpening", "zh": "砥石使用高速化"}, "86": {"ja": "ボマー", "en": "Bombardier", "zh": "炸弹客"}, "87": {"ja": "キノコ大好き", "en": "Mushroomancer", "zh": "最爱蘑菇"}, "88": {"ja": "アイテム使用強化", "en": "Item Prolonger", "zh": "道具使用强化"}, "89": {"ja": "広域化", "en": "Wide-Range", "zh": "广域化"}, "90": {"ja": "満足感", "en": "Free Meal", "zh": "满足感"}, "91": {"ja": "火事場力", "en": "Heroics", "zh": "火场怪力"}, "92": {"ja": "不屈", "en": "Fortify", "zh": "不屈"}, "93": {"ja": "ひるみ軽減", "en": "Flinch Free", "zh": "减轻胆怯"}, "94": {"ja": "ジャンプ鉄人", "en": "Jump Master", "zh": "跳跃铁人"}, "95": {"ja": "剥ぎ取り鉄人", "en": "Carving Pro", "zh": "剥取铁人"}, "96": {"ja": "腹減り耐性", "en": "Hunger Resistance", "zh": "饥饿耐性"}, "97": {"ja": "飛び込み", "en": "Leap of Faith", "zh": "飞身跃入"}, "98": {"ja": "陽動", "en": "Diversion", "zh": "佯动"}, "99": {"ja": "乗り名人", "en": "Master Mounter", "zh": "骑乘名人"}, "104": {"ja": "翔蟲使い", "en": "Wirebug Whisperer", "zh": "翔虫使"}, "105": {"ja": "壁面移動", "en": "Wall Runner", "zh": "墙面移动"}, "106": {"ja": "逆襲", "en": "Counterstrike", "zh": "逆袭"}, "107": {"ja": "高速変形", "en": "Rapid Morph", "zh": "高速变形"}, "108": {"ja": "鬼火纏", "en": "Hellfire Cloak", "zh": "鬼火缠"}, "116": {"ja": "災禍転福", "en": "Coalescence", "zh": "因祸得福"}, "122": {"ja": "合気", "en": "Redirection", "zh": "合气"}, "123": {"ja": "供応", "en": "Spiribird's Call", "zh": "提供"}, "124": {"ja": "チャージマスター", "en": "Charge Master", "zh": "蓄力大师"}, "125": {"ja": "攻勢", "en": "Foray", "zh": "攻势"}, "126": {"ja": "チューンアップ", "en": "Tune-Up", "zh": "零件改造"}, "127": {"ja": "研磨術【鋭】", "en": "Grinder (S)", "zh": "打磨术【锐】"}, "128": {"ja": "刃鱗磨き", "en": "Bladescale Hone", "zh": "刃鳞打磨"}, "129": {"ja": "壁面移動【翔】", "en": "Wall Runner (Boost)", "zh": "走壁移动【翔】"}, "131": {"ja": "連撃", "en": "Burst", "zh": "连击"}, "100": {"ja": "霞皮の恩恵", "en": "Chameleos Blessing", "zh": "霞皮的恩惠"}, "101": {"ja": "鋼殻の恩恵", "en": "Kushala Blessing", "zh": "钢壳的恩惠"}, "102": {"ja": "炎鱗の恩恵", "en": "Teostra Blessing", "zh": "炎鳞的恩惠"}, "103": {"ja": "龍気活性", "en": "Dragonheart", "zh": "龙气活性"}, "112": {"ja": "血氣", "en": "Blood Rite", "zh": "气血"}, "117": {"ja": "狂竜症【蝕】", "en": "Bloodlust", "zh": "狂龙症【蚀】"}, "113": {"ja": "伏魔響命", "en": "Dereliction", "zh": "伏魔耗命"}, "114": {"ja": "激昂", "en": "Furious", "zh": "激昂"}, "115": {"ja": "業鎧【修羅】", "en": "Mail of Hellfire", "zh": "业铠【修罗】"}, "119": {"ja": "闇討ち", "en": "Sneak Attack", "zh": "偷袭"}, "120": {"ja": "巧撃", "en": "Adrenaline Rush", "zh": "巧击"}, "130": {"ja": "弱点特効【属性】", "en": "Element Exploit", "zh": "弱点特效【属性】"}, "134": {"ja": "状態異常確定蓄積", "en": "Status Trigger", "zh": "状态异常必定累积"}, "118": {"ja": "顕如盤石", "en": "Defiance", "zh": "坚如磐石"}, "132": {"ja": "根性", "en": "Guts", "zh": "毅力"}, "121": {"ja": "煽衛", "en": "Embolden", "zh": "嘲讽防御"}, "135": {"ja": "剛心", "en": "Intrepid Heart", "zh": "刚心"}, "136": {"ja": "蓄積時攻撃強化", "en": "Buildup Boost", "zh": "累积时攻击强化"}, "137": {"ja": "狂化", "en": "Berserk", "zh": "狂化"}, "145": {"ja": "奮闘", "en": "Strife", "zh": "奋斗"}, "138": {"ja": "風纏", "en": "Wind Mantle", "zh": "风绕"}, "139": {"ja": "粉塵纏", "en": "Powder Mantle", "zh": "粉尘绕"}, "140": {"ja": "冰気錬成", "en": "Frostcraft", "zh": "寒气炼成"}, "141": {"ja": "龍気変換", "en": "Dragon Conversion", "zh": "龙气转换"}, "143": {"ja": "狂竜症【翔】", "en": "Frenzied Bloodlust", "zh": "狂龙症【翔】"}}}</script>
@@ -1400,19 +1401,22 @@ class VigorMelder {
   }
   _update(rng) {
     const T = this._t;
-    // slot 0 (skill 1)
+    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.22)
     let grade = lotTable(T.p1, rng.next());
     if (grade >= 0) {
       const tbl = T.g0[grade];
       if (tbl && tbl.total > 0) {
         const v = rng.next() % tbl.total;
         const cum = tbl.cum;
-        for (let i = 0; i < cum.length; i++) {
-          if (v <= cum[i]) { this.t0 = tbl.rows[i]; break; }
+        let lo = 0, hi = cum.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (v <= cum[mid]) hi = mid; else lo = mid + 1;
         }
+        this.t0 = tbl.rows[lo];
       }
     }
-    // slot 1 (skill 2)
+    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.22)
     grade = lotTable(T.p2, rng.next());
     if (grade >= 0) {
       const tbl = T.g1[grade];
@@ -1421,25 +1425,34 @@ class VigorMelder {
         if (exclIdx === undefined) {
           const v = rng.next() % tbl.total;
           const cum = tbl.cum;
-          for (let i = 0; i < cum.length; i++) {
-            if (v <= cum[i]) { this.t1 = tbl.rows[i]; break; }
+          let lo = 0, hi = cum.length - 1;
+          while (lo < hi) {
+            const mid = (lo + hi) >>> 1;
+            if (v <= cum[mid]) hi = mid; else lo = mid + 1;
           }
+          this.t1 = tbl.rows[lo];
         } else {
           const ew = tbl.w[exclIdx];
           const newTotal = tbl.total - ew;
           if (newTotal > 0) {
             const v = rng.next() % newTotal;
             const cum = tbl.cum;
-            let picked = null;
-            for (let i = 0; i < exclIdx; i++) {
-              if (v <= cum[i]) { picked = tbl.rows[i]; break; }
-            }
-            if (picked === null) {
-              for (let i = exclIdx + 1; i < cum.length; i++) {
-                if (v <= cum[i] - ew) { picked = tbl.rows[i]; break; }
+            if (exclIdx > 0 && v <= cum[exclIdx - 1]) {
+              let lo = 0, hi = exclIdx - 1;
+              while (lo < hi) {
+                const mid = (lo + hi) >>> 1;
+                if (v <= cum[mid]) hi = mid; else lo = mid + 1;
               }
+              this.t1 = tbl.rows[lo];
+            } else {
+              const target = v + ew;
+              let lo = exclIdx + 1, hi = cum.length - 1;
+              while (lo < hi) {
+                const mid = (lo + hi) >>> 1;
+                if (target <= cum[mid]) hi = mid; else lo = mid + 1;
+              }
+              this.t1 = tbl.rows[lo];
             }
-            this.t1 = picked;
           }
         }
       }
@@ -2833,7 +2846,7 @@ const SKILL_SUGGEST_NAMES = [...eligible]
     if (e.relatedTarget && box.contains(e.relatedTarget)) return;
     hide();
   });
-  // Prevent touch focusout from hiding the popup before click fires (v1.0.19).
+  // Prevent touch focusout from hiding the popup before click fires (v1.0.21).
   box.addEventListener('pointerdown', e => {
     if (!e.target.closest('button')) return;
     picking = true;
@@ -3198,12 +3211,12 @@ function updateStepperUI(n, must, gapsLen) {
   const hasResult = !!(typeof recoveredState !== 'undefined' && recoveredState && !resultStale);
   const c1 = $('stepCard1'), c2 = $('stepCard2'), c3 = $('stepCard3');
   if (!c1 || !c2 || !c3) return;
-  const s1Done = n >= AUTO_START;
+  const s1Done = hasResult || n >= AUTO_START;
   const s2Warn = n > 0 && (must > 0 || gapsLen > 0);
-  const s2Done = s1Done && !s2Warn;
+  const s2Done = hasResult || (s1Done && !s2Warn);
   c1.className = s1Done ? 'is-done' : 'is-active';
   $('stepNum1').textContent = s1Done ? '✓' : '1';
-  c2.className = s2Warn ? 'is-warn' : (s2Done ? 'is-done' : '');
+  c2.className = s2Done ? 'is-done' : (s2Warn ? 'is-warn' : '');
   $('stepNum2').textContent = s2Done ? '✓' : '2';
   c3.className = hasResult ? 'is-done' : (s1Done ? 'is-active' : '');
   $('stepNum3').textContent = hasResult ? '✓' : '3';
@@ -3216,12 +3229,14 @@ function jumpToNextWarn() {
     for (const side of ['s1', 's2']) {
       const inp = r[side];
       if (inp.classList.contains('unread') || inp.classList.contains('suspectcell')) {
+        setStep2Collapsed(false);
         r.root.scrollIntoView({ behavior: 'smooth', block: 'center' });
         showCandidatePanel(i, side, { scroll: false, focus: true });
         return true;
       }
     }
     if (r.root.classList.contains('bad')) {
+      setStep2Collapsed(false);
       r.root.scrollIntoView({ behavior: 'smooth', block: 'center' });
       const badSide = (r.s1.value.trim() && resolveSkill(r.s1.value) == null) ? 's1'
         : ((r.s2.value.trim() && resolveSkill(r.s2.value) == null) ? 's2' : 's1');
@@ -4093,6 +4108,13 @@ function saveRecoveredSeed() {
   } catch (e) { /* quota etc.: handover code is still shown */ }
   updateFirstTimeBtn();
 }
+function setStep2Collapsed(collapsed) {
+  const sec2 = $('secStep2');
+  const reopen = $('step2Reopen');
+  if (!sec2 || !reopen) return;
+  sec2.style.display = collapsed ? 'none' : '';
+  reopen.style.display = collapsed ? 'block' : 'none';
+}
 function validSavedIncluded(a) {
   if (!Array.isArray(a) || a.length > MAXROWS) return null;
   const okId = v => v === null || validSkillId(v);
@@ -4155,6 +4177,7 @@ function restoreRecoveredSeed() {
     // button works immediately; favorites/position already updated
     // by showFuture.
     showFuture({ scroll: 'none', autoSearch: false });
+    setStep2Collapsed(!resultStale);
     return true;
   } catch (e) { return false; }
 }
@@ -4285,7 +4308,23 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
         } else if (m.type === 'done') {
           workerDone[wi] = true;
           if (m.state && m.seen === 128) {
-            finish({ status: 'sat', state: m.state, sec: m.sec, cfg });
+            // Verify against the full target input (e.g. all 100 charms even when
+            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.22).
+            const fullInc = cfg.verifyIncluded || cfg.included;
+            if (verifyStateAgainstIncluded(m.state, fullInc)) {
+              const outCfg = (fullInc && fullInc.length > cfg.count)
+                ? { ...cfg, count: fullInc.length, included: fullInc,
+                    label: cfg.label + '（' + fullInc.length + '個照合済）' }
+                : cfg;
+              finish({ status: 'sat', state: m.state, sec: m.sec, cfg: outCfg });
+            } else {
+              pushLog(cfg.label, ['SAT state did not match full input (' +
+                (fullInc ? fullInc.length : cfg.count) + ' charms); discarding']);
+              phases[wi] = '全入力と不一致のため待機中';
+              if (--remaining <= 0) {
+                finish({ status: 'unsat', cfg: configs[configs.length - 1] });
+              }
+            }
           } else if (m.sat && m.sat.includes('UNSATISFIABLE')) {
             finish({ status: 'unsat', cfg });
           } else {
@@ -4312,6 +4351,26 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
   }
   return donePromise;
 }
+function verifyStateAgainstIncluded(state, included) {
+  if (!included || !included.length) return true;
+  const melder = new VigorMelder(DATA);
+  const rng = new XorShift128(state);
+  for (let i = 0; i < included.length; i++) {
+    const charm = melder.talisman(rng);
+    const inc = included[i];
+    if (!inc || !inc.pair || (inc.pair[0] == null && inc.pair[1] == null)) continue;
+    if (inc.pair[0] == null || inc.pair[1] == null) continue;
+    if (charm.skills.length < 2) return false;
+    if (charm.skills[0][0] === inc.pair[0] && charm.skills[1][0] === inc.pair[1]) continue;
+    const inCand = [0, 1].every(si => {
+      const ids = inc.candIds && inc.candIds[si];
+      if (!ids) return charm.skills[si][0] === inc.pair[si];
+      return ids.includes(charm.skills[si][0]);
+    });
+    if (!inCand) return false;
+  }
+  return true;
+}
 async function hashBytes(bytes) {
   try {
     const digest = await crypto.subtle.digest('SHA-256', bytes);
@@ -4337,11 +4396,13 @@ function makeConfigs(count, opts) {
     ? [count - 5, count] : [count];
   const configs = [];
   let ambiguousSides = 0;
+  let fullIncluded = null;
   for (const c of counts) {
     if (mode() === 'full') {
       const { obs, included, errors } = collectFull(c);
       if (errors.length) return { errors };
       if (obs.length < c) return { errors: [c + '個分の入力がありません'] };
+      if (c === count) fullIncluded = included;
       configs.push({
         label: c + '個', count: c,
         args: ['--seed', '0', '--xor', '0', '--eratio', '0.35'],
@@ -4369,6 +4430,7 @@ function makeConfigs(count, opts) {
       }
       if (errors.length) return { errors };
       if (entries.length < c) return { errors: [c + '個分の入力がありません'] };
+      if (c === count) fullIncluded = included;
       configs.push({
         label: c + '個', count: c,
         args: ['--seed', '0', '--xor', '0', '--eratio', '0.35'],
@@ -4378,6 +4440,9 @@ function makeConfigs(count, opts) {
         },
       });
     }
+  }
+  if (fullIncluded) {
+    for (const cfg of configs) cfg.verifyIncluded = fullIncluded;
   }
   return { configs, ambiguousSides };
 }
@@ -4477,16 +4542,19 @@ function showFailBox(title, bodyHtml, opts) {
   box.style.display = '';
   const jbtn = $('failJumpBtn');
   if (jbtn) jbtn.addEventListener('click', () => {
+    setStep2Collapsed(false);
     if (!jumpToNextWarn()) {
       $('secStep2').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
   const bbtn = $('failBulkBtn');
   if (bbtn) bbtn.addEventListener('click', () => {
+    setStep2Collapsed(false);
     $('fillMeta').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   const ibtn = $('failInputBtn');
   if (ibtn) ibtn.addEventListener('click', () => {
+    setStep2Collapsed(false);
     $('secStep2').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -4613,6 +4681,7 @@ function handleSat(result, statusPrefix) {
   recoveredMode = mode();
   clearStale();
   saveRecoveredSeed();
+  setStep2Collapsed(true);
   hideFailBox();
   const hex = result.state.map(v => v.toString(16).padStart(8, '0')).join(' ');
   const box = $('resultBox');
@@ -4954,6 +5023,7 @@ $('statePasteBtn').addEventListener('click', () => {
   recoveredMode = mode();
   clearStale();
   saveRecoveredSeed();
+  setStep2Collapsed(true);
   hideFailBox();
   hideDoneToast();
   $('diagBox').style.display = 'none';
@@ -5530,7 +5600,8 @@ function applyPosition(endPos, enteredCount) {
       ? '検索結果とお気に入りの「あと何個」もこの位置から数え直しています。'
       : '欲しい護石を検索すると、この位置から「あと何個」か分かります。お気に入りの残りも更新しています。');
 }
-$('posFindBtn').addEventListener('click', () => {
+let posFinding = false;
+$('posFindBtn').addEventListener('click', async () => {
   const meta = $('posMeta');
   $('posCands').innerHTML = '';
   if (!recoveredState) {
@@ -5542,7 +5613,7 @@ $('posFindBtn').addEventListener('click', () => {
     meta.textContent = '入力が変わったため、古い予測では探せません。もう一度計算してください。';
     return;
   }
-  if (searching || solving || ocrBusy) {
+  if (searching || solving || ocrBusy || posFinding) {
     meta.textContent = '処理中です。終わってから試してください。';
     return;
   }
@@ -5572,41 +5643,62 @@ $('posFindBtn').addEventListener('click', () => {
     meta.textContent = '3個以上入れてください（3〜5個あると確実に特定できます）。';
     return;
   }
+  // Streaming ring-buffer search with periodic yields (v1.0.22): avoids
+  // allocating up to ~80MB Int32Array and keeps the UI responsive.
+  posFinding = true;
+  const btn = $('posFindBtn');
+  if (btn) btn.disabled = true;
+  const stateSnap = recoveredState;
   const endAbs = Math.max(recoveredSkip, identifiedSkip) + POS_SEARCH_AHEAD;
   const melder = new VigorMelder(DATA);
-  const rng = new XorShift128(recoveredState);
-  const keys = new Int32Array(endAbs);
-  for (let i = 0; i < endAbs; i++) {
-    melder.step(rng);
-    const a = melder.s1Id, b = melder.s2Id;
-    keys[i] = (a < 0 || b < 0) ? -1 : (a < b ? ((a << 10) | b) : ((b << 10) | a));
-  }
+  const rng = new XorShift128(stateSnap);
+  const L = entered.length;
+  const ring = new Int32Array(L);
   const matches = [];
-  for (let start = 0; start + entered.length <= keys.length; start++) {
-    let ok = true;
-    for (let j = 0; j < entered.length; j++) {
-      if (keys[start + j] !== entered[j]) { ok = false; break; }
+  let head = 0;
+  const CHUNK = 100000;
+  try {
+    for (let i = 0; i < endAbs; i++) {
+      if (i > 0 && (i % CHUNK) === 0) {
+        meta.textContent = '位置を探しています… ' + i.toLocaleString() +
+          ' / ' + endAbs.toLocaleString();
+        await new Promise(r => setTimeout(r, 0));
+        if (recoveredState !== stateSnap) return;
+      }
+      melder.step(rng);
+      const a = melder.s1Id, b = melder.s2Id;
+      ring[head] = (a < 0 || b < 0) ? -1 : (a < b ? ((a << 10) | b) : ((b << 10) | a));
+      head = (head + 1) % L;
+      if (i + 1 >= L) {
+        let ok = true;
+        for (let j = 0; j < L; j++) {
+          if (ring[(head + j) % L] !== entered[j]) { ok = false; break; }
+        }
+        if (ok) matches.push(i + 1); // end position (1-based)
+      }
     }
-    if (ok) matches.push(start + entered.length); // end position (1-based)
-  }
-  if (matches.length === 1) {
-    applyPosition(matches[0], entered.length);
-  } else if (matches.length === 0) {
-    meta.textContent = '同じ並びが見つかりませんでした（探した範囲: 最初から' +
-      endAbs.toLocaleString() + '個目まで）。スキル名・順番が合っているか、' +
-      '覇気以外の護石が混ざっていないか確認してください。';
-  } else {
-    meta.textContent = matches.length + 'か所に同じ並びがありました。' +
-      'もう1個多く入れるか、下の候補から選んでください。';
-    const box = $('posCands');
-    for (const endPos of matches.slice(0, 20)) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'small pos-cand';
-      btn.textContent = endPos + '個目まで引いた位置にする';
-      btn.addEventListener('click', () => applyPosition(endPos, entered.length));
-      box.appendChild(btn);
+    if (matches.length === 1) {
+      applyPosition(matches[0], L);
+    } else if (matches.length === 0) {
+      meta.textContent = '同じ並びが見つかりませんでした（探した範囲: 最初から' +
+        endAbs.toLocaleString() + '個目まで）。スキル名・順番が合っているか、' +
+        '覇気以外の護石が混ざっていないか確認してください。';
+    } else {
+      meta.textContent = matches.length + 'か所に同じ並びがありました。' +
+        'もう1個多く入れるか、下の候補から選んでください。';
+      const box = $('posCands');
+      for (const endPos of matches.slice(0, 20)) {
+        const cbtn = document.createElement('button');
+        cbtn.type = 'button';
+        cbtn.className = 'small pos-cand';
+        cbtn.textContent = endPos + '個目まで引いた位置にする';
+        cbtn.addEventListener('click', () => applyPosition(endPos, L));
+        box.appendChild(cbtn);
+      }
     }
+  } finally {
+    posFinding = false;
+    if (btn) btn.disabled = false;
   }
 });
 
@@ -5620,6 +5712,7 @@ function checkOcrCancel() {
 }
 function setOcrBusy(busy) {
   ocrBusy = busy;
+  if (busy) setStep2Collapsed(false);
   $('ocrCancelWrap').style.display = busy ? '' : 'none';
 }
 $('ocrCancelBtn').addEventListener('click', () => { ocrCancel = true; });
@@ -5994,7 +6087,7 @@ async function drawVideoFrame(ctx, video, w, h, stats, returnImageData = true) {
         const fb = gl.createFramebuffer();
         gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        // WebGL 1 readPixels(UNSIGNED_BYTE) requires Uint8Array, not Uint8ClampedArray (v1.0.19).
+        // WebGL 1 readPixels(UNSIGNED_BYTE) requires Uint8Array, not Uint8ClampedArray (v1.0.21).
         const buf = new Uint8Array(vw * vh * 4);
         gl.readPixels(0, 0, vw, vh, gl.RGBA, gl.UNSIGNED_BYTE, buf);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -6849,6 +6942,7 @@ $('importBtn').addEventListener('click', importJson);
 // v3.8.8 UI controls: stepper smooth-scroll, warn-only filter, next-warn jump
 document.querySelectorAll('#stepper li[data-target]').forEach(li => {
   li.addEventListener('click', () => {
+    if (li.dataset.target === 'secStep2') setStep2Collapsed(false);
     const el = $(li.dataset.target);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -6953,6 +7047,7 @@ $('resetAllBtn').addEventListener('click', () => {
   lastSnapAt = 0;
   updateHistoryButtons();
   updateFirstTimeBtn();
+  setStep2Collapsed(false);
   $('resetMeta').textContent = 'すべて消しました。最初から入力できます。';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -6965,6 +7060,11 @@ function updateFirstTimeBtn() {
     try { hasSeed = !!localStorage.getItem(SEED_KEY); } catch (e) {}
   }
   btn.style.display = hasSeed ? 'none' : 'block';
+}
+if ($('step2Reopen')) {
+  $('step2Reopen').addEventListener('click', () => {
+    setStep2Collapsed(false);
+  });
 }
 if ($('firstTimeBtn')) {
   $('firstTimeBtn').addEventListener('click', () => {
