@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.30</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.31</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,10 +508,11 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.30</span>
+    <span class="ver-pill">v1.0.31</span>
   </div>
   <p class="lead">「傀異錬金・覇気」で出た護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
   <button type="button" id="firstTimeBtn" style="display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;font-weight:700;color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer">初めての人はこちら（使い方動画）</button>
+  <div class="warnbox" id="sampleCleanupNotice" role="alert" style="display:none;font-size:17px;font-weight:700"></div>
 
   <section id="secSearch">
     <h2><span class="sec-badge" style="background:var(--ok)">検索</span> 欲しい護石を検索する <span class="head-note">（先に入れておくと計算後に自動検索）</span></h2>
@@ -702,43 +703,8 @@
       <button id="gapUnknownBtn" type="button" class="small" style="display:none">空欄の行をすべて「不明」にする</button>
     </div>
     <div class="warnbox" id="saveWarn" style="display:none"></div>
-    <details class="more">
-      <summary>入力の保存・読み込み（バックアップ）</summary>
-      <div class="btn-row">
-        <button id="downloadBtn" type="button" class="small">ファイルに保存</button>
-        <button id="uploadBtn" type="button" class="small">保存ファイルを開く</button>
-      </div>
-      <details class="more">
-        <summary>文字列で保存・読み込み</summary>
-        <label for="ioText">バックアップ文字列をコピーして、メモ帳などに保存できます</label>
-        <textarea id="ioText" spellcheck="false"
-          placeholder='バックアップ文字列をここに貼り付けます'></textarea>
-        <div class="btn-row">
-          <button id="exportBtn" type="button" class="small">バックアップ文字列を表示</button>
-          <button id="importBtn" type="button" class="small">文字列から読み込む</button>
-        </div>
-      </details>
-      <input type="file" id="jsonFile" accept=".json,application/json" style="display:none">
-    </details>
-    <details class="more">
-      <summary>詳細設定（入力モード・計算に使う個数・サンプル）</summary>
-      <div class="row">
-        <div style="flex:0 1 220px">
-          <label for="modeSel">入力モード</label>
-          <select id="modeSel" style="width:100%">
-            <option value="skills" selected>スキル名だけ（おすすめ）</option>
-            <option value="full">スキル名・Lv・スロット全部</option>
-          </select>
-        </div>
-        <div style="flex:0 1 190px">
-          <label for="count">計算に使う護石の数（<span class="js-rec">95〜100</span>個推奨）</label>
-          <input type="number" id="count" value="100" min="80" max="130" style="width:100%">
-        </div>
-        <div>
-          <button id="sampleBtn" type="button" class="small">サンプル100個を入れる</button>
-        </div>
-      </div>
-    </details>
+    <input type="hidden" id="modeSel" value="skills">
+    <input type="hidden" id="count" value="100">
     <div class="err" id="inputErr" style="display:none"></div>
   </section>
 
@@ -772,7 +738,7 @@
       <label for="statePaste">前回表示された「引き継ぎコード」を貼り付けると、入力なしで予測できます</label>
       <div class="row">
         <div><input type="text" id="statePaste" style="width:100%"
-          placeholder="例: c5eb7ed4 6b400f6f d089c08a 0b665164 +100" spellcheck="false"></div>
+          placeholder="引き継ぎコードを貼り付けます" spellcheck="false"></div>
         <div style="flex:0 1 200px">
           <button id="statePasteBtn" type="button" class="small">このコードで予測する</button>
         </div>
@@ -1285,12 +1251,11 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.30</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.31</footer>
 </main>
 <div id="skillSuggest" class="skill-suggest" style="display:none"></div>
 
 <script id="vigor-data" type="application/json">{"rows": [{"s": 1, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 2, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 3, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 4, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 5, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 6, "g": 2, "gp": [4, 4], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 7, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 8, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 9, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 7, 5, 0, 0], "s2": [50, 38, 7, 5, 0, 0, 0]}, {"s": 10, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 11, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 12, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 13, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 14, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 15, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 16, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 17, "g": 1, "gp": [6, 6], "s1": [0, 0, 50, 35, 15, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 18, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 19, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 20, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 21, "g": 2, "gp": [6, 6], "s1": [0, 65, 35, 0, 0, 0, 0], "s2": [65, 35, 0, 0, 0, 0, 0]}, {"s": 22, "g": 3, "gp": [5, 5], "s1": [0, 90, 7, 3, 0, 0, 0], "s2": [90, 7, 3, 0, 0, 0, 0]}, {"s": 23, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 24, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 25, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 26, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 27, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 28, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 30, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 31, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 32, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 33, "g": 0, "gp": [7, 7], "s1": [0, 0, 85, 10, 5, 0, 0], "s2": [0, 85, 10, 5, 0, 0, 0]}, {"s": 34, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 35, "g": 2, "gp": [5, 5], "s1": [0, 0, 88, 7, 5, 0, 0], "s2": [0, 88, 7, 5, 0, 0, 0]}, {"s": 36, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 37, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 38, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 39, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 40, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 41, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 42, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 43, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 44, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 45, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 46, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 47, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 48, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 49, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 50, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 51, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 52, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 53, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 54, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 55, "g": 3, "gp": [5, 5], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 56, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 45, 30, 15, 10], "s2": [0, 0, 45, 30, 15, 10, 0]}, {"s": 57, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 58, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 59, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 60, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 61, "g": 1, "gp": [5, 5], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 62, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 63, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 64, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 65, "g": 1, "gp": [6, 6], "s1": [0, 0, 60, 25, 15, 0, 0], "s2": [0, 60, 25, 15, 0, 0, 0]}, {"s": 66, "g": 1, "gp": [6, 6], "s1": [34, 33, 33, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 67, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 68, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 69, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 70, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 71, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 72, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 73, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 74, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 75, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 76, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 77, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 78, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 79, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 80, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 81, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 84, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 85, "g": 1, "gp": [5, 5], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 100, 0, 0, 0, 0, 0]}, {"s": 86, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 87, "g": 3, "gp": [7, 7], "s1": [0, 90, 10, 0, 0, 0, 0], "s2": [90, 10, 0, 0, 0, 0, 0]}, {"s": 88, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 89, "g": 1, "gp": [6, 6], "s1": [0, 0, 0, 65, 35, 0, 0], "s2": [0, 0, 65, 35, 0, 0, 0]}, {"s": 90, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 91, "g": 2, "gp": [6, 6], "s1": [0, 50, 38, 12, 0, 0, 0], "s2": [50, 38, 12, 0, 0, 0, 0]}, {"s": 92, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 93, "g": 1, "gp": [6, 6], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 60, 40, 0, 0, 0, 0]}, {"s": 94, "g": 3, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 95, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 96, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 97, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 98, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 99, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 104, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 105, "g": 0, "gp": [7, 7], "s1": [0, 0, 100, 0, 0, 0, 0], "s2": [0, 50, 50, 0, 0, 0, 0]}, {"s": 106, "g": 1, "gp": [6, 6], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [50, 50, 0, 0, 0, 0, 0]}, {"s": 107, "g": 1, "gp": [5, 5], "s1": [0, 60, 40, 0, 0, 0, 0], "s2": [60, 40, 0, 0, 0, 0, 0]}, {"s": 108, "g": 2, "gp": [6, 6], "s1": [0, 88, 7, 5, 0, 0, 0], "s2": [88, 7, 5, 0, 0, 0, 0]}, {"s": 116, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 122, "g": 1, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 123, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 124, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 125, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 126, "g": 2, "gp": [5, 5], "s1": [0, 100, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 127, "g": 2, "gp": [5, 5], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 128, "g": 2, "gp": [6, 6], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 129, "g": 0, "gp": [0, 0], "s1": [0, 0, 0, 0, 0, 0, 0], "s2": [0, 0, 0, 0, 0, 0, 0]}, {"s": 131, "g": 2, "gp": [4, 4], "s1": [0, 88, 12, 0, 0, 0, 0], "s2": [88, 12, 0, 0, 0, 0, 0]}, {"s": 100, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 101, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 102, "g": 0, "gp": [5, 5], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 103, "g": 1, "gp": [4, 4], "s1": [0, 60, 25, 15, 0, 0, 0], "s2": [60, 25, 15, 0, 0, 0, 0]}, {"s": 112, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 117, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 113, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 114, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 115, "g": 1, "gp": [4, 4], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 119, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 120, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 130, "g": 2, "gp": [5, 5], "s1": [60, 30, 10, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 134, "g": 1, "gp": [4, 4], "s1": [60, 25, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 118, "g": 0, "gp": [5, 5], "s1": [0, 45, 30, 15, 10, 0, 0], "s2": [45, 30, 15, 10, 0, 0, 0]}, {"s": 132, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 121, "g": 0, "gp": [5, 5], "s1": [50, 35, 15, 0, 0, 0, 0], "s2": [70, 30, 0, 0, 0, 0, 0]}, {"s": 135, "g": 0, "gp": [5, 5], "s1": [85, 15, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 136, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 137, "g": 3, "gp": [3, 3], "s1": [90, 10, 0, 0, 0, 0, 0], "s2": [100, 0, 0, 0, 0, 0, 0]}, {"s": 145, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 138, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 139, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 140, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 141, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}, {"s": 143, "g": 2, "gp": [4, 4], "s1": [60, 33, 7, 0, 0, 0, 0], "s2": [80, 20, 0, 0, 0, 0, 0]}], "p1": [15, 38, 32, 15], "p2": [15, 38, 32, 15], "second": {"0": 100, "1": 100, "2": 100, "3": 100}, "mystery": [[2, [4, 1, 1]], [2, [3, 3, 1]], [2, [2, 2, 2]], [5, [4, 1, 0]], [5, [3, 2, 1]], [5, [3, 3, 0]], [6, [4, 0, 0]], [6, [3, 1, 1]], [6, [3, 2, 0]], [6, [2, 2, 1]], [11, [3, 1, 0]], [11, [2, 2, 0]], [11, [3, 0, 0]], [11, [2, 1, 0]], [11, [1, 1, 1]]], "names": {"1": {"ja": "攻撃", "en": "Attack Boost", "zh": "攻击"}, "2": {"ja": "挑戦者", "en": "Agitator", "zh": "挑战者"}, "3": {"ja": "フルチャージ", "en": "Peak Performance", "zh": "无伤"}, "4": {"ja": "逆恨み", "en": "Resentment", "zh": "怨恨"}, "5": {"ja": "死中に活", "en": "Resuscitate", "zh": "死里逃生"}, "6": {"ja": "見切り", "en": "Critical Eye", "zh": "看破"}, "7": {"ja": "超会心", "en": "Critical Boost", "zh": "超会心"}, "8": {"ja": "弱点特効", "en": "Weakness Exploit", "zh": "弱点特效"}, "9": {"ja": "力の解放", "en": "Latent Power", "zh": "力量解放"}, "10": {"ja": "渾身", "en": "Maximum Might", "zh": "精神抖擞"}, "11": {"ja": "会心撃【属性】", "en": "Critical Element", "zh": "会心击【属性】"}, "12": {"ja": "達人芸", "en": "Master's Touch", "zh": "达人艺"}, "13": {"ja": "火属性攻撃強化", "en": "Fire Attack", "zh": "火属性攻击强化"}, "14": {"ja": "水属性攻撃強化", "en": "Water Attack", "zh": "水属性攻击强化"}, "15": {"ja": "氷属性攻撃強化", "en": "Ice Attack", "zh": "冰属性攻击强化"}, "16": {"ja": "雷属性攻撃強化", "en": "Thunder Attack", "zh": "雷属性攻击强化"}, "17": {"ja": "龍属性攻撃強化", "en": "Dragon Attack", "zh": "龙属性攻击强化"}, "18": {"ja": "毒属性強化", "en": "Poison Attack", "zh": "毒属性强化"}, "19": {"ja": "麻痺属性強化", "en": "Paralysis Attack", "zh": "麻痹属性强化"}, "20": {"ja": "睡眠属性強化", "en": "Sleep Attack", "zh": "睡眠属性强化"}, "21": {"ja": "爆破属性強化", "en": "Blast Attack", "zh": "爆破属性强化"}, "22": {"ja": "匠", "en": "Handicraft", "zh": "匠"}, "23": {"ja": "業物", "en": "Razor Sharp", "zh": "利刃"}, "24": {"ja": "弾丸節約", "en": "Spare Shot", "zh": "弹丸节约"}, "25": {"ja": "剛刃研磨", "en": "Protective Polish", "zh": "刚刃打磨"}, "26": {"ja": "心眼", "en": "Mind's Eye", "zh": "心眼"}, "27": {"ja": "弾導強化", "en": "Ballistics", "zh": "弹道强化"}, "28": {"ja": "鈍器使い", "en": "Bludgeoner", "zh": "钝器能手"}, "30": {"ja": "集中", "en": "Focus", "zh": "集中"}, "31": {"ja": "強化持続", "en": "Power Prolonger", "zh": "强化持续"}, "32": {"ja": "ランナー", "en": "Marathon Runner", "zh": "跑者"}, "33": {"ja": "体術", "en": "Constitution", "zh": "体术"}, "34": {"ja": "スタミナ急速回復", "en": "Stamina Surge", "zh": "耐力急速回复"}, "35": {"ja": "ガード性能", "en": "Guard", "zh": "防御性能"}, "36": {"ja": "ガード強化", "en": "Guard Up", "zh": "防御强化"}, "37": {"ja": "攻めの守勢", "en": "Offensive Guard", "zh": "攻击守势"}, "38": {"ja": "抜刀術【技】", "en": "Critical Draw", "zh": "拔刀术【技】"}, "39": {"ja": "抜刀術【力】", "en": "Punishing Draw", "zh": "拔刀术【力】"}, "40": {"ja": "納刀術", "en": "Quick Sheathe", "zh": "纳刀术"}, "41": {"ja": "ＫＯ術", "en": "Slugger", "zh": "击晕术"}, "42": {"ja": "スタミナ奪取", "en": "Stamina Thief", "zh": "夺取耐力"}, "43": {"ja": "滑走強化", "en": "Affinity Sliding", "zh": "滑走强化"}, "44": {"ja": "笛吹き名人", "en": "Horn Maestro", "zh": "吹笛名人"}, "45": {"ja": "砲術", "en": "Artillery", "zh": "炮术"}, "46": {"ja": "砲弾装填", "en": "Load Shells", "zh": "炮弹装填"}, "47": {"ja": "特殊射撃強化", "en": "Special Ammo Boost", "zh": "特殊射击强化"}, "48": {"ja": "通常弾・連射矢強化", "en": "Normal/Rapid Up", "zh": "通常弹・连射箭强化"}, "49": {"ja": "貫通弾・貫通矢強化", "en": "Pierce Up", "zh": "贯穿弹・贯穿箭强化"}, "50": {"ja": "散弾・拡散矢強化", "en": "Spread Up", "zh": "散弹・扩散箭强化"}, "51": {"ja": "装填拡張", "en": "Ammo Up", "zh": "装填扩充"}, "52": {"ja": "装填速度", "en": "Reload Speed", "zh": "装填速度"}, "53": {"ja": "反動軽減", "en": "Recoil Down", "zh": "减轻后坐力"}, "54": {"ja": "ブレ抑制", "en": "Steadiness", "zh": "抑制偏移"}, "55": {"ja": "速射強化", "en": "Rapid Fire Up", "zh": "速射强化"}, "56": {"ja": "防御", "en": "Defense Boost", "zh": "防御"}, "57": {"ja": "精霊の加護", "en": "Divine Blessing", "zh": "精灵加护"}, "58": {"ja": "体力回復量ＵＰ", "en": "Recovery Up", "zh": "体力回复量提升"}, "59": {"ja": "回復速度", "en": "Recovery Speed", "zh": "回复速度"}, "60": {"ja": "早食い", "en": "Speed Eating", "zh": "快吃"}, "61": {"ja": "耳栓", "en": "Earplugs", "zh": "耳塞"}, "62": {"ja": "風圧耐性", "en": "Windproof", "zh": "风压耐性"}, "63": {"ja": "耐震", "en": "Tremor Resistance", "zh": "耐震"}, "64": {"ja": "泡沫の舞", "en": "Bubbly Dance", "zh": "泡沫之舞"}, "65": {"ja": "回避性能", "en": "Evade Window", "zh": "回避性能"}, "66": {"ja": "回避距離ＵＰ", "en": "Evade Extender", "zh": "回避距离提升"}, "67": {"ja": "火耐性", "en": "Fire Resistance", "zh": "火耐性"}, "68": {"ja": "水耐性", "en": "Water Resistance", "zh": "水耐性"}, "69": {"ja": "氷耐性", "en": "Ice Resistance", "zh": "冰耐性"}, "70": {"ja": "雷耐性", "en": "Thunder Resistance", "zh": "雷耐性"}, "71": {"ja": "龍耐性", "en": "Dragon Resistance", "zh": "龙耐性"}, "72": {"ja": "属性やられ耐性", "en": "Blight Resistance", "zh": "属性异常状态的耐性"}, "73": {"ja": "毒耐性", "en": "Poison Resistance", "zh": "毒耐性"}, "74": {"ja": "麻痺耐性", "en": "Paralysis Resistance", "zh": "麻痹耐性"}, "75": {"ja": "睡眠耐性", "en": "Sleep Resistance", "zh": "睡眠耐性"}, "76": {"ja": "気絶耐性", "en": "Stun Resistance", "zh": "昏厥耐性"}, "77": {"ja": "泥雪耐性", "en": "Muck Resistance", "zh": "泥雪耐性"}, "78": {"ja": "爆破やられ耐性", "en": "Blast Resistance", "zh": "爆破异常状态的耐性"}, "79": {"ja": "植生学", "en": "Botanist", "zh": "植生学"}, "80": {"ja": "地質学", "en": "Geologist", "zh": "地质学"}, "81": {"ja": "破壊王", "en": "Partbreaker", "zh": "破坏王"}, "84": {"ja": "幸運", "en": "Good Luck", "zh": "幸运"}, "85": {"ja": "砥石使用高速化", "en": "Speed Sharpening", "zh": "砥石使用高速化"}, "86": {"ja": "ボマー", "en": "Bombardier", "zh": "炸弹客"}, "87": {"ja": "キノコ大好き", "en": "Mushroomancer", "zh": "最爱蘑菇"}, "88": {"ja": "アイテム使用強化", "en": "Item Prolonger", "zh": "道具使用强化"}, "89": {"ja": "広域化", "en": "Wide-Range", "zh": "广域化"}, "90": {"ja": "満足感", "en": "Free Meal", "zh": "满足感"}, "91": {"ja": "火事場力", "en": "Heroics", "zh": "火场怪力"}, "92": {"ja": "不屈", "en": "Fortify", "zh": "不屈"}, "93": {"ja": "ひるみ軽減", "en": "Flinch Free", "zh": "减轻胆怯"}, "94": {"ja": "ジャンプ鉄人", "en": "Jump Master", "zh": "跳跃铁人"}, "95": {"ja": "剥ぎ取り鉄人", "en": "Carving Pro", "zh": "剥取铁人"}, "96": {"ja": "腹減り耐性", "en": "Hunger Resistance", "zh": "饥饿耐性"}, "97": {"ja": "飛び込み", "en": "Leap of Faith", "zh": "飞身跃入"}, "98": {"ja": "陽動", "en": "Diversion", "zh": "佯动"}, "99": {"ja": "乗り名人", "en": "Master Mounter", "zh": "骑乘名人"}, "104": {"ja": "翔蟲使い", "en": "Wirebug Whisperer", "zh": "翔虫使"}, "105": {"ja": "壁面移動", "en": "Wall Runner", "zh": "墙面移动"}, "106": {"ja": "逆襲", "en": "Counterstrike", "zh": "逆袭"}, "107": {"ja": "高速変形", "en": "Rapid Morph", "zh": "高速变形"}, "108": {"ja": "鬼火纏", "en": "Hellfire Cloak", "zh": "鬼火缠"}, "116": {"ja": "災禍転福", "en": "Coalescence", "zh": "因祸得福"}, "122": {"ja": "合気", "en": "Redirection", "zh": "合气"}, "123": {"ja": "供応", "en": "Spiribird's Call", "zh": "提供"}, "124": {"ja": "チャージマスター", "en": "Charge Master", "zh": "蓄力大师"}, "125": {"ja": "攻勢", "en": "Foray", "zh": "攻势"}, "126": {"ja": "チューンアップ", "en": "Tune-Up", "zh": "零件改造"}, "127": {"ja": "研磨術【鋭】", "en": "Grinder (S)", "zh": "打磨术【锐】"}, "128": {"ja": "刃鱗磨き", "en": "Bladescale Hone", "zh": "刃鳞打磨"}, "129": {"ja": "壁面移動【翔】", "en": "Wall Runner (Boost)", "zh": "走壁移动【翔】"}, "131": {"ja": "連撃", "en": "Burst", "zh": "连击"}, "100": {"ja": "霞皮の恩恵", "en": "Chameleos Blessing", "zh": "霞皮的恩惠"}, "101": {"ja": "鋼殻の恩恵", "en": "Kushala Blessing", "zh": "钢壳的恩惠"}, "102": {"ja": "炎鱗の恩恵", "en": "Teostra Blessing", "zh": "炎鳞的恩惠"}, "103": {"ja": "龍気活性", "en": "Dragonheart", "zh": "龙气活性"}, "112": {"ja": "血氣", "en": "Blood Rite", "zh": "气血"}, "117": {"ja": "狂竜症【蝕】", "en": "Bloodlust", "zh": "狂龙症【蚀】"}, "113": {"ja": "伏魔響命", "en": "Dereliction", "zh": "伏魔耗命"}, "114": {"ja": "激昂", "en": "Furious", "zh": "激昂"}, "115": {"ja": "業鎧【修羅】", "en": "Mail of Hellfire", "zh": "业铠【修罗】"}, "119": {"ja": "闇討ち", "en": "Sneak Attack", "zh": "偷袭"}, "120": {"ja": "巧撃", "en": "Adrenaline Rush", "zh": "巧击"}, "130": {"ja": "弱点特効【属性】", "en": "Element Exploit", "zh": "弱点特效【属性】"}, "134": {"ja": "状態異常確定蓄積", "en": "Status Trigger", "zh": "状态异常必定累积"}, "118": {"ja": "顕如盤石", "en": "Defiance", "zh": "坚如磐石"}, "132": {"ja": "根性", "en": "Guts", "zh": "毅力"}, "121": {"ja": "煽衛", "en": "Embolden", "zh": "嘲讽防御"}, "135": {"ja": "剛心", "en": "Intrepid Heart", "zh": "刚心"}, "136": {"ja": "蓄積時攻撃強化", "en": "Buildup Boost", "zh": "累积时攻击强化"}, "137": {"ja": "狂化", "en": "Berserk", "zh": "狂化"}, "145": {"ja": "奮闘", "en": "Strife", "zh": "奋斗"}, "138": {"ja": "風纏", "en": "Wind Mantle", "zh": "风绕"}, "139": {"ja": "粉塵纏", "en": "Powder Mantle", "zh": "粉尘绕"}, "140": {"ja": "冰気錬成", "en": "Frostcraft", "zh": "寒气炼成"}, "141": {"ja": "龍気変換", "en": "Dragon Conversion", "zh": "龙气转换"}, "143": {"ja": "狂竜症【翔】", "en": "Frenzied Bloodlust", "zh": "狂龙症【翔】"}}}</script>
-<script id="vigor-sample" type="application/json">[[[[23, 2], [143, 1]], [3, 2, 1]], [[[46, 2], [66, 1]], [4, 1, 0]], [[[58, 3], [120, 1]], [4, 1, 1]], [[[16, 4], [63, 3]], [3, 1, 0]], [[[85, 3], [55, 1]], [3, 1, 1]], [[[7, 2], [87, 1]], [4, 0, 0]], [[[15, 3], [136, 2]], [3, 2, 0]], [[[125, 2], [87, 1]], [4, 1, 1]], [[[66, 3], [118, 1]], [2, 1, 0]], [[[113, 1], [103, 1]], [4, 1, 1]], [[[112, 1], [63, 2]], [3, 3, 0]], [[[125, 2], [34, 1]], [2, 2, 1]], [[[46, 2], [17, 3]], [2, 1, 0]], [[[34, 2], [108, 2]], [2, 1, 0]], [[[105, 3], [33, 4]], [3, 2, 1]], [[[60, 3], [55, 1]], [3, 2, 0]], [[[60, 3], [63, 2]], [4, 0, 0]], [[[139, 1], [14, 3]], [2, 2, 1]], [[[88, 3], [121, 2]], [4, 1, 1]], [[[20, 2], [117, 1]], [2, 2, 0]], [[[107, 2], [31, 1]], [2, 2, 1]], [[[10, 2], [34, 2]], [3, 2, 1]], [[[10, 2], [103, 1]], [2, 2, 0]], [[[53, 3], [105, 2]], [4, 1, 0]], [[[121, 3], [6, 1]], [3, 0, 0]], [[[14, 3], [81, 2]], [3, 1, 1]], [[[34, 2], [81, 2]], [1, 1, 1]], [[[25, 2], [105, 3]], [3, 2, 1]], [[[38, 2], [130, 1]], [3, 1, 1]], [[[25, 2], [8, 1]], [1, 1, 1]], [[[131, 2], [8, 1]], [3, 1, 1]], [[[127, 2], [23, 1]], [3, 0, 0]], [[[12, 2], [101, 1]], [2, 1, 0]], [[[41, 3], [62, 2]], [2, 1, 0]], [[[108, 2], [17, 2]], [2, 2, 0]], [[[27, 2], [61, 3]], [4, 1, 0]], [[[55, 2], [118, 1]], [4, 1, 1]], [[[36, 2], [19, 2]], [1, 1, 1]], [[[116, 2], [62, 2]], [2, 1, 0]], [[[101, 2], [64, 2]], [3, 1, 0]], [[[81, 2], [46, 1]], [2, 2, 1]], [[[104, 3], [17, 2]], [3, 0, 0]], [[[63, 3], [90, 3]], [1, 1, 1]], [[[34, 2], [1, 1]], [3, 0, 0]], [[[16, 3], [128, 1]], [3, 2, 0]], [[[52, 2], [1, 1]], [3, 0, 0]], [[[51, 2], [14, 2]], [3, 1, 0]], [[[130, 1], [41, 1]], [1, 1, 1]], [[[48, 2], [63, 3]], [1, 1, 1]], [[[60, 3], [59, 2]], [3, 2, 1]], [[[107, 3], [13, 3]], [3, 0, 0]], [[[60, 3], [17, 3]], [3, 1, 0]], [[[45, 2], [27, 1]], [4, 1, 0]], [[[10, 2], [30, 1]], [3, 2, 1]], [[[10, 2], [21, 1]], [3, 3, 0]], [[[65, 3], [112, 1]], [2, 2, 1]], [[[138, 2], [56, 5]], [3, 3, 0]], [[[124, 2], [13, 2]], [3, 1, 0]], [[[112, 1], [81, 1]], [3, 0, 0]], [[[21, 2], [89, 3]], [3, 0, 0]], [[[8, 2], [105, 2]], [2, 1, 0]], [[[103, 2], [87, 1]], [3, 0, 0]], [[[14, 3], [18, 3]], [1, 1, 1]], [[[23, 2], [107, 2]], [2, 2, 0]], [[[81, 2], [62, 2]], [3, 1, 0]], [[[127, 2], [16, 2]], [1, 1, 1]], [[[17, 3], [113, 1]], [2, 1, 0]], [[[1, 3], [36, 1]], [4, 1, 0]], [[[93, 3], [53, 1]], [4, 1, 1]], [[[17, 5], [88, 2]], [4, 1, 0]], [[[12, 2], [96, 3]], [2, 2, 0]], [[[139, 1], [105, 3]], [3, 0, 0]], [[[58, 3], [54, 2]], [4, 0, 0]], [[[14, 3], [19, 1]], [2, 2, 0]], [[[18, 3], [62, 3]], [2, 1, 0]], [[[128, 3], [66, 2]], [4, 0, 0]], [[[91, 2], [90, 2]], [3, 1, 0]], [[[62, 3], [18, 2]], [2, 2, 1]], [[[2, 2], [88, 2]], [2, 1, 0]], [[[46, 2], [141, 1]], [3, 1, 1]], [[[141, 1], [37, 1]], [3, 1, 0]], [[[76, 3], [137, 1]], [2, 2, 0]], [[[4, 2], [15, 3]], [4, 0, 0]], [[[116, 3], [66, 1]], [3, 0, 0]], [[[13, 3], [124, 1]], [3, 2, 1]], [[[124, 2], [102, 1]], [3, 1, 0]], [[[62, 3], [6, 1]], [3, 1, 0]], [[[18, 3], [130, 1]], [2, 1, 0]], [[[116, 2], [33, 2]], [3, 0, 0]], [[[106, 2], [14, 3]], [3, 2, 1]], [[[21, 2], [130, 1]], [2, 2, 1]], [[[41, 3], [45, 1]], [3, 0, 0]], [[[57, 3], [3, 1]], [2, 2, 0]], [[[26, 2], [138, 1]], [3, 1, 0]], [[[56, 5], [65, 2]], [3, 1, 0]], [[[25, 2], [33, 2]], [3, 2, 0]], [[[56, 7], [102, 2]], [2, 2, 1]], [[[33, 3], [5, 1]], [2, 2, 1]], [[[52, 2], [60, 3]], [2, 2, 0]], [[[16, 3], [84, 1]], [3, 1, 0]]]</script>
 <script>
 // Vigor (Qurious Melding, method 10) simulation core.
 // Port of qurious_predictor/melding.py (MIT, Gustavo Ragazzi) restricted to method 10.
@@ -1401,7 +1366,7 @@ class VigorMelder {
   }
   _update(rng) {
     const T = this._t;
-    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.30)
+    // slot 0 (skill 1): binary search on strictly increasing cum (v1.0.31)
     let grade = lotTable(T.p1, rng.next());
     if (grade >= 0) {
       const tbl = T.g0[grade];
@@ -1416,7 +1381,7 @@ class VigorMelder {
         this.t0 = tbl.rows[lo];
       }
     }
-    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.30)
+    // slot 1 (skill 2): binary search on cum with optional exclIdx skip (v1.0.31)
     grade = lotTable(T.p2, rng.next());
     if (grade >= 0) {
       const tbl = T.g1[grade];
@@ -2649,7 +2614,194 @@ if (typeof module !== 'undefined' && module.exports) {
 <script>
 'use strict';
 const DATA = JSON.parse(document.getElementById('vigor-data').textContent);
-const SAMPLE = JSON.parse(document.getElementById('vigor-sample').textContent);
+// Sample removal (v1.0.31): the built-in sample confused users into
+// mistaking it for their own seed, so the sample data and its button
+// are gone. Only a fingerprint remains, to delete sample input / seed /
+// favorites already stored by existing users on startup.
+const SAMPLE_STATE = [0xc5eb7ed4, 0x6b400f6f, 0xd089c08a, 0x0b665164];
+const SAMPLE_STATE_KEY = 'c5eb7ed4-6b400f6f-d089c08a-0b665164';
+const SAMPLE_PAIRS = [[23,143],[46,66],[58,120],[16,63],[85,55],[7,87],[15,136],[125,87],[66,118],[113,103],[112,63],[125,34],[46,17],[34,108],[105,33],[60,55],[60,63],[139,14],[88,121],[20,117],[107,31],[10,34],[10,103],[53,105],[121,6],[14,81],[34,81],[25,105],[38,130],[25,8],[131,8],[127,23],[12,101],[41,62],[108,17],[27,61],[55,118],[36,19],[116,62],[101,64],[81,46],[104,17],[63,90],[34,1],[16,128],[52,1],[51,14],[130,41],[48,63],[60,59],[107,13],[60,17],[45,27],[10,30],[10,21],[65,112],[138,56],[124,13],[112,81],[21,89],[8,105],[103,87],[14,18],[23,107],[81,62],[127,16],[17,113],[1,36],[93,53],[17,88],[12,96],[139,105],[58,54],[14,19],[18,62],[128,66],[91,90],[62,18],[2,88],[46,141],[141,37],[76,137],[4,15],[116,66],[13,124],[124,102],[62,6],[18,130],[116,33],[106,14],[21,130],[41,45],[57,3],[26,138],[56,65],[25,33],[56,102],[33,5],[52,60],[16,84]];
+let _sampleDerived = null;
+function sampleDerived() {
+  if (_sampleDerived) return _sampleDerived;
+  const pairs = [];
+  const stateKeys = new Set([SAMPLE_STATE_KEY]);
+  try {
+    const melder = new VigorMelder(DATA);
+    const rng = new XorShift128(SAMPLE_STATE);
+    for (let i = 0; i < 430; i++) {
+      melder.step(rng);
+      pairs.push([melder.s1Id, melder.s2Id]);
+      if (i < 300) {
+        stateKeys.add([rng.x, rng.y, rng.z, rng.w]
+          .map(v => (v >>> 0).toString(16).padStart(8, '0')).join('-'));
+      }
+    }
+  } catch (e) {
+    pairs.length = 0;
+    for (const p of SAMPLE_PAIRS) pairs.push(p);
+  }
+  _sampleDerived = { pairs, stateKeys };
+  return _sampleDerived;
+}
+function isSampleState(state) {
+  if (!Array.isArray(state) || state.length !== 4) return false;
+  const key = state
+    .map(v => (v >>> 0).toString(16).padStart(8, '0')).join('-');
+  return sampleDerived().stateKeys.has(key);
+}
+function samplePairMatches(ids, pair) {
+  const eq = (id, ext) =>
+    ext < 0 ? (id === null || id === undefined) : id === ext;
+  return eq(ids[0], pair[0]) && eq(ids[1], pair[1]);
+}
+function trimEmptyRawTail(raw) {
+  let end = raw.length;
+  while (end > 0) {
+    const v = raw[end - 1];
+    if (Array.isArray(v) &&
+        String(v[0] || '').trim() === '' &&
+        String(v[2] || '').trim() === '' &&
+        (v[7] || 'normal') === 'normal') end--;
+    else break;
+  }
+  return raw.slice(0, end);
+}
+// Rows to keep after dropping a sample-derived head, as
+// {rows, metaStart} (metaStart = index into saved ocrMeta for the
+// first kept row), or null when the input is not sample-derived.
+// Offset 0 keeps the previous policy: exact 100+ matches, or >=95
+// matches together with a stored sample seed (edited sample).
+// Offset > 0 (shifted sample) needs >=50 matches with at most 5
+// non-matching rows inside the head segment. Leading empty rows
+// after the dropped head are trimmed too, so the kept input does
+// not start with a gap.
+function sampleKeptRows(raw, sampleSeed) {
+  if (!Array.isArray(raw)) return null;
+  const window = Math.min(raw.length, 130);
+  const ids = [];
+  for (let i = 0; i < window; i++) {
+    const v = raw[i];
+    ids.push(Array.isArray(v) && v.length >= 3 &&
+      (v[7] || 'normal') === 'normal'
+      ? [resolveSkill(v[0]), resolveSkill(v[2])] : null);
+  }
+  const ext = sampleDerived().pairs;
+  let best = null;
+  for (let offset = 0; offset <= 300; offset++) {
+    let matches = 0, last = -1;
+    for (let i = 0; i < window; i++) {
+      if (ids[i] && ext[i + offset] &&
+          samplePairMatches(ids[i], ext[i + offset])) {
+        matches++; last = i;
+      }
+    }
+    if (!best || matches > best.matches) {
+      best = { offset, matches, last };
+    }
+    if (best.matches === window) break;
+  }
+  let drop = null;
+  if (best.offset === 0) {
+    if (best.matches >= 100) {
+      drop = best.matches >= best.last + 1 - 5 ? best.last + 1 : 100;
+    } else if (sampleSeed && best.matches >= 95) {
+      drop = Math.min(100, raw.length);
+    }
+  } else if (best.matches >= 50 &&
+             best.matches >= best.last + 1 - 5) {
+    drop = best.last + 1;
+  }
+  if (drop === null) return null;
+  let kept = raw.slice(drop);
+  let metaStart = drop;
+  const isEmptyNormal = v => Array.isArray(v) &&
+    String(v[0] || '').trim() === '' &&
+    String(v[2] || '').trim() === '' &&
+    (v[7] || 'normal') === 'normal';
+  while (kept.length && isEmptyNormal(kept[0])) {
+    kept.shift(); metaStart++;
+  }
+  kept = trimEmptyRawTail(kept);
+  return { rows: kept, metaStart };
+}
+function hideSampleCleanupNotice() {
+  const notice = $('sampleCleanupNotice');
+  if (notice) notice.style.display = 'none';
+}
+function cleanupSampleData() {
+  let removed = false;
+  // Deleting only the old key (vigor-recover-v1) while current (v3)
+  // data exists is invisible to the user, so it must not by itself
+  // trigger the "sample deleted" notice (Neon audit). With no v3
+  // data the old key would have been migrated and shown, so its
+  // removal does notify.
+  let removedOldOnly = false;
+  let v3Present = false;
+  let sampleSeed = false;
+  try {
+    const seed = JSON.parse(localStorage.getItem(SEED_KEY) || 'null');
+    sampleSeed = !!(seed && isSampleState(seed.state));
+  } catch (e) { /* broken storage: restore() ignores it too */ }
+  try {
+    const saved = JSON.parse(localStorage.getItem(LSKEY) || 'null');
+    v3Present = !!saved;
+    const kept = saved && sampleKeptRows(saved.raw, sampleSeed);
+    if (kept) {
+      // Keep search conditions etc. and the user's own added rows;
+      // drop only the sample head.
+      saved.raw = kept.rows;
+      saved.ocrMeta = kept.rows.length && Array.isArray(saved.ocrMeta)
+        ? saved.ocrMeta.slice(kept.metaStart,
+            kept.metaStart + kept.rows.length) : null;
+      localStorage.setItem(LSKEY, JSON.stringify(saved));
+      removed = true;
+    }
+  } catch (e) { /* ignore */ }
+  try {
+    const old = JSON.parse(localStorage.getItem(LSKEY_OLD) || 'null');
+    const kept = old && sampleKeptRows(old.raw, sampleSeed);
+    if (kept) {
+      if (kept.rows.length) {
+        old.raw = kept.rows;
+        localStorage.setItem(LSKEY_OLD, JSON.stringify(old));
+      } else {
+        localStorage.removeItem(LSKEY_OLD);
+      }
+      removedOldOnly = true;
+    }
+  } catch (e) { /* ignore */ }
+  if (sampleSeed) {
+    try {
+      localStorage.removeItem(SEED_KEY);
+      removed = true;
+    } catch (e) { /* ignore */ }
+  }
+  try {
+    const favs = JSON.parse(localStorage.getItem(CHARM_FAV_KEY) || '[]');
+    if (Array.isArray(favs)) {
+      const sampleKeys = favs.length
+        ? sampleDerived().stateKeys : null;
+      const kept = favs.filter(f => !f || !sampleKeys.has(f.state));
+      if (kept.length !== favs.length) {
+        if (kept.length) {
+          localStorage.setItem(CHARM_FAV_KEY, JSON.stringify(kept));
+        } else {
+          localStorage.removeItem(CHARM_FAV_KEY);
+        }
+        removed = true;
+      }
+    }
+  } catch (e) { /* ignore */ }
+  if (removed || (removedOldOnly && !v3Present)) {
+    const notice = $('sampleCleanupNotice');
+    if (notice) {
+      notice.textContent =
+        '⚠️ サンプルの護石を消しました。自分の護石を読み込んでください。';
+      notice.style.display = '';
+    }
+  }
+}
 const $ = id => document.getElementById(id);
 const MAXROWS = 130;
 const LSKEY = 'vigor-recover-v3';
@@ -2691,7 +2843,7 @@ function validSkillId(v) {
 function validateOcrMeta(meta, where) {
   if (meta == null) return;
   if (typeof meta !== 'object' || Array.isArray(meta)) {
-    throw new Error(where + ': バックアップデータの形式が正しくありません');
+    throw new Error(where + ': 保存データの形式が正しくありません');
   }
   for (const side of ['s1', 's2']) {
     const m = meta[side];
@@ -2702,7 +2854,7 @@ function validateOcrMeta(meta, where) {
         !Array.isArray(m.candidates) || m.candidates.length > 20 ||
         typeof m.absentSuspected !== 'boolean' ||
         typeof m.resolved !== 'boolean') {
-      throw new Error(where + ': バックアップデータの形式が正しくありません');
+      throw new Error(where + ': 保存データの形式が正しくありません');
     }
     for (const c of m.candidates) {
       if (!c || !Number.isInteger(c.id) || c.id < 0 ||
@@ -2710,7 +2862,7 @@ function validateOcrMeta(meta, where) {
           typeof c.dist !== 'number' || c.dist < 0 ||
           typeof c.score !== 'number' || c.score < 0 || c.score > 1 ||
           (c.confusable != null && typeof c.confusable !== 'boolean')) {
-        throw new Error(where + ': バックアップデータの形式が正しくありません');
+        throw new Error(where + ': 保存データの形式が正しくありません');
       }
     }
   }
@@ -2766,7 +2918,7 @@ function setLvOptions(sel, max) {
   // event, which fires on blur -- exactly when the user taps the Lv
   // select. Touching the select then (value assignment or option
   // rebuild) closes the native dropdown on Android, so the first
-  // tap only opens and closes it (v1.0.30).
+  // tap only opens and closes it (v1.0.31).
   if (sel.options.length === max && sel.value === String(cur)) return;
   if (sel.options.length !== max) {
     let html = '';
@@ -2891,7 +3043,7 @@ const SKILL_SUGGEST_NAMES = [...eligible]
     t.dispatchEvent(new Event('input', { bubbles: true }));
     t.dispatchEvent(new Event('change', { bubbles: true }));
     hide();
-    // Refocus without reopening the popup (v1.0.30): focusin fires
+    // Refocus without reopening the popup (v1.0.31): focusin fires
     // synchronously inside focus(), so clear the flag right after.
     suppressFocusShow = t;
     t.focus();
@@ -2962,7 +3114,7 @@ const ocrMeta = Array.from({ length: MAXROWS }, () => ({ s1: null, s2: null }));
 function mode() { return $('modeSel').value; }
 function getCount() {
   let n = Math.floor(Number($('count').value) || 100);
-  n = Math.max(MIN_MANUAL, Math.min(MAXROWS, n));
+  n = Math.max(REC_MIN, Math.min(REC_MAX, n));
   $('count').value = n;
   return n;
 }
@@ -3391,7 +3543,7 @@ function autosave() {
       // QuotaExceeded etc.: tell the user instead of silently losing
       // the autosave (Sakana review).
       const w = $('saveWarn');
-      w.textContent = '自動保存ができませんでした。ブラウザを閉じると入力が消えるかもしれないため、下の保存ボタンで保存してください。';
+      w.textContent = '自動保存ができませんでした。ブラウザを閉じると入力が消えるかもしれません。';
       w.style.display = '';
     }
   }, 300);
@@ -3413,18 +3565,13 @@ function restore() {
     if (!saved) {
       const old = JSON.parse(localStorage.getItem(LSKEY_OLD) || 'null');
       if (old && Array.isArray(old.raw)) {
-        saved = { count: old.count, mode: 'full',
+        saved = { count: old.count, mode: 'skills',
           raw: old.raw.map(v => [...v, 'normal']), ocrMeta: null };
       }
     }
     if (!saved || !Array.isArray(saved.raw)) return;
-    const sc = Number(saved.count);
-    if (Number.isFinite(sc)) {
-      $('count').value = Math.max(MIN_MANUAL, Math.min(MAXROWS, Math.floor(sc)));
-    }
-    if (saved.mode === 'skills' || saved.mode === 'full') {
-      $('modeSel').value = saved.mode;
-    }
+    $('count').value = REC_MAX;
+    $('modeSel').value = 'skills';
     if (saved.search && typeof saved.search === 'object') {
       const s = saved.search;
       const sm = Number(s.searchMax);
@@ -3495,8 +3642,8 @@ function applySnapshot(json) {
   closeCandidatePanel();
   const saved = JSON.parse(json);
   applyingHistory = true;
-  $('count').value = saved.count;
-  $('modeSel').value = saved.mode;
+  $('count').value = REC_MAX;
+  $('modeSel').value = 'skills';
   document.body.classList.toggle('fullmode', mode() === 'full');
   saved.raw.forEach((v, i) => {
     const r = rowEls[i];
@@ -4108,7 +4255,7 @@ let recoveredState = null, recoveredSkip = 0, recoveredIncluded = null;
 // after drawing more charms (v3.9.6).
 let identifiedSkip = 0;
 let recoveredMode = 'skills';
-// Handover code (v1.0.30): the recovered state is the RNG state
+// Handover code (v1.0.31): the recovered state is the RNG state
 // *before* the input charms, so the code must also carry the current
 // position (recoveredSkip) as a "+N" suffix. Without it, pasting the
 // code on another device restarted prediction from the first input
@@ -4342,7 +4489,7 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
           workerDone[wi] = true;
           if (m.state && m.seen === 128) {
             // Verify against the full target input (e.g. all 100 charms even when
-            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.30).
+            // the 95-charm hedge finishes first) and catch any spurious relaxation SAT (v1.0.31).
             const fullInc = cfg.verifyIncluded || cfg.included;
             if (verifyStateAgainstIncluded(m.state, fullInc)) {
               const outCfg = (fullInc && fullInc.length > cfg.count)
@@ -4895,11 +5042,6 @@ $('solveBtn').addEventListener('click', async () => {
     if (made.errors.length > 10) {
       msg += '\n…ほか' + (made.errors.length - 10) + '件。';
     }
-    if (mode() === 'full') {
-      msg += '\n現在「スキル名・Lv・スロット全部」モードです。' +
-          '動画や画像から読み取った分はLv・スロットが未入力のため、' +
-          '入力モードを「スキル名だけ」に切り替えてください。';
-    }
     showErr('inputErr', msg);
     setStatus('入力に間違いが' + made.errors.length +
       '件あります。直してから、もう一度「予測を開始する」を押してください。');
@@ -4982,14 +5124,7 @@ async function maybeStaged() {
   // runs count-5 and count in parallel only at >=REC_MAX (95 alone).
   const count = Math.min(Math.floor(filled / 5) * 5,
                          Math.floor(getCount() / 5) * 5);
-  if (count < AUTO_START) {
-    if (filled >= AUTO_START) {
-      setStatus('「計算に使う護石の数」が' + getCount() +
-        '個のため、自動計算を始めていません。' + REC_RANGE +
-        '個にしてください。');
-    }
-    return;
-  }
+  if (count < AUTO_START) return;
   const sig = entriesSignature(count);
   if (stagedAttempted.has(sig)) return;
   const made = makeConfigs(count);
@@ -4999,10 +5134,6 @@ async function maybeStaged() {
     // solver used to just never start, with no hint why.
     let msg = '入力に間違いが' + made.errors.length +
       '件あるため、自動計算を始めていません。' + made.errors[0];
-    if (mode() === 'full') {
-      msg += ' 動画や画像から読み取った分はLv・スロットが未入力のため、' +
-          '入力モードを「スキル名だけ」に切り替えてください。';
-    }
     setStatus(msg);
     applyCount(); // .bad rows must show in warn count/filter (v3.9.11)
     return; // retry when input changes (not marked attempted)
@@ -5063,7 +5194,12 @@ $('statePasteBtn').addEventListener('click', () => {
     showErr('solveErr', '引き継ぎコードが正しくありません。表示されたコードをそのまま貼ってください。');
     return;
   }
+  if (isSampleState(parsedState)) {
+    showErr('solveErr', '⚠️ これはサンプルの引き継ぎコードです。自分のコードを貼ってください。');
+    return;
+  }
   showErr('solveErr', '');
+  hideSampleCleanupNotice();
   recoveredState = parsedState;
   recoveredSkip = parsedSkip;
   identifiedSkip = parsedSkip;
@@ -5622,6 +5758,7 @@ for (const id of ['searchBody', 'futureBody']) {
     if (btn) toggleCharmFavorite(btn);
   });
 }
+cleanupSampleData();
 renderCharmFavorites();
 
 // ---- position finder (v3.9.6) ----
@@ -5702,7 +5839,7 @@ $('posFindBtn').addEventListener('click', async () => {
     meta.textContent = '3個以上入れてください（3〜5個あると確実に特定できます）。';
     return;
   }
-  // Streaming ring-buffer search with periodic yields (v1.0.30): avoids
+  // Streaming ring-buffer search with periodic yields (v1.0.31): avoids
   // allocating up to ~80MB Int32Array and keeps the UI responsive.
   posFinding = true;
   posCancel = false;
@@ -6579,18 +6716,9 @@ function overlapInfo(existing, batch) {
   }
   return null;
 }
-let ocrModeSwitched = false;
 function appendCharms(charms, sourceLabel) {
-  // OCR reads skill names only; Lv/slots stay at defaults (1 / 0-0-0),
-  // which are out-of-spec combinations in full mode and silently
-  // blocked the staged solver (v3.4). Switch to skills mode so the
-  // import is solvable as-is; Lv/slot cells keep their values if the
-  // user switches back.
-  if (mode() === 'full') {
-    $('modeSel').value = 'skills';
-    document.body.classList.toggle('fullmode', false);
-    ocrModeSwitched = true;
-  }
+  // OCR reads skill names only; Lv/slots stay at defaults (1 / 0-0-0).
+  // Mode is always skills since v1.0.31, so no mode switch is needed.
   // charms: [{s1:meta, s2:meta}] or {missing:true, cell} for a cell
   // whose cursor visit was not detected (v3.2): inserted as an
   // explicit 「不明」 row so the sequence keeps its length/positions.
@@ -6607,42 +6735,101 @@ function appendCharms(charms, sourceLabel) {
   let pos = 0;
   rowEls.forEach((r, i) => { if (rowHasInput(r)) pos = i + 1; });
   const incoming = charms.length - skip;
-  const capacity = MAXROWS - pos;
-  if (incoming > capacity) {
-    const dropped = incoming - capacity;
-    if (!confirm('入れられるのは' + MAXROWS + '行までです。' + dropped +
-        '個は入りませんが、入る' + capacity + '個だけ追加しますか？' +
-        '（キャンセルすると追加しません）')) {
-      warns.push('行数が上限を超えるため、追加しませんでした。' +
-        '先に入力を保存するか、不要な行を消してください。');
-      $('dupWarn').textContent = warns.join(' ');
-      $('dupWarn').style.display = '';
-      return 0;
-    }
-    warns.push('入れられるのは' + MAXROWS + '行までのため、最後の' + dropped +
-      '個は追加できませんでした。');
-  }
+  // Keep only the latest 100 sequence positions (v1.0.31).
+  // Included = every row except excluded (other melding), including
+  // empty rows before the last filled row: includedRows treats those
+  // as gap errors (a missing Vigor charm), so they occupy a position
+  // and must not be silently dropped by trimming. Reading a fresh
+  // 100-charm video replaces any leftover sample / hand-typed rows;
+  // a 50+50 two-video read is kept whole.
+  const KEEP_LATEST = 100;
   let added = 0;
-  for (let k = skip; k < charms.length && pos < MAXROWS; k++, pos++) {
-    const r = rowEls[pos];
-    const c = charms[k];
-    if (c.missing) {
-      r.typ.value = 'unknown';
-      r.s1.value = ''; r.s2.value = '';
-      ocrMeta[pos] = { s1: null, s2: null };
-    } else {
-      r.typ.value = 'normal';
-      r.s1.value = c.s1.absentSuspected || !c.s1.candidates.length
-        ? '' : c.s1.candidates[0].name;
-      r.s2.value = c.s2.absentSuspected || !c.s2.candidates.length
-        ? '' : c.s2.candidates[0].name;
-      ocrMeta[pos] = { s1: c.s1, s2: c.s2 };
+  if (incoming > 0) {
+    // The user has read their own charms; the sample-cleanup
+    // notice has served its purpose.
+    hideSampleCleanupNotice();
+    const entries = [];
+    for (let i = 0; i < pos; i++) {
+      entries.push({
+        data: rowData(i),
+        bad: rowEls[i].root.classList.contains('bad'),
+        included: rowEls[i].typ.value !== 'excluded',
+        charm: rowHasInput(rowEls[i]),
+        fresh: false,
+      });
     }
-    added++;
+    for (let k = skip; k < charms.length; k++) {
+      const c = charms[k];
+      if (c.missing) {
+        entries.push({
+          data: { raw: ['', '1', '', '1', '0', '0', '0', 'unknown'],
+                  meta: { s1: null, s2: null } },
+          bad: false, included: true, charm: true, fresh: true,
+        });
+      } else {
+        const s1 = c.s1.absentSuspected || !c.s1.candidates.length
+          ? '' : c.s1.candidates[0].name;
+        const s2 = c.s2.absentSuspected || !c.s2.candidates.length
+          ? '' : c.s2.candidates[0].name;
+        // Both skills unreadable (no candidate on either side): the
+        // charm still exists in the sequence, so keep it as an
+        // explicit unknown row (like c.missing) instead of a blank
+        // normal row that trimming/includedRows would drop, losing
+        // its position. Meta is kept so the user can fill it in by
+        // hand. One side empty stays a normal row as before.
+        const bothEmpty = s1 === '' && s2 === '';
+        entries.push({
+          data: { raw: [s1, '1', s2, '1', '0', '0', '0',
+                        bothEmpty ? 'unknown' : 'normal'],
+                  meta: { s1: c.s1, s2: c.s2 } },
+          bad: false,
+          included: true,
+          charm: true,
+          fresh: true,
+        });
+      }
+    }
+    let includedTotal = entries.filter(e => e.included).length;
+    let droppedCharms = 0;
+    let droppedPositions = 0;
+    let droppedAny = false;
+    while (includedTotal > KEEP_LATEST && entries.length) {
+      const e = entries.shift();
+      droppedAny = true;
+      if (e.included) { includedTotal--; droppedPositions++; }
+      if (e.charm) droppedCharms++;
+    }
+    // Physical row limit: only excluded rows may be dropped here.
+    // Empty rows before the last filled row are sequence positions,
+    // so dropping them would silently change the sequence. Included
+    // positions are already <= KEEP_LATEST, so dropping excluded
+    // rows always reaches MAXROWS.
+    while (entries.length > MAXROWS) {
+      const idx = entries.findIndex(e => e.data.raw[7] === 'excluded');
+      if (idx < 0) break;
+      entries.splice(idx, 1);
+      droppedAny = true;
+    }
+    if (droppedAny) closeCandidatePanel();
+    entries.forEach((e, i) => {
+      setRowData(i, e.data);
+      rowEls[i].root.classList.toggle('bad', e.bad);
+      if (e.fresh) added++;
+    });
+    for (let i = entries.length; i < MAXROWS; i++) {
+      setRowData(i, emptyRowData());
+    }
+    if (droppedPositions > 0) {
+      warns.push(droppedCharms > 0
+        ? '古い護石' + droppedCharms + '個を消して、最新の' +
+          includedTotal + '個だけ残しました。'
+        : '古い空欄行を消して、最新の' + includedTotal +
+          '個だけ残しました。');
+    }
   }
   const { indices } = includedRows();
   if (indices.length > getCount()) {
-    $('count').value = Math.min(MAXROWS, indices.length);
+    $('count').value = Math.min(REC_MAX, indices.length);
   }
   if (warns.length) {
     $('dupWarn').textContent = warns.join(' ');
@@ -6672,10 +6859,6 @@ async function handleVideoFiles(rawFiles) {
       const read = charms.filter(c => !c.missing).length;
       let msg = file.name + ': ' + read + '個読み取って、' + added +
         '行追加しました。';
-      if (ocrModeSwitched) {
-        msg += ' 読み取りではスキル名のみ取得するため、入力モードを「スキル名だけ」に切り替えました。';
-        ocrModeSwitched = false;
-      }
       if (missingCells && missingCells.length) {
         msg += ' 読み取れなかった護石（' +
           missingCells.map(c => (c + 1) + '個目').join('・') +
@@ -6738,10 +6921,6 @@ async function handleShotFiles(rawFiles) {
       shotMsg += ' 画面の種類が分からなかったため、PC版として読みました。' +
         'Switch版の画像なら「画面の種類」をSwitch版にして、読み直してください。';
     }
-    if (ocrModeSwitched) {
-      shotMsg += ' 読み取りではスキル名のみ取得するため、入力モードを「スキル名だけ」に切り替えました。';
-      ocrModeSwitched = false;
-    }
     setOcrStatus(shotMsg, null);
   } catch (err) {
     setOcrStatus(err && err.message === '__ocr_cancelled__'
@@ -6781,7 +6960,7 @@ $('shotFiles').addEventListener('change', (e) => {
   });
 }
 
-// ---- sample / clear / JSON ----
+// ---- clear ----
 function fillSkills(pairs, fullObs) {
   closeCandidatePanel();
   rowEls.forEach((r, i) => {
@@ -6805,15 +6984,10 @@ function fillSkills(pairs, fullObs) {
     r.root.classList.remove('bad', 'suspect');
     ocrMeta[i] = { s1: null, s2: null };
   });
-  $('count').value = Math.max(80, Math.min(MAXROWS, pairs.length || 100));
+  $('count').value = REC_MAX;
   applyCount();
   onInputChanged(true);
 }
-$('sampleBtn').addEventListener('click', () => {
-  fillSkills(SAMPLE.map(e => [e[0][0][0], e[0][1][0]]), SAMPLE);
-  showErr('inputErr', '');
-  $('fillMeta').textContent += ' サンプル100個を読み込みました。';
-});
 $('clearBtn').addEventListener('click', () => {
   if (includedRows().lastFilled >= 0 &&
       !confirm('入力した護石をすべて消しますか？（「元に戻す」で戻せます）')) {
@@ -6823,188 +6997,6 @@ $('clearBtn').addEventListener('click', () => {
   showErr('inputErr', '');
   $('dupWarn').style.display = 'none';
 });
-function exportJsonText() {
-  // Full backup (Chappy review): every row up to the last filled one,
-  // including excluded/unknown/gap rows in original order, raw skill
-  // text (unresolvable names survive), OCR candidates, and settings.
-  // Older v3 importers ignore the extra fields.
-  const { lastFilled } = includedRows();
-  const rows = [];
-  for (let i = 0; i <= lastFilled; i++) {
-    const r = rowEls[i];
-    rows.push({
-      s1: resolveSkill(r.s1.value) ?? null,
-      s2: resolveSkill(r.s2.value) ?? null,
-      s1Text: r.s1.value,
-      s2Text: r.s2.value,
-      type: r.typ.value,
-      lv: [Number(r.lv1.value), Number(r.lv2.value)],
-      slots: r.sl.map(s => Number(s.value)),
-      ocr: ocrMeta[i],
-    });
-  }
-  return JSON.stringify({ version: 3, mode: mode(), count: getCount(), rows });
-}
-$('exportBtn').addEventListener('click', () => {
-  $('ioText').value = exportJsonText();
-  $('ioText').select();
-  if (navigator.clipboard) navigator.clipboard.writeText($('ioText').value).catch(() => {});
-});
-$('downloadBtn').addEventListener('click', () => {
-  const blob = new Blob([exportJsonText()], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'vigor-input.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-});
-$('uploadBtn').addEventListener('click', () => $('jsonFile').click());
-$('jsonFile').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
-  $('ioText').value = await file.text();
-  importJson();
-});
-// Validate everything before applying anything (Chappy review): a
-// bad ID/type/Lv/slot/OCR structure anywhere rejects the whole import
-// and leaves the current input untouched. (eligibleIds / validSkillId /
-// validateOcrMeta are defined near the top so restore() has no TDZ.)
-function validateImport(parsed) {
-  if (parsed && parsed.version === 3 && Array.isArray(parsed.rows)) {
-    if (parsed.mode != null && parsed.mode !== 'skills' && parsed.mode !== 'full') {
-      throw new Error('バックアップデータの形式が正しくありません');
-    }
-    if (parsed.count != null &&
-        (!Number.isInteger(parsed.count) || parsed.count < 80 ||
-         parsed.count > MAXROWS)) {
-      throw new Error('バックアップデータの形式が正しくありません');
-    }
-    if (parsed.rows.length > MAXROWS) {
-      throw new Error('行数が多すぎます（' + parsed.rows.length +
-        '行）。読み込めるのは' + MAXROWS + '行までです。');
-    }
-    parsed.rows.forEach((row, i) => {
-      const where = (i + 1) + '行目';
-      if (!row || typeof row !== 'object' || Array.isArray(row)) {
-        throw new Error(where + ': バックアップデータの形式が正しくありません');
-      }
-      if (!validSkillId(row.s1 ?? null) || !validSkillId(row.s2 ?? null)) {
-        throw new Error(where + ': スキルが正しくありません');
-      }
-      if (!['normal', 'unknown', 'excluded'].includes(row.type ?? 'normal')) {
-        throw new Error(where + ': 種類が正しくありません');
-      }
-      if ((row.s1Text != null && typeof row.s1Text !== 'string') ||
-          (row.s2Text != null && typeof row.s2Text !== 'string')) {
-        throw new Error(where + ': スキル名が正しくありません');
-      }
-      if (row.lv != null && (!Array.isArray(row.lv) || row.lv.length !== 2 ||
-          row.lv.some(v => !Number.isInteger(v) || v < 1 || v > 7))) {
-        throw new Error(where + ': Lvが正しくありません');
-      }
-      if (row.slots != null && (!Array.isArray(row.slots) || row.slots.length !== 3 ||
-          row.slots.some(v => !Number.isInteger(v) || v < 0 || v > 4))) {
-        throw new Error(where + ': スロットが正しくありません');
-      }
-      validateOcrMeta(row.ocr, where);
-    });
-    return { kind: 'v3' };
-  }
-  const arr = Array.isArray(parsed) ? parsed
-    : (parsed && Array.isArray(parsed.obs) ? parsed.obs : null);
-  if (!arr) throw new Error('バックアップデータの形式が正しくありません');
-  if (arr.length > MAXROWS) {
-    throw new Error('行数が多すぎます（' + arr.length + '行）。読み込めるのは' + MAXROWS + '行までです。');
-  }
-  if (arr.length && Array.isArray(arr[0]) && Array.isArray(arr[0][0])) {
-    arr.forEach((e, i) => {
-      const where = (i + 1) + '行目';
-      if (!Array.isArray(e) || !Array.isArray(e[0]) || e[0].length !== 2 ||
-          !Array.isArray(e[1]) || e[1].length !== 3) {
-        throw new Error(where + ': バックアップデータの形式が正しくありません');
-      }
-      for (const [sid, lv] of e[0]) {
-        if (!validSkillId(sid) || sid === null ||
-            !Number.isInteger(lv) || lv < 1 || lv > 7) {
-          throw new Error(where + ': スキルかLvが正しくありません');
-        }
-      }
-      if (e[1].some(v => !Number.isInteger(v) || v < 0 || v > 4)) {
-        throw new Error(where + ': スロットが正しくありません');
-      }
-    });
-    return { kind: 'full', arr };
-  }
-  if (arr.length === 0 ||
-      (Array.isArray(arr[0]) && arr[0].length === 2 &&
-       typeof arr[0][0] === 'number')) {
-    arr.forEach((e, i) => {
-      if (!Array.isArray(e) || e.length !== 2 ||
-          !validSkillId(e[0]) || e[0] === null ||
-          !validSkillId(e[1]) || e[1] === null) {
-        throw new Error((i + 1) + '行目: スキルが正しくありません');
-      }
-    });
-    return { kind: 'pairs', arr };
-  }
-  throw new Error('バックアップデータの形式が正しくありません。保存した文字列をそのまま貼り付けてください。');
-}
-function importJson() {
-  try {
-    const parsed = JSON.parse($('ioText').value);
-    const v = validateImport(parsed);
-    if (v.kind === 'v3') {
-      closeCandidatePanel();
-      if (parsed.mode) {
-        $('modeSel').value = parsed.mode;
-        document.body.classList.toggle('fullmode', mode() === 'full');
-      }
-      // Clear without fillSkills: its onInputChanged pushed an
-      // empty snapshot into Undo history (Gemini), so one Undo
-      // after import landed on a blank sheet instead of the
-      // pre-import input.
-      rowEls.forEach((r, i) => {
-        r.s1.value = ''; r.s2.value = '';
-        r.lv1.value = 1; r.lv2.value = 1;
-        r.sl[0].value = 0; r.sl[1].value = 0; r.sl[2].value = 0;
-        r.typ.value = 'normal';
-        r.root.classList.remove('bad', 'suspect');
-        ocrMeta[i] = { s1: null, s2: null };
-      });
-      parsed.rows.forEach((row, i) => {
-        const r = rowEls[i];
-        r.s1.value = row.s1Text != null ? row.s1Text
-          : (row.s1 != null ? skillName(row.s1) : '');
-        r.s2.value = row.s2Text != null ? row.s2Text
-          : (row.s2 != null ? skillName(row.s2) : '');
-        r.typ.value = row.type ?? 'normal';
-        if (row.lv) { r.lv1.value = row.lv[0]; r.lv2.value = row.lv[1]; }
-        if (row.slots) row.slots.forEach((val, k) => { r.sl[k].value = val; });
-        ocrMeta[i] = row.ocr || { s1: null, s2: null };
-        for (const sd of ['s1', 's2']) {
-          const m = ocrMeta[i][sd];
-          if (m && Array.isArray(m.candidates)) {
-            m.candidates = m.candidates.filter(c => eligibleIds.has(c.id));
-          }
-        }
-      });
-      $('count').value = parsed.count != null ? parsed.count
-        : Math.max(80, Math.min(MAXROWS, parsed.rows.length));
-      applyCount();
-      onInputChanged(true);
-    } else if (v.kind === 'full') {
-      fillSkills(v.arr.map(e => [e[0][0][0], e[0][1][0]]), v.arr);
-    } else {
-      fillSkills(v.arr, null);
-    }
-    showErr('inputErr', '');
-  } catch (e) {
-    showErr('inputErr', '読み込めませんでした。いまの入力はそのままです。' + e.message);
-  }
-}
-$('importBtn').addEventListener('click', importJson);
 
 // v3.8.8 UI controls: stepper smooth-scroll, warn-only filter, next-warn jump
 document.querySelectorAll('#stepper li[data-target]').forEach(li => {
@@ -7086,7 +7078,6 @@ $('resetAllBtn').addEventListener('click', () => {
   $('posMeta').textContent = '';
   $('posCands').innerHTML = '';
   $('statePaste').value = '';
-  $('ioText').value = '';
   searchHits = []; searchShown = 0;
   $('searchBody').innerHTML = '';
   $('searchTable').style.display = 'none';
@@ -7105,6 +7096,7 @@ $('resetAllBtn').addEventListener('click', () => {
   showErr('inputErr', '');
   $('dupWarn').style.display = 'none';
   $('saveWarn').style.display = 'none';
+  hideSampleCleanupNotice();
   $('ocrStatus').textContent = '';
   setStatus('待機中（' + AUTO_START + '個入力すると自動計算を開始します）');
   applyCount();
