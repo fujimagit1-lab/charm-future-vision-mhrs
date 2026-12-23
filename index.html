@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.31</title>
+<title>傀異錬金・覇気 未来視 -MHR:S- v1.0.34</title>
 <meta name="description" content="サンブレイク覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できるツール。スマホ対応・通信なし。">
 <meta property="og:title" content="傀異錬金・覇気 未来視 -MHR:S-">
 <meta property="og:description" content="覇気錬金の護石を動画から読み取って乱数を特定し、欲しい護石が何個先に出るか検索できます。">
@@ -508,7 +508,7 @@
 <main>
   <div class="app-head">
     <h1>傀異錬金・覇気 未来視 -MHR:S-</h1>
-    <span class="ver-pill">v1.0.31</span>
+    <span class="ver-pill">v1.0.34</span>
   </div>
   <p class="lead">「傀異錬金・覇気」で出た護石を<span class="js-rec">95〜100</span>個読み込むと、欲しい護石が何個先か分かります。</p>
   <button type="button" id="firstTimeBtn" style="display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;font-weight:700;color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer">初めての人はこちら（使い方動画）</button>
@@ -552,7 +552,7 @@
         <div class="search-exec">
           <div class="field maxfield">
             <label for="searchMax">何個先まで</label>
-            <input type="number" id="searchMax" value="5000000" min="1" max="10000000">
+            <input type="number" id="searchMax" value="5000000" min="1" max="100000000">
           </div>
           <div class="search-actions">
             <button id="searchBtn" class="primary" type="button">検索する</button>
@@ -1251,7 +1251,7 @@ SOFTWARE.</pre>
       <div class="meta" id="resetMeta"></div>
     </details>
   </section>
-  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.31</footer>
+  <footer>傀異錬金・覇気 未来視 -MHR:S- v1.0.34</footer>
 </main>
 <div id="skillSuggest" class="skill-suggest" style="display:none"></div>
 
@@ -3575,7 +3575,7 @@ function restore() {
     if (saved.search && typeof saved.search === 'object') {
       const s = saved.search;
       const sm = Number(s.searchMax);
-      if (Number.isFinite(sm) && sm >= 1 && sm <= 10000000) $('searchMax').value = String(Math.floor(sm));
+      if (Number.isFinite(sm) && sm >= 1 && sm <= 100000000) $('searchMax').value = String(Math.floor(sm));
     }
     saved.raw.slice(0, MAXROWS).forEach((v, i) => {
       if (!Array.isArray(v) || v.length < 7) return;
@@ -3834,6 +3834,7 @@ function setStaleUI() {
 }
 function markStale() {
   if (typeof hideDoneToast === 'function') hideDoneToast();
+  if ($('posCands')) $('posCands').innerHTML = '';
   if (recoveredState) {
     if (typeof cancelActiveSearch === 'function') cancelActiveSearch();
     if (typeof cancelActivePosFind === 'function') cancelActivePosFind();
@@ -3879,6 +3880,9 @@ $('rows').addEventListener('input', (e) => {
       const i = Number(root.dataset.i);
       const side = e.target.classList.contains('s1') ? 's1' : 's2';
       if (ocrMeta[i][side]) ocrMeta[i][side].resolved = true;
+      if (e.target.value.trim() && rowEls[i].typ.value === 'unknown') {
+        rowEls[i].typ.value = 'normal';
+      }
     }
   }
   onInputChanged(false);
@@ -4036,6 +4040,9 @@ $('candPanel').addEventListener('click', (e) => {
     rowEls[row][side].value = skillName(sid);
     rowEls[row].root.classList.remove('bad');
     if (ocrMeta[row][side]) ocrMeta[row][side].resolved = true;
+    if (rowEls[row].typ.value === 'unknown') {
+      rowEls[row].typ.value = 'normal';
+    }
   }
   $('candPanel').style.display = 'none';
   candTarget = null;
@@ -4255,6 +4262,7 @@ let recoveredState = null, recoveredSkip = 0, recoveredIncluded = null;
 // after drawing more charms (v3.9.6).
 let identifiedSkip = 0;
 let recoveredMode = 'skills';
+let recoveredUnverifiedTail = 0;
 // Handover code (v1.0.31): the recovered state is the RNG state
 // *before* the input charms, so the code must also carry the current
 // position (recoveredSkip) as a "+N" suffix. Without it, pasting the
@@ -4328,6 +4336,7 @@ function restoreRecoveredSeed() {
       ? s.identifiedSkip : s.skip;
     recoveredMode = (s.mode === 'full' || s.mode === 'skills')
       ? s.mode : 'skills';
+    recoveredUnverifiedTail = 0;
     recoveredIncluded = validSavedIncluded(s.included);
     resultStale = !!s.stale;
     staleUnlocked = false;
@@ -4495,7 +4504,7 @@ async function runConfigs(configs, timeoutSec, statusPrefix) {
               const outCfg = (fullInc && fullInc.length > cfg.count)
                 ? { ...cfg, count: fullInc.length, included: fullInc,
                     label: cfg.label + '（' + fullInc.length + '個照合済）' }
-                : cfg;
+                : (fullInc ? { ...cfg, included: fullInc } : cfg);
               finish({ status: 'sat', state: m.state, sec: m.sec, cfg: outCfg });
             } else {
               pushLog(cfg.label, ['SAT state did not match full input (' +
@@ -4538,16 +4547,28 @@ function verifyStateAgainstIncluded(state, included) {
   for (let i = 0; i < included.length; i++) {
     const charm = melder.talisman(rng);
     const inc = included[i];
-    if (!inc || !inc.pair || (inc.pair[0] == null && inc.pair[1] == null)) continue;
-    if (inc.pair[0] == null || inc.pair[1] == null) continue;
-    if (charm.skills.length < 2) return false;
-    if (charm.skills[0][0] === inc.pair[0] && charm.skills[1][0] === inc.pair[1]) continue;
-    const inCand = [0, 1].every(si => {
-      const ids = inc.candIds && inc.candIds[si];
-      if (!ids) return charm.skills[si][0] === inc.pair[si];
-      return ids.includes(charm.skills[si][0]);
-    });
-    if (!inCand) return false;
+    if (!inc) continue;
+    const p0 = inc.pair ? inc.pair[0] : null;
+    const p1 = inc.pair ? inc.pair[1] : null;
+    const c0 = inc.candIds ? inc.candIds[0] : null;
+    const c1 = inc.candIds ? inc.candIds[1] : null;
+    const check0 = p0 != null || (Array.isArray(c0) && c0.length > 0);
+    const check1 = p1 != null || (Array.isArray(c1) && c1.length > 0);
+    if (!check0 && !check1) continue;
+    if (check0) {
+      if (charm.skills.length < 1) return false;
+      const actual0 = charm.skills[0][0];
+      const ok0 = (p0 != null && actual0 === p0) ||
+        (Array.isArray(c0) && c0.includes(actual0));
+      if (!ok0) return false;
+    }
+    if (check1) {
+      if (charm.skills.length < 2) return false;
+      const actual1 = charm.skills[1][0];
+      const ok1 = (p1 != null && actual1 === p1) ||
+        (Array.isArray(c1) && c1.includes(actual1));
+      if (!ok1) return false;
+    }
   }
   return true;
 }
@@ -4577,6 +4598,7 @@ function makeConfigs(count, opts) {
   const configs = [];
   let ambiguousSides = 0;
   let fullIncluded = null;
+  let unverifiedTailCount = 0;
   for (const c of counts) {
     if (mode() === 'full') {
       const { obs, included, errors } = collectFull(c);
@@ -4621,7 +4643,24 @@ function makeConfigs(count, opts) {
       });
     }
   }
-  if (!opts.entriesOverride) {
+  if (opts.entriesOverride) {
+    if (opts.verifyIncludedOverride) fullIncluded = opts.verifyIncludedOverride;
+    if (opts.unverifiedTailCount != null) {
+      unverifiedTailCount = opts.unverifiedTailCount;
+    } else {
+      const totalFilled = includedRows().indices.length;
+      const verifiedLen = fullIncluded ? fullIncluded.length : count;
+      if (totalFilled > verifiedLen) unverifiedTailCount = totalFilled - verifiedLen;
+    }
+  } else {
+    if (mode() === 'skills' && opts.top1Only) {
+      // Verification always includes OCR candidates so a 95-charm hedge SAT
+      // is not discarded by an unresolved misread in charms 96..count (v1.0.33).
+      const candBase = collectSkills(count, { top1Only: false, noDom: true });
+      if (!candBase.errors.length && candBase.included.length === count) {
+        fullIncluded = candBase.included;
+      }
+    }
     const totalFilled = includedRows().indices.length;
     if (totalFilled > count) {
       const extra = mode() === 'full'
@@ -4629,12 +4668,15 @@ function makeConfigs(count, opts) {
         : collectSkills(totalFilled, { top1Only: false, noDom: true });
       if (!extra.errors.length && extra.included.length === totalFilled) {
         fullIncluded = extra.included;
+      } else {
+        unverifiedTailCount = totalFilled - count;
       }
     }
   }
   if (fullIncluded) {
     for (const cfg of configs) cfg.verifyIncluded = fullIncluded;
   }
+  for (const cfg of configs) cfg.unverifiedTailCount = unverifiedTailCount;
   return { configs, ambiguousSides };
 }
 
@@ -4870,6 +4912,9 @@ function handleSat(result, statusPrefix) {
   identifiedSkip = cfg.count;
   recoveredIncluded = cfg.included;
   recoveredMode = mode();
+  recoveredUnverifiedTail = cfg.unverifiedTailCount || 0;
+  if ($('posCands')) $('posCands').innerHTML = '';
+  if ($('posMeta')) $('posMeta').textContent = '';
   clearStale();
   saveRecoveredSeed();
   setStep2Collapsed(true);
@@ -4879,6 +4924,10 @@ function handleSat(result, statusPrefix) {
   box.innerHTML = '<b>予測が完了しました。</b>下の「この先に出る護石」をご確認ください。' +
     (result.phase === 'top1'
       ? '<br>⚠️・△を確認しなくても、表示のまま計算できました。' : '') +
+    (recoveredUnverifiedTail > 0
+      ? '<br><span style="color:var(--warn);font-weight:bold">⚠️ ' +
+        (cfg.count + 1) + '個目以降は照合できていないため現在位置がずれる可能性があります。直すか消してください。</span>'
+      : '') +
     '<br>引き継ぎコード：<span class="statehex" id="stateHexVal">' + hex + '</span> ' +
     '<button type="button" class="small" id="copyHexBtn">コピー</button>' +
     '<br><span class="note">予測はこの端末に自動保存されるので、次回開いたときも再計算なしで検索できます。コードは別の端末で使うとき用で、いまの位置も含みます（使用：' +
@@ -4913,27 +4962,37 @@ function handleUnsat(result) {
 function suspiciousPositions(included) {
   const list = [];
   included.forEach((inc, pos) => {
-    if (!inc.meta) return;
+    if (!inc) return;
+    const metaObj = inc.meta || (inc.row != null ? ocrMeta[inc.row] : null);
+    if (!metaObj) return;
     for (const side of ['s1', 's2']) {
-      const meta = inc.meta[side];
-      if (!meta || meta.resolved || !meta.candidates || !meta.candidates.length) continue;
-      const best = meta.candidates[0];
-      const tied = meta.candidates.length > 1 &&
-        meta.candidates[1].dist === best.dist;
-      if (meta.absentSuspected || tied || best.score < 0.85) {
-        list.push({ pos, row: inc.row, side, score: best.score,
-          absent: !!meta.absentSuspected, tied,
-          name: best.name, ocrText: meta.ocrText });
-      }
+      const meta = metaObj[side];
+      if (!meta || meta.resolved) continue;
+      const cands = meta.candidates || [];
+      const best = cands[0] || null;
+      const curId = inc.row != null ? resolveSkill(rowEls[inc.row][side].value) : null;
+      const tier = metaTier(meta, curId);
+      const tied = cands.length > 1 && cands[1].dist === best.dist;
+      const legacyFlag = !!meta.absentSuspected || tied || (best && best.score < 0.85);
+      if (!tier && !legacyFlag) continue;
+      const prio = tier === 'must' ? 0 : (tier === 'check' ? 1 : 2);
+      const score = best ? best.score : 0;
+      const name = curId != null ? skillName(curId) : (best ? best.name : '未読取');
+      const exactConfusable = tier === 'must' && best && best.score === 1 && !tied && !meta.absentSuspected;
+      list.push({ pos, row: inc.row, side, prio, score,
+        absent: !!meta.absentSuspected || !best, tied,
+        exactConfusable,
+        name, ocrText: meta.ocrText });
     }
   });
-  list.sort((a, b) => a.score - b.score);
+  list.sort((a, b) => a.prio - b.prio || a.score - b.score || a.pos - b.pos);
   return list;
 }
 let diagRunning = false;
 function showDiagnostic(cfg) {
   const box = $('diagBox');
-  const susp = suspiciousPositions(cfg.included || []);
+  const diagIncluded = (cfg && (cfg.verifyIncluded || cfg.included)) || [];
+  const susp = suspiciousPositions(diagIncluded);
   rowEls.forEach(r => r.root.classList.remove('suspect'));
   for (const s of susp) rowEls[s.row].root.classList.add('suspect');
   let html = '<b>間違いがありそうな場所</b>が' + susp.length + '件あります。';
@@ -4942,7 +5001,8 @@ function showDiagnostic(cfg) {
       (s.row + 1) + '行目スキル' + (s.side === 's1' ? '1' : '2') +
       '「' + escapeHtml(s.name) + '」' +
       (s.absent ? '（読み取れていません）' : '') +
-      (s.tied ? '（候補が複数あります）' : '')
+      (s.tied ? '（候補が複数あります）' : '') +
+      (s.exactConfusable ? '（似た名前のスキルがあります）' : '')
     ).join('<br>');
     if (mode() === 'skills') {
       html += '<div class="btn-row"><button type="button" class="small" id="diagBtn">' +
@@ -4975,6 +5035,19 @@ async function runDiagnostic(cfg, susp) {
     $('diagBox').style.display = '';
     return;
   }
+  const totalFilled = includedRows().indices.length;
+  const diagIncluded = (cfg && (cfg.verifyIncluded || cfg.included)) || base.included;
+  const verifyLen = Math.max(cfg.count, diagIncluded.length);
+  let verifyBase = collectSkills(verifyLen, { top1Only: false, noDom: true });
+  let unverifiedTailCount = 0;
+  if (verifyBase.errors.length || verifyBase.included.length < verifyLen) {
+    const fallback = collectSkills(cfg.count, { top1Only: false, noDom: true });
+    verifyBase = (!fallback.errors.length && fallback.included.length === cfg.count)
+      ? fallback : base;
+    if (totalFilled > cfg.count) unverifiedTailCount = totalFilled - cfg.count;
+  } else if (totalFilled > verifyLen) {
+    unverifiedTailCount = totalFilled - verifyLen;
+  }
   diagRunning = true;
   setSolvingUI(true);
   const box = $('diagBox');
@@ -4982,26 +5055,32 @@ async function runDiagnostic(cfg, susp) {
   // run must not leave diagRunning/solving stuck with dead buttons.
   try {
     for (const pos of positions) {
+      if (pos >= verifyBase.included.length) continue;
       const entries = base.entries.slice();
-      entries[pos] = null;
+      if (pos < entries.length) entries[pos] = null;
       const included = base.included.map((inc, i) =>
         i === pos ? { ...inc, pair: null, candIds: null } : inc);
+      const verifyInc = verifyBase.included.map((inc, i) =>
+        i === pos ? { ...inc, pair: null, candIds: null } : inc);
+      const targetRow = verifyBase.included[pos].row;
       const made = makeConfigs(cfg.count, {
         single: true, entriesOverride: entries,
         includedOverride: included,
+        verifyIncludedOverride: verifyInc,
+        unverifiedTailCount,
       });
       if (made.errors) continue;
-      setStatus('確認中です。' + (base.included[pos].row + 1) +
+      setStatus('確認中です。' + (targetRow + 1) +
         '行目を「不明」にして試しています。');
       const result = await runConfigs(made.configs, 60, '確認のため計算しています。');
       if (result.status === 'sat') {
-        box.innerHTML = '<b>見つかりました。</b>' + (base.included[pos].row + 1) +
+        box.innerHTML = '<b>見つかりました。</b>' + (targetRow + 1) +
           '行目を「不明」にしたら予測できました。この行の読み違いか、覇気以外の混入の可能性が高いです。' +
           '<br><button type="button" class="small" id="diagApplyBtn">' +
           'この行を「不明」にする</button>';
         box.style.display = '';
         $('diagApplyBtn').addEventListener('click', () => {
-          rowEls[base.included[pos].row].typ.value = 'unknown';
+          rowEls[targetRow].typ.value = 'unknown';
           onInputChanged(true);
           handleSat(result, '確認が');
         });
@@ -5205,6 +5284,9 @@ $('statePasteBtn').addEventListener('click', () => {
   identifiedSkip = parsedSkip;
   recoveredIncluded = null;
   recoveredMode = mode();
+  recoveredUnverifiedTail = 0;
+  if ($('posCands')) $('posCands').innerHTML = '';
+  if ($('posMeta')) $('posMeta').textContent = '';
   clearStale();
   saveRecoveredSeed();
   setStep2Collapsed(true);
@@ -5241,20 +5323,19 @@ function charmRowHtml(absNo, futureNo, charm, favNoSet) {
     '<td>' + charm.slots.join('-') + '</td>' +
     '<td class="fav-cell">' + favStarHtml(absNo, charm, favNoSet) + '</td></tr>';
 }
-function simulateAll(collectInput = true) {
+function simulateAll(collectLimit = 0) {
   const melder = new VigorMelder(DATA);
   const rng = new XorShift128(recoveredState);
-  const inputCharms = collectInput ? [] : null;
-  if (collectInput) {
-    for (let i = 0; i < recoveredSkip; i++) inputCharms.push(melder.talisman(rng));
-  } else {
-    for (let i = 0; i < recoveredSkip; i++) melder.step(rng);
-  }
+  const limit = Math.min(recoveredSkip, Math.max(0, Number(collectLimit) || 0));
+  const inputCharms = limit > 0 ? [] : null;
+  for (let i = 0; i < limit; i++) inputCharms.push(melder.talisman(rng));
+  for (let i = limit; i < recoveredSkip; i++) melder.step(rng);
   return { melder, rng, inputCharms };
 }
 function showFuture(opts) {
   $('futureSection').style.display = '';
-  const { melder, rng, inputCharms } = simulateAll();
+  const { melder, rng, inputCharms } = simulateAll(
+    recoveredIncluded ? recoveredIncluded.length : 0);
   if (recoveredIncluded) {
     let matched = 0, firstMismatch = -1;
     let known = 0, unknown = 0, partial = 0;
@@ -5262,7 +5343,7 @@ function showFuture(opts) {
     // Only the originally input charms can be verified; after the
     // position finder moves recoveredSkip past them, the extra
     // charms have no input to compare against (v3.9.6).
-    inputCharms.slice(0, recoveredIncluded.length).forEach((charm, i) => {
+    (inputCharms || []).slice(0, recoveredIncluded.length).forEach((charm, i) => {
       const inc = recoveredIncluded[i];
       // Unknown/partial charms are NOT counted as matched (Chappy
       // review): report checked vs unchecked separately.
@@ -5298,7 +5379,7 @@ function showFuture(opts) {
       }
     });
     const unchecked = unknown + partial;
-    $('verifyMeta').textContent = firstMismatch < 0
+    $('verifyMeta').textContent = (firstMismatch < 0
       ? '入力した護石と比べました。確認できた' + known + '個は、全部合っています。' +
         (unchecked
           ? '「不明」の' + unchecked + '個は比べていません。' : '') +
@@ -5308,7 +5389,11 @@ function showFuture(opts) {
       : '入力した護石と比べると、最初に合わないのは' +
         (firstMismatch + 1) + '個目です。' +
         (unchecked ? '「不明」の' + unchecked + '個は比べていません。' : '') +
-        '予測が間違っているかもしれないため、入力を確認してください。';
+        '予測が間違っているかもしれないため、入力を確認してください。') +
+      (recoveredUnverifiedTail > 0
+        ? ' ⚠️ ' + (recoveredIncluded.length + 1) +
+          '個目以降は照合できていないため現在位置がずれる可能性があります。直すか消してください。'
+        : '');
   } else {
     $('verifyMeta').textContent = '引き継ぎコードからの予測です（入力済みの護石とは照合していません）。';
   }
@@ -5366,7 +5451,7 @@ function renderFuture() {
   // that prediction works; the count field stays for anyone who
   // wants more (up to 1000). Not autosaved, so every open is 10.
   const count = Math.max(1, Math.min(1000, Number($('futureCount').value) || 10));
-  const { melder, rng } = simulateAll(false);
+  const { melder, rng } = simulateAll(0);
   const favNoSet = currentFavNoSet();
   let html = '';
   for (let i = 1; i <= count; i++) {
@@ -5505,7 +5590,7 @@ async function runSearch() {
       return;
     }
   }
-  const max = Math.max(1, Math.min(10000000, Number($('searchMax').value) || 5000000));
+  const max = Math.max(1, Math.min(100000000, Number($('searchMax').value) || 5000000));
   const sl0Min = slotMin[0], sl1Min = slotMin[1], sl2Min = slotMin[2];
   const nConds = conds.length;
   const aId = nConds >= 1 ? conds[0][0] : -1, aLv = nConds >= 1 ? conds[0][1] : 0;
@@ -5520,7 +5605,7 @@ async function runSearch() {
   $('searchTable').style.display = 'none';
   $('searchMoreBtn').style.display = 'none';
   searchHits = []; searchShown = 0;
-  const { melder, rng } = simulateAll(false);
+  const { melder, rng } = simulateAll(0);
   const hits = [];
   let done = 0;
   // Time-sliced loop (v3.9.17): run ~18ms per slice instead of fixed
@@ -5607,7 +5692,7 @@ function stateKeyOf(state) {
 function validCharmFav(f) {
   return f && typeof f.state === 'string' &&
     /^[0-9a-f]{8}(-[0-9a-f]{8}){3}$/.test(f.state) &&
-    Number.isInteger(f.no) && f.no >= 1 && f.no <= 20000000 &&
+    Number.isInteger(f.no) && f.no >= 1 && f.no <= 200000000 &&
     Array.isArray(f.skills) && f.skills.length >= 1 &&
     f.skills.length <= 2 &&
     f.skills.every(x => Array.isArray(x) && x.length === 2 &&
@@ -5780,9 +5865,7 @@ function applyPosition(endPos, enteredCount) {
   // Re-render next charm / list / search from the new position.
   // Keep the user at the finder (no scroll) unless a search
   // condition is set, in which case showFuture re-runs the search.
-  showFuture({ scroll: 'none' });
-  const { melder, rng } = simulateAll(false);
-  const next = melder.talisman(rng);
+  const next = showFuture({ scroll: 'none' });
   const sk = next.skills.map(([sid, lv]) => skillName(sid) + ' Lv' + lv);
   $('posMeta').textContent = '位置を合わせました。いまは' + endPos +
     '個目まで引いたところです。次に出る護石は「' + sk.join(' ＋ ') +
@@ -5896,7 +5979,13 @@ $('posFindBtn').addEventListener('click', async () => {
         cbtn.type = 'button';
         cbtn.className = 'small pos-cand';
         cbtn.textContent = endPos + '個目まで引いた位置にする';
-        cbtn.addEventListener('click', () => applyPosition(endPos, L));
+        cbtn.addEventListener('click', () => {
+          if (recoveredState !== stateSnap || (resultStale && !staleUnlocked)) {
+            $('posCands').innerHTML = '';
+            return;
+          }
+          applyPosition(endPos, L);
+        });
         box.appendChild(cbtn);
       }
     }
@@ -6205,7 +6294,10 @@ const VIDEO_OPEN_HELP =
   '（EdgeはMicrosoft Storeの「HEVCビデオ拡張機能」で開けることがあります）。' +
   'Safariでは未確認です。直撮り動画は対応していません。Switch本体のキャプチャー動画を使ってください。';
 function seekVideo(video, sec) {
-  if (Math.abs(video.currentTime - sec) < 0.01 && video.readyState >= 2) {
+  const target = isFinite(video.duration)
+    ? Math.min(sec, Math.max(0, video.duration - 0.05))
+    : Math.max(0, sec);
+  if (Math.abs(video.currentTime - target) < 0.01 && video.readyState >= 2) {
     return Promise.resolve();
   }
   return new Promise((resolve, reject) => {
@@ -6226,7 +6318,7 @@ function seekVideo(video, sec) {
     }, 4000);
     video.addEventListener('seeked', onSeeked);
     video.addEventListener('error', onError);
-    video.currentTime = Math.min(sec, Math.max(0, video.duration - 0.05));
+    video.currentTime = target;
   });
 }
 // Wait until the seeked frame is actually presented before drawImage.
@@ -6723,6 +6815,30 @@ function appendCharms(charms, sourceLabel) {
   // whose cursor visit was not detected (v3.2): inserted as an
   // explicit 「不明」 row so the sequence keeps its length/positions.
   const warns = [];
+  // Re-identification flow (v1.0.32): with a full set already entered,
+  // the keep-latest-100 trim below would leave the second half of the
+  // old set in front of the new batch (old 50 + new 50) and the staged
+  // solver would start on that mixture. Offer to clear the old input
+  // and start from this batch instead. Cancelling keeps the
+  // keep-latest-100 append behaviour.
+  const existingFilled = includedRows().indices.length;
+  if (existingFilled >= REC_MIN && charms.length >= 10 &&
+      confirm('すでに' + existingFilled + '個入っています。' +
+        '新しい護石で特定し直す場合は、古い入力を消してこの' +
+        charms.length + '個から入れ直しますか？\n' +
+        'OK：古い入力を消して追加\n' +
+        'キャンセル：消さずに追加')) {
+    closeCandidatePanel();
+    rowEls.forEach((r, i) => {
+      r.s1.value = ''; r.s2.value = '';
+      r.lv1.value = 1; r.lv2.value = 1;
+      r.sl[0].value = 0; r.sl[1].value = 0; r.sl[2].value = 0;
+      r.typ.value = 'normal';
+      r.root.classList.remove('bad', 'suspect');
+      ocrMeta[i] = { s1: null, s2: null };
+    });
+    warns.push('古い入力を消して、新しい護石から入れ直しました。');
+  }
   const overlap = overlapInfo(existingSets(), batchSets(charms));
   let skip = 0;
   if (overlap) {
@@ -6834,7 +6950,11 @@ function appendCharms(charms, sourceLabel) {
   if (warns.length) {
     $('dupWarn').textContent = warns.join(' ');
     $('dupWarn').style.display = '';
+  } else {
+    $('dupWarn').textContent = '';
+    $('dupWarn').style.display = 'none';
   }
+  $('rows').classList.remove('filter-warn');
   applyCount();
   onInputChanged(true);
   return added;
@@ -6849,6 +6969,8 @@ async function handleVideoFiles(rawFiles) {
   if (!files.length || ocrBusy) return;
   setOcrBusy(true);
   ocrCancel = false;
+  const batchMissing = [];
+  let totalRead = 0, totalAdded = 0;
   try {
     await ensureOcrWorker();
     for (const file of files) {
@@ -6857,19 +6979,36 @@ async function handleVideoFiles(rawFiles) {
         await extractFromVideo(file);
       const added = appendCharms(charms, file.name);
       const read = charms.filter(c => !c.missing).length;
+      totalRead += read;
+      totalAdded += added;
       let msg = file.name + ': ' + read + '個読み取って、' + added +
         '行追加しました。';
       if (missingCells && missingCells.length) {
-        msg += ' 読み取れなかった護石（' +
-          missingCells.map(c => (c + 1) + '個目').join('・') +
+        const missText = missingCells.map(c => (c + 1) + '個目').join('・');
+        batchMissing.push(file.name + '（' + missText + '）');
+        msg += ' 読み取れなかった護石（' + missText +
           '）は「不明」として入れました。手で直すと正確になります。';
       }
       setOcrStatus(msg, null);
     }
+    if (files.length > 1) {
+      let summary = files.length + '本の動画から合計' + totalRead +
+        '個読み取って、' + totalAdded + '行追加しました。';
+      if (batchMissing.length) {
+        summary += ' 読み取れなかった護石（' + batchMissing.join('／') +
+          '）は「不明」として入れました。手で直すと正確になります。';
+      }
+      setOcrStatus(summary, null);
+    }
   } catch (err) {
-    setOcrStatus(err && err.message === '__ocr_cancelled__'
+    let errMsg = err && err.message === '__ocr_cancelled__'
       ? '読み取りを中止しました。追加済みの分はそのまま残っています。'
-      : '動画の読み取りでエラーが起きました。' + (err && err.message || err), null);
+      : '動画の読み取りでエラーが起きました。' + (err && err.message || err);
+    if (batchMissing.length) {
+      errMsg += ' 読み取れなかった護石（' + batchMissing.join('／') +
+        '）は「不明」として入れました。手で直すと正確になります。';
+    }
+    setOcrStatus(errMsg, null);
   } finally {
     setOcrBusy(false);
     scheduleStaged();
@@ -6953,9 +7092,16 @@ $('shotFiles').addEventListener('change', (e) => {
     e.preventDefault();
     dz.classList.remove('over');
     const files = [...(e.dataTransfer ? e.dataTransfer.files : [])];
-    const videos = files.filter(f => f.type.startsWith('video/'));
-    const images = files.filter(f => f.type.startsWith('image/'));
-    if (videos.length) await handleVideoFiles(videos);
+    const isVideoFile = f => (f.type && f.type.startsWith('video/')) ||
+      /\.(?:mp4|mov|mkv|webm|m4v)$/i.test(f.name || '');
+    const isImageFile = f => (f.type && f.type.startsWith('image/')) ||
+      /\.(?:png|jpe?g|webp)$/i.test(f.name || '');
+    const videos = files.filter(isVideoFile);
+    const images = files.filter(f => !isVideoFile(f) && isImageFile(f));
+    if (videos.length) {
+      await handleVideoFiles(videos);
+      if (ocrCancel) return;
+    }
     if (images.length) await handleShotFiles(images);
   });
 }
@@ -7048,6 +7194,7 @@ $('resetAllBtn').addEventListener('click', () => {
   identifiedSkip = 0;
   recoveredIncluded = null;
   recoveredMode = 'skills';
+  recoveredUnverifiedTail = 0;
   resultStale = false;
   staleUnlocked = false;
   stagedAttempted.clear();
